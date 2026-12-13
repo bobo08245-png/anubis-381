@@ -136,7 +136,7 @@
   <script src="js/common.js"></script>
   <script>
   (async function () {
-    const res = await fetch('data/dolls.json');
+    const res = await fetch('data/dolls.json?v=4');
     const data = await res.json();
     const DOLLS = data.dolls || [];
 
