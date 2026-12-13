@@ -763,3 +763,31 @@ tr:hover td { background: rgba(243, 201, 139, 0.04); }
 .tier-orange .totem-stage { background: radial-gradient(circle at 50% 62%, rgba(244, 128, 44, 0.36), rgba(28, 14, 8, 0.96) 72%); }
 .tier-orange .totem-tier-pill { background: rgba(168, 72, 18, 0.92); color: #ffe2c6; border: 1px solid rgba(255, 176, 108, 0.62); }
 .tier-orange .stat-chip { background: rgba(248, 146, 68, 0.14); border-color: rgba(255, 176, 108, 0.36); color: #ffe0c2; }
+/* ---------- High-Res Full-Bleed Artwork Stage (Crisp HD, No Pixelation) ---------- */
+.totem-stage.hd-stage {
+  height: 235px;
+  padding: 0;
+  background: #0d0a08;
+}
+.totem-stage.hd-stage::after {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 64px;
+  border-radius: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 12, 9, 0.88) 100%);
+  z-index: 2;
+}
+.totem-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  image-rendering: auto;
+  display: block;
+  transition: transform 0.32s ease;
+}
+.totem-card:hover .totem-art {
+  transform: scale(1.06);
+}

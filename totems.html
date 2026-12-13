@@ -316,6 +316,34 @@
       }
     ];
 
+        function artForTotem(c) {
+      const m = {
+        23565: 'img/art/morph_blue_atun.jpg',
+        12314: 'img/art/morph_moon_sylian.jpg',
+        24239: 'img/art/morph_liz_sage.jpg',
+        24019: 'img/art/morph_red_dk.jpg',
+        662:   'img/art/class_dragon.jpg',
+        19995: 'img/art/class_elf.jpg',
+        24014: 'img/art/morph_red_baphomet.jpg',
+        24599: 'img/art/class_crown.jpg',
+        24604: 'img/art/class_crown.jpg',
+        20044: 'img/art/class_knight.jpg',
+        20049: 'img/art/class_knight.jpg',
+        615:   'img/art/morph_flame_elf.jpg',
+        620:   'img/art/morph_flame_elf.jpg',
+        6111:  'img/art/class_darkelf.jpg',
+        6106:  'img/art/class_darkelf.jpg',
+        24204: 'img/art/class_dragon.jpg',
+        24209: 'img/art/class_dragon.jpg',
+        20014: 'img/art/class_elf.jpg',
+        20019: 'img/art/morph_moon_sylian.jpg',
+        573:   'img/art/class_wizard.jpg',
+        584:   'img/art/morph_liz_sage.jpg',
+        574:   'img/art/class_illusion.jpg',
+        23654: 'img/art/class_illusion.jpg'
+      };
+      return m[c.poly] || 'img/art/class_knight.jpg';
+    }
     let curLine = 'all';
     let curTier = 'all';
     const root = document.getElementById('totem-showcase');
@@ -333,12 +361,12 @@
             <div class="totem-grid">
               ${cards.map(c => `
                 <article class="totem-card tier-${sec.tier}">
-                  <div class="totem-stage">
+                  <div class="totem-stage hd-stage">
                     <span class="totem-tier-pill">${SiteUtils.esc(c.pill)}</span>
                     <span class="totem-item-badge" title="${SiteUtils.esc(c.totem)}">
                       <img src="img/icons/${c.icon}.png" alt="${SiteUtils.esc(c.totem)}">
                     </span>
-                    <img class="totem-sprite" src="img/totems/poly_${c.poly}.png" alt="${SiteUtils.esc(c.name)}">
+                    <img class="totem-art" src="${artForTotem(c)}" alt="${SiteUtils.esc(c.name)}" loading="lazy">
                   </div>
                   <div class="totem-body">
                     <div class="totem-morph-name">${SiteUtils.esc(c.name)}</div>
