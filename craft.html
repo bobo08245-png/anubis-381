@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高階製作百科 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 高階製作百科</div>
+      <h1 class="page-title">高階製作百科</h1>
+      <p class="page-desc">收錄 99200 武器製作大師、99201 裝備製作大師、99202 道具＆技能大師與 70763 塔拉斯全部配方，支援依開放階段、分類與材料即時篩選。</p>
+    </div>
+
+    <section class="search-panel">
+      <label class="search-label" for="q">搜尋成品名稱、材料名稱或分類（例如：耀武、暗黑、龍之心、死亡騎士之印記、滅魔）</label>
+      <div class="search-row">
+        <input id="q" class="input-text" type="text" placeholder="輸入關鍵字即時篩選...">
+        <select id="cat-select" class="select-box">
+          <option value="all">全部類別</option>
+        </select>
+        <button class="btn btn-ghost" id="btn-clear">清除</button>
+      </div>
+      <div class="tabs" id="phase-tabs">
+        <button class="tab-btn active" data-phase="all">全部配方</button>
+        <button class="tab-btn" data-phase="open">🟢 開服已開放</button>
+        <button class="tab-btn" data-phase="phase1">Phase 1</button>
+        <button class="tab-btn" data-phase="phase2">Phase 2 中期</button>
+        <button class="tab-btn" data-phase="zhen_p2">真系列中期(尚未開放)</button>
+        <button class="tab-btn" data-phase="phase3">Phase 3 終極(尚未開放)</button>
+        <button class="tab-btn" data-phase="zhen_p3">真系列終極(尚未開放)</button>
+        <button class="tab-btn" data-phase="permanent">VIP / 徽章</button>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <div id="result-meta">載入配方資料中...</div>
+      <div id="updated-at"></div>
+    </div>
+
+    <div id="craft-list" class="grid-2"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+  <script>
+  (async function () {
+    const res = await fetch('data/craft.json');
+    const data = await res.json();
+    document.getElementById('updated-at').textContent = '資料庫同步時間：' + data.updated;
+
+    const catSel = document.getElementById('cat-select');
+    const cats = [...new Set(data.recipes.map(r => r.cat1).filter(Boolean))];
+    cats.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      catSel.appendChild(opt);
+    });
+
+    let curPhase = 'all';
+    const qInput = document.getElementById('q');
+    const listEl = document.getElementById('craft-list');
+    const metaEl = document.getElementById('result-meta');
+
+    function render() {
+      const q = qInput.value.trim().toLowerCase();
+      const cat = catSel.value;
+      const filtered = data.recipes.filter(r => {
+        if (curPhase === 'open' && !r.open) return false;
+        if (curPhase !== 'all' && curPhase !== 'open' && r.phase !== curPhase) return false;
+        if (cat !== 'all' && r.cat1 !== cat) return false;
+        if (q) {
+          const hay = (r.name + ' ' + r.cat1 + ' ' + r.cat2 + ' ' + r.cat3 + ' ' + r.npcName + ' ' + r.stat + ' ' + r.materials.map(m => m.name).join(' ')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      metaEl.textContent = `顯示 ${filtered.length} / ${data.recipes.length} 筆製作配方`;
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">查無符合條件的製作配方，請嘗試其他關鍵字。</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => {
+        const subCat = [r.npcName, r.cat1, r.cat2, r.cat3].filter(Boolean).join(' › ');
+        const matsHtml = r.materials.map(m => {
+          const isCurr = (m.id === 40308 || m.id === 44070);
+          const cls = m.enchant > 0 ? 'enh' : (isCurr ? 'currency' : '');
+          const enhTxt = m.enchant > 0 ? `+${m.enchant} ` : '';
+          const cntTxt = (m.id === 40308) ? SiteUtils.fmtNum(m.count) + ' 天幣'
+                       : (m.id === 44070) ? SiteUtils.fmtNum(m.count) + ' 元寶'
+                       : `${SiteUtils.esc(m.name)} × ${SiteUtils.fmtNum(m.count)}`;
+          const label = (m.id === 40308 || m.id === 44070) ? cntTxt : `${enhTxt}${cntTxt}`;
+          return `<span class="mat-pill ${cls}">${SiteUtils.icon(m.gfx, m.name, 'item-icon-sm')}${label}</span>`;
+        }).join('');
+        const statHtml = r.stat ? `<div class="recipe-stat">${SiteUtils.esc(r.stat)}</div>` : '';
+        return `
+          <article class="recipe-card">
+            <div class="recipe-head">
+              <div class="item-cell">
+                ${SiteUtils.icon(r.gfx, r.name, 'item-icon item-icon-lg')}
+                <div>
+                  <div class="recipe-title">${SiteUtils.esc(r.name)}</div>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${SiteUtils.esc(subCat)}</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                ${SiteUtils.phaseBadge(r.phase)}
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">成功率 ${r.rate}%</div>
+              </div>
+            </div>
+            ${statHtml}
+            <div class="mat-list">${matsHtml}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('phase-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#phase-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curPhase = btn.dataset.phase;
+      render();
+    });
+    qInput.addEventListener('input', render);
+    catSel.addEventListener('change', render);
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      qInput.value = ''; catSel.value = 'all'; render();
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>

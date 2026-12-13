@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>裝備與武器圖鑑 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 裝備與武器圖鑑</div>
+      <h1 class="page-title">裝備與武器圖鑑</h1>
+      <p class="page-desc">全系列高階武器、防具、飾品與套裝素質完整公開，所有數值直接從資料庫同步。</p>
+    </div>
+
+    <section class="search-panel">
+      <label class="search-label" for="q">搜尋裝備名稱、屬性或系列（例如：耀武、底比斯、提卡爾、圖騰、四龍、巴拉卡斯、滅魔、真、冥皇）</label>
+      <div class="search-row">
+        <input id="q" class="input-text" type="text" placeholder="輸入裝備關鍵字...">
+        <select id="grp-select" class="select-box">
+          <option value="all">全部系列</option>
+        </select>
+        <button class="btn btn-ghost" id="btn-clear">清除</button>
+      </div>
+    </section>
+
+    <div id="mh-callout" class="callout" style="display:none;"></div>
+
+    <div class="meta-bar">
+      <div id="result-meta">載入裝備圖鑑中...</div>
+      <div id="updated-at"></div>
+    </div>
+
+    <div id="item-groups"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+  <script>
+  (async function () {
+    const res = await fetch('data/items.json');
+    const data = await res.json();
+    document.getElementById('updated-at').textContent = '資料庫同步時間：' + data.updated;
+    if (data.mhSetBonus) {
+      const box = document.getElementById('mh-callout');
+      box.style.display = 'block';
+      box.innerHTML = `👑 <strong>真．冥皇終極套裝（安定 0）</strong> — ${SiteUtils.esc(data.mhSetBonus)}`;
+    }
+
+    const grpSel = document.getElementById('grp-select');
+    const groups = [...new Set(data.items.map(i => i.group))];
+    groups.forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g; opt.textContent = g;
+      grpSel.appendChild(opt);
+    });
+
+    const qInput = document.getElementById('q');
+    const outEl = document.getElementById('item-groups');
+    const metaEl = document.getElementById('result-meta');
+
+    function render() {
+      const q = qInput.value.trim().toLowerCase();
+      const gFilter = grpSel.value;
+      const filtered = data.items.filter(it => {
+        if (gFilter !== 'all' && it.group !== gFilter) return false;
+        if (q) {
+          const hay = (it.name + ' ' + it.group + ' ' + it.summary + ' ' + it.classes).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      metaEl.textContent = `顯示 ${filtered.length} / ${data.items.length} 件核心裝備與武器`;
+
+      const byGroup = new Map();
+      for (const it of filtered) {
+        if (!byGroup.has(it.group)) byGroup.set(it.group, []);
+        byGroup.get(it.group).push(it);
+      }
+
+      if (!byGroup.size) {
+        outEl.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);">查無符合的裝備。</div>';
+        return;
+      }
+
+      let html = '';
+      for (const [grp, arr] of byGroup.entries()) {
+        html += `
+          <section class="drop-group">
+            <div class="drop-group-head">
+              <div class="drop-group-title">${SiteUtils.esc(grp)}（${arr.length} 件）</div>
+              <div>${SiteUtils.phaseBadge(arr[0].phase)}</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>裝備名稱</th><th>適用職業</th><th>完整素質</th></tr></thead>
+                <tbody>
+                  ${arr.map(it => `
+                    <tr>
+                      <td><div class="item-cell">${SiteUtils.icon(it.gfx, it.name)}<strong>${SiteUtils.esc(it.name)}</strong></div></td>
+                      <td style="white-space:nowrap;color:var(--text-muted);">${SiteUtils.esc(it.classes || '全職')}</td>
+                      <td>${SiteUtils.esc(it.summary)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+      outEl.innerHTML = html;
+    }
+
+    qInput.addEventListener('input', render);
+    grpSel.addEventListener('change', render);
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      qInput.value = ''; grpSel.value = 'all'; render();
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全自動節慶活動與聖誕下雪 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 全自動節慶活動</div>
+      <h1 class="page-title">全自動節慶活動＆聖誕下雪</h1>
+      <p class="page-desc">核心內建 2026～2030 全年自動排程：日期一到自動開啟全服 Lv25+ 怪物節慶掉落、公告與平安夜／聖誕節全服降雪，活動結束自動放晴。</p>
+    </div>
+
+    <div class="callout" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        ❄ <strong>平安夜＋聖誕節專屬全服降雪特效</strong>：每年 12/24（中雪）、12/25（大雪）、12/26（小雪）全服自動飄雪，12/27 00:00 自動恢復晴天！
+      </div>
+      <button class="btn btn-primary" onclick="window.toggleSnow()">❄ 預覽網頁聖誕飄雪</button>
+    </div>
+
+    <section class="card">
+      <h2>📅 全年自動節慶排程總表（2026～2030）</h2>
+      <div class="meta-bar">
+        <div>所有掉落限 <strong>Lv.25 以上怪物</strong>（防新手村洗怪），不破壞主線裝備保值。</div>
+        <div id="updated-at"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>節慶名稱</th>
+              <th>自動觸發日期</th>
+              <th>自動天氣</th>
+              <th>掉落道具與機率</th>
+            </tr>
+          </thead>
+          <tbody id="fest-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🎁 聖誕襪子＆春節紅包 — 雙擊開獎機率表</h2>
+      <p style="margin-top:0;color:var(--text-muted);">所有節慶禮盒權重總和皆精準校準為 <strong>100%</strong>，不開空氣，只含實用補給、經驗加倍與保值材料：</p>
+      <div id="box-grid" class="grid-2"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+  <script>
+  (async function () {
+    const res = await fetch('data/festivals.json');
+    const data = await res.json();
+    document.getElementById('updated-at').textContent = '資料庫同步時間：' + data.updated;
+
+    const weatherMap = {
+      '-1': '<span style="color:var(--text-muted);">一般</span>',
+      '0':  '<span class="badge b-p1">晴天</span>',
+      '1':  '<span class="badge b-snow">❄ 小雪</span>',
+      '2':  '<span class="badge b-snow">❄❄ 中雪</span>',
+      '3':  '<span class="badge b-snow">❄❄❄ 大雪</span>'
+    };
+
+    // 合併同節慶同日期區間
+    const grouped = new Map();
+    for (const e of data.events) {
+      const k = `${e.event}|${e.start}|${e.end}`;
+      if (!grouped.has(k)) {
+        grouped.set(k, { event: e.event, start: e.start, end: e.end, weather: e.weather, drops: [] });
+      }
+      const g = grouped.get(k);
+      if (e.weather > g.weather) g.weather = e.weather;
+      g.drops.push({ name: `${e.itemName} (${e.pct}%)`, gfx: e.gfx });
+    }
+
+    const tbody = document.getElementById('fest-tbody');
+    tbody.innerHTML = [...grouped.values()].map(g => {
+      const dateTxt = (g.start.length === 5) ? `每年 ${g.start} ～ ${g.end}` : `${g.start} ～ ${g.end}`;
+      return `
+        <tr>
+          <td><strong>${SiteUtils.esc(g.event)}</strong></td>
+          <td style="white-space:nowrap;color:var(--gold);">${SiteUtils.esc(dateTxt)}</td>
+          <td>${weatherMap[String(g.weather)] || weatherMap['-1']}</td>
+          <td style="font-size:0.86rem;">${g.drops.map(d => `<span class="mat-pill" style="margin:2px;">${SiteUtils.icon(d.gfx, d.name, 'item-icon-sm')}${SiteUtils.esc(d.name)}</span>`).join('')}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const boxGrid = document.getElementById('box-grid');
+    boxGrid.innerHTML = data.boxes.map(b => `
+      <article class="recipe-card">
+        <div class="recipe-head">
+          <div class="recipe-title item-cell">${SiteUtils.icon(b.gfx, b.boxName, 'item-icon item-icon-lg')}<span>${SiteUtils.esc(b.boxName)}</span></div>
+          <span class="badge b-gold">雙擊開獎 100%</span>
+        </div>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead><tr><th>獎品名稱</th><th>數量</th><th class="num">機率</th></tr></thead>
+            <tbody>
+              ${b.rewards.map(r => `
+                <tr>
+                  <td><div class="item-cell">${SiteUtils.icon(r.gfx, r.name, 'item-icon-sm')}<span>${r.rare ? '<span class="badge b-p3" style="margin-right:4px;">大獎</span>' : ''}${SiteUtils.esc(r.name)}</span></div></td>
+                  <td style="white-space:nowrap;color:var(--text-muted);">${SiteUtils.esc(r.qty)}</td>
+                  <td class="num" style="color:var(--gold);font-weight:700;">${r.pct}%</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    `).join('');
+  })();
+  </script>
+</body>
+</html>

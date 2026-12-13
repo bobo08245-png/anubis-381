@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>遊戲設定與特色系統 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 遊戲設定與特色系統</div>
+      <h1 class="page-title">遊戲設定與特色系統</h1>
+      <p class="page-desc">所有倍率、強化規則、萬能藥上限、圖騰變身、內掛與伺服器排程完整說明。</p>
+    </div>
+
+    <section class="card">
+      <h2>⚙ 基礎倍率與核心規則</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>設定項目</th><th>數值 / 規則</th><th>說明</th></tr></thead>
+          <tbody>
+            <tr><td>經驗倍率（RateXp）</td><td><strong>20 倍</strong></td><td>搭配內建自動練功，輕鬆體驗中後期打寶與血盟攻城</td></tr>
+            <tr><td>天幣倍率（RateDropAdena）</td><td><strong>2 倍</strong></td><td>主城過渡裝備與高階鍛造雙向回收天幣，維持幣值</td></tr>
+            <tr><td>掉寶倍率（RateDropItems）</td><td><strong>1 倍</strong></td><td>所有王裝、龍鱗、技能書與傲塔材料皆經實測校準</td></tr>
+            <tr><td>武器／防具過安定強化率</td><td><strong>15%</strong></td><td>商城常駐 <code>92059 裝備保護卷軸(歸0)</code>（800 元寶／960 綁元與推廣）</td></tr>
+            <tr><td>飾品強化卷軸（49148）</td><td><strong>失敗不爆、不退階</strong></td><td>Phase 1 上限 <strong>+5</strong> → Phase 2 <strong>+7</strong> → Phase 3 <strong>+9</strong>；Boss 亦會掉落</td></tr>
+            <tr><td>萬能藥與能力值上限</td><td><strong>5 瓶 / 單項 35</strong></td><td>防無上限數值崩壞，保留職業配點與裝備差異</td></tr>
+            <tr><td>回憶蠟燭（新版露露 93076）</td><td><strong>原地重置、可洗血洗魔</strong></td><td>取消轉身次數限制，以最終體質／精神從 1 級重算 HP/MP</td></tr>
+            <tr><td>內建自動練功（AutoBot）</td><td><strong>開放</strong></td><td>配合全服農材（皮革、高級皮革、金屬塊、四龍鱗、黑色米索莉）皆有用途</td></tr>
+            <tr><td>在線連線獎勵</td><td><strong>每 30 分鐘發放</strong></td><td>自動領取 <code>240167 連線獎勵禮盒</code>（古體水、空卷 4/5、1～5 萬天幣）</td></tr>
+            <tr><td>每日維護重啟</td><td><strong>每日 21:30</strong></td><td>固定於攻城戰（20:00～21:00）結束後自動重啟保持流暢</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🗼 傲慢之塔 1F～100F 分流打寶設計</h2>
+      <p style="margin-top:0;color:var(--text-muted);">為了避免全服擠在同一張地圖掛機，傲慢之塔各樓層與 10F～100F Boss 皆有明確的耀武與技能書分流目標：</p>
+      <div class="grid-3">
+        <div class="stat-tile">
+          <div class="stat-label">低樓層（11F～39F）</div>
+          <div class="stat-value" style="font-size:1.1rem;">散人農夫區</div>
+          <div class="stat-sub">掉落 <strong>耀武碎片</strong>，存滿 500 片＋製作書即可 100% 保底自選任意職業一階耀武。</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">中樓層（41F～69F）</div>
+          <div class="stat-value" style="font-size:1.1rem;">中堅組隊練功區</div>
+          <div class="stat-sub">較高機率掉落 <strong>耀武碎片</strong> 與 <strong>耀武武器製作書</strong>，兼顧經驗與材料交易。</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">高樓層（71F～99F）＆ 各層王</div>
+          <div class="stat-value" style="font-size:1.1rem;">菁英與血盟搶王區</div>
+          <div class="stat-sub">掉落 <strong>傲塔精煉石</strong>、<strong>封印耀武箱</strong>、<strong>高階／傳說技能殘頁</strong>；90F/100F 頂王再掉 <strong>特製耀武箱</strong> 與 <strong>死神靈魂結晶</strong>！</div>
+        </div>
+      </div>
+      <div class="callout">
+        ⚔ <strong>耀武神兵強化機制</strong>：全 24 把（涵蓋全 7 職，含新增耀武之劍、耀武鎖鏈劍、耀武奇古獸）皆為 <strong>安定 6、不會壞刀</strong>，統一吃一般白／祝武卷，發動地屬性魔法特效並享智力加成（INT 係數 1.5），兼顧物理與智武流派平衡。
+      </div>
+    </section>
+
+    <section class="card" id="rift">
+      <h2>⏳ 時空裂痕：底比斯＆提卡爾開放時間、地點與打寶開箱攻略</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        底比斯與提卡爾全系列 <strong>11 件神兵飾品</strong> 維持純時空裂痕打寶／開箱原味（不納入大師製作），採<strong>低機率高保值</strong>設定，讓每次週末裂痕開啟都充滿組隊開荒與搶王價值！
+      </p>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="stat-tile">
+          <div class="stat-label">固定開放時間</div>
+          <div class="stat-value" style="font-size:1.15rem;">每週五、六、日</div>
+          <div class="stat-sub"><strong>20:00 ～ 22:00</strong>（每次開放 2 小時）；開啟 2 分鐘後解鎖祭壇門，21:59 預告關閉，22:00 自動傳回奇岩村。</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">隨機連通異界</div>
+          <div class="stat-value" style="font-size:1.15rem;">底比斯 / 提卡爾</div>
+          <div class="stat-sub">每次開啟隨機連通「<strong>底比斯沙漠（map 780）</strong>」或「<strong>提卡爾神廟（map 783）</strong>」，挑戰祭壇需 1～20 人（重置 3 分鐘）。</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">核心開箱流程</div>
+          <div class="stat-value" style="font-size:1.15rem;">碎片 → 上鎖 → 解鎖</div>
+          <div class="stat-sub">雙擊 <strong>上＋下碎片</strong> 合成「上鎖寶箱」，再以 <strong>龜裂之核</strong> 雙擊解鎖成「開鎖寶箱」，開出神兵享全服廣播！</div>
+        </div>
+      </div>
+
+      <h3 style="margin:16px 0 8px;color:var(--gold-bright);">📍 時空裂痕 9 處隨機出沒地點（亞丁大陸 map 4）</h3>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead><tr><th>區域分佈</th><th>隨機出沒座標（X, Y）</th><th>鄰近地標參考</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>古魯丁／遠古戰場區（3 點）</strong></td>
+              <td><code>32728, 32709</code> ／ <code>32848, 32639</code> ／ <code>32852, 32705</code></td>
+              <td>遠古戰場旁、邪惡神殿西側與西南方食屍鬼區周邊</td>
+            </tr>
+            <tr>
+              <td><strong>沙漠綠洲／銀騎周邊（3 點）</strong></td>
+              <td><code>32913, 33168</code> ／ <code>32957, 33247</code> ／ <code>32913, 33425</code></td>
+              <td>沙漠綠洲東北方與正東側、銀騎士村莊西側荒地</td>
+            </tr>
+            <tr>
+              <td><strong>黃昏山脈／古巨區（3 點）</strong></td>
+              <td><code>34255, 33203</code> ／ <code>34232, 33312</code> ／ <code>34276, 33359</code></td>
+              <td>黃昏山脈北段、中段與古代巨人東側周邊</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:16px 0 8px;color:var(--gold-bright);">📦 碎片、鑰匙、祭壇 BOSS 與開箱機率一覽（低機率保值版）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>區域 / 目標</th><th>核心產出道具</th><th>機率 / 規則說明</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>底比斯沙漠小怪（map 780）</strong></td>
+              <td>歐西里斯初級寶箱碎片（上／下）</td>
+              <td>上片 <strong>0.30%</strong>、下片 <strong>0.20%</strong>（雙擊合成上鎖初級箱）</td>
+            </tr>
+            <tr>
+              <td><strong>底比斯金字塔內部（map 781）</strong></td>
+              <td>歐西里斯高級碎片（上／下）、底比斯祭壇鑰匙、龜裂之核</td>
+              <td>上片 <strong>0.20%</strong>、下片 <strong>0.12%</strong>、祭壇鑰匙 <strong>0.50%</strong>、龜裂之核 <strong>0.08%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>底比斯祭壇 BOSS（map 782）</strong><br><span style="font-size:0.82rem;color:var(--text-muted);">賀洛斯 ／ 阿努比斯</span></td>
+              <td>上鎖歐西里斯高級寶箱、龜裂之核、歐西里斯腰帶、賀洛斯／阿努比斯戒指</td>
+              <td>高級箱 <strong>15%</strong>、龜裂之核 <strong>50% (1～2顆)</strong>、腰帶 <strong>0.30%</strong>、兩款王戒各 <strong>0.08%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>提卡爾神廟小怪（map 783）</strong></td>
+              <td>庫庫爾坎初級／高級碎片（上／下）、提卡爾祭壇鑰匙、龜裂之核</td>
+              <td>初級上/下 <strong>0.30% / 0.20%</strong>；菁英怪掉高級上/下 <strong>0.20% / 0.12%</strong>、祭壇鑰匙 <strong>0.50%</strong>、龜裂之核 <strong>0.08%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>提卡爾祭壇 BOSS（map 784）</strong><br><span style="font-size:0.82rem;color:var(--text-muted);">杰弗雷庫（雄 ／ 雌）</span></td>
+              <td>上鎖庫庫爾坎高級寶箱、龜裂之核</td>
+              <td>高級箱 <strong>15%</strong>、龜裂之核 <strong>50% (1～2顆)</strong>；進入祭壇需於開放時段持有 <strong>提卡爾祭壇鑰匙 ×1</strong></td>
+            </tr>
+            <tr>
+              <td><strong>開鎖初級寶箱（底比斯／提卡爾）</strong></td>
+              <td>底比斯 4 武（雙刀/雙手劍/弓/魔杖）或 提卡爾 4 裝（手甲/矛/盾/面具）</td>
+              <td>每件 <strong>0.25%</strong>（4 件合計 <strong>1.0%</strong>，開出全服廣播）；其餘開出寶石與白防／武卷</td>
+            </tr>
+            <tr>
+              <td><strong>開鎖高級寶箱（底比斯／提卡爾）</strong></td>
+              <td>底比斯 4 武 或 提卡爾 4 裝</td>
+              <td>每件 <strong>0.75%</strong>（4 件合計 <strong>3.0%</strong>，開出全服廣播）；其餘開出各級寶石與白／祝防武卷</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row" style="margin-top:14px;">
+        <a class="btn btn-primary" href="items.html">查看底比斯＆提卡爾 11 件完整素質</a>
+        <a class="btn btn-ghost" href="drops.html?q=%E5%BA%95%E6%AF%94%E6%96%AF">查詢底比斯怪物掉落</a>
+        <a class="btn btn-ghost" href="drops.html?q=%E6%8F%90%E5%8D%A1%E7%88%BE">查詢提卡爾怪物掉落</a>
+      </div>
+    </section>
+
+    <section class="card" id="totem">
+      <h2>🗿 冥界戰魂圖騰變身系統（獨立專頁・含 21 款實機變身圖）</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        找主城 <code>99150 冥界引渡者・阿努比斯使者</code> 購買與升階。藍變 → 紅變（Lv 52+）→ 金變（Lv 80+）三線純血直上，100% 升階且禁止跨線；變身持續 <strong>20 分鐘</strong>、單顆獨立冷卻 <strong>60 分鐘</strong>，動態觸發近戰／遠程／魔法專屬戰力加成。
+      </p>
+      <div class="btn-row" style="margin-bottom:14px;">
+        <a class="btn btn-primary" href="totems.html">🗿 前往變身圖騰專屬頁面（查看全部 21 款實機變身外觀圖）</a>
+      </div>
+
+      <h3 style="margin:14px 0 8px;color:var(--gold-bright);">⚔ 三線三階變身外觀與動態能力加成一覽（變身 20 分鐘期間觸發）</h3>
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr><th>圖騰名稱</th><th>路線 / 職業</th><th>變身真身外觀</th><th>變身期間動態能力加成</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5595.png" alt="藍．戰魂騎士圖騰"><strong>藍．戰魂騎士圖騰</strong></div></td>
+              <td>一階藍變・近戰<br><span style="font-size:0.8rem;color:var(--text-muted);">王/騎/黑/龍</span></td>
+              <td>鋼鐵阿頓</td>
+              <td>近戰傷 <strong>+1</strong>、近戰命中 <strong>+1</strong>、傷害減免 <strong>+1</strong>、HP <strong>+30</strong></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5595.png" alt="藍．疾風巡守圖騰"><strong>藍．疾風巡守圖騰</strong></div></td>
+              <td>一階藍變・遠程<br><span style="font-size:0.8rem;color:var(--text-muted);">妖精</span></td>
+              <td>絲莉安</td>
+              <td>遠戰傷 <strong>+1</strong>、遠戰命中 <strong>+1</strong>、HP <strong>+30</strong>、回魔 <strong>+1</strong></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5595.png" alt="藍．秘法學者圖騰"><strong>藍．秘法學者圖騰</strong></div></td>
+              <td>一階藍變・魔法<br><span style="font-size:0.8rem;color:var(--text-muted);">法師/幻術</span></td>
+              <td>莉茲</td>
+              <td>魔攻 <strong>+1</strong>、魔法命中 <strong>+1</strong>、MP <strong>+30</strong>、回魔 <strong>+2</strong></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5593.png" alt="紅．焚焰死騎圖騰"><strong>紅．焚焰死騎圖騰</strong></div></td>
+              <td>二階紅變・近戰<br><span style="font-size:0.8rem;color:var(--text-muted);">王/騎/黑/龍 (Lv52+)</span></td>
+              <td>傳說烈焰死騎 ／ 龍鬥士（雙外觀任選）</td>
+              <td>近戰傷 <strong>+2</strong>、近戰命中 <strong>+3</strong>、傷害減免 <strong>+2</strong>、HP <strong>+80</strong></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5593.png" alt="紅．月影弓神圖騰"><strong>紅．月影弓神圖騰</strong></div></td>
+              <td>二階紅變・遠程<br><span style="font-size:0.8rem;color:var(--text-muted);">妖精 (Lv52+)</span></td>
+              <td>赫發斯特斯</td>
+              <td>遠戰傷 <strong>+2</strong>、遠戰命中 <strong>+3</strong>、HP <strong>+60</strong>、MP <strong>+30</strong>、回魔 <strong>+2</strong></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5593.png" alt="紅．赤焰魔導圖騰"><strong>紅．赤焰魔導圖騰</strong></div></td>
+              <td>二階紅變・魔法<br><span style="font-size:0.8rem;color:var(--text-muted);">法師/幻術 (Lv52+)</span></td>
+              <td>紅白巴風特</td>
+              <td>魔攻 <strong>+2</strong>、魔法命中 <strong>+2</strong>、MP <strong>+60</strong>、回魔 <strong>+4</strong>、魔防 <strong>+5</strong></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5592.png" alt="金．至尊近戰圖騰"><strong>金．至尊近戰圖騰</strong></div></td>
+              <td>三階金變・近戰<br><span style="font-size:0.8rem;color:var(--text-muted);">王/騎/黑/龍 (Lv80+)</span></td>
+              <td>依職業性別自動對應神話近戰真身（頂攻速）</td>
+              <td>近戰傷 <strong>+4</strong>、近戰命中 <strong>+4</strong>、傷害減免 <strong>+4</strong>、HP <strong>+150</strong>、魔防 <strong>+10</strong></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5592.png" alt="金．至尊神射圖騰"><strong>金．至尊神射圖騰</strong></div></td>
+              <td>三階金變・遠程<br><span style="font-size:0.8rem;color:var(--text-muted);">妖精 (Lv80+)</span></td>
+              <td>男：風暴神射手 ／ 女：月之絲莉安（頂射速）</td>
+              <td>遠戰傷 <strong>+4</strong>、遠戰命中 <strong>+5</strong>、傷害減免 <strong>+2</strong>、HP <strong>+120</strong>、MP <strong>+60</strong>、回魔 <strong>+4</strong>、魔防 <strong>+10</strong></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5592.png" alt="金．至尊魔神圖騰"><strong>金．至尊魔神圖騰</strong></div></td>
+              <td>三階金變・魔法<br><span style="font-size:0.8rem;color:var(--text-muted);">法師/幻術 (Lv80+)</span></td>
+              <td>依職業性別自動對應神話魔法真身（頂施法速）</td>
+              <td>魔攻 <strong>+4</strong>、魔法命中 <strong>+4</strong>、傷害減免 <strong>+2</strong>、HP <strong>+100</strong>、MP <strong>+100</strong>、回魔 <strong>+6</strong>、魔防 <strong>+10</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:14px 0 8px;color:var(--gold-bright);">🔨 圖騰購買與升階消耗表（100% 成功）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>階段</th><th>等級限制</th><th>升級所需材料（100% 成功）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>一階藍變圖騰購買</strong></td><td>無</td><td>元寶 × 500</td></tr>
+            <tr><td><strong>一階藍變 → 二階紅變</strong></td><td>Lv 52 以上</td><td>元寶 × 1,500 ＋ 天幣 1,500 萬 ＋ Boss證明 × 15 ＋ 光明的鱗片 × 50 ＋ 金屬塊 × 100</td></tr>
+            <tr><td><strong>二階紅變 → 三階金變</strong></td><td>Lv 80 以上</td><td>元寶 × 3,000 ＋ 天幣 2,500 萬 ＋ Boss證明 × 30 ＋ 光明的鱗片 × 90 ＋ 金屬塊 × 200</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:0.86rem;color:var(--text-muted);">※ 單線畢業總計消耗：元寶 5,000、天幣 4,000 萬、Boss證明 45、光明的鱗片 140、金屬塊 300。三階攻速／射速／施法速皆嚴格逐階遞增。</p>
+    </section>
+
+    <section class="card">
+      <h2>💎 收集材料與保值經濟鏈</h2>
+      <div class="grid-2">
+        <div class="stat-tile">
+          <div class="stat-label">基礎農材全部有用</div>
+          <div class="stat-sub" style="color:var(--text);font-size:0.88rem;line-height:1.7;">
+            • <strong>金屬塊 / 皮革 / 高級皮革</strong>：貫穿暗黑、古老、耀武三階、滅魔四甲、龍甲與真王裝全部製作線。<br>
+            • <strong>四色龍鱗（火／風／水／地）</strong>：全服起跳 <strong>5 個</strong>起（5 → 8 → 10 → 15 → 30），水龍鱗已於海底與水系怪全面補齊與另三色平衡。<br>
+            • <strong>黑色米索莉 / 奇美拉之皮</strong>：暗黑武器與基礎龍甲／飾品核心農材。
+          </div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">王裝與技能書保護機制</div>
+          <div class="stat-sub" style="color:var(--text);font-size:0.88rem;line-height:1.7;">
+            • <strong>核心紅／紫技全面鎖王</strong>：非 Boss 小怪 0 掉落；除搶王直掉外，累積高階／傳說技能殘頁亦可於 <code>99202</code> 100% 保底兌換。<br>
+            • <strong>真系列嚴格不掉落</strong>：全服怪物、地圖與寶箱皆 <strong>0 掉落</strong>，僅能於後續版本開放製作後消耗原王裝與 <strong>死亡騎士之印記 ×50</strong> 鍛造。<br>
+            • <strong>裝備升級絕不倒退</strong>：所有進階武器、防具與套裝皆完成素質遞增校對。
+          </div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:18px;">
+        <a class="btn btn-primary" href="craft.html">查看全部製作配方</a>
+        <a class="btn btn-ghost" href="drops.html">查詢材料掉落怪</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+</body>
+</html>

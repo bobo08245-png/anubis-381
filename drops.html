@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掉落查詢系統 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 掉落查詢</div>
+      <h1 class="page-title">掉落查詢</h1>
+      <p class="page-desc">輸入道具名稱或怪物名稱，即時查詢掉落怪物、數量、實掉機率與已收錄的出沒地圖（自動排除未重生怪物）。</p>
+    </div>
+
+    <section class="search-panel">
+      <label class="search-label" for="q">道具名稱 / 怪物名稱 / 地圖關鍵字</label>
+      <div class="search-row">
+        <input id="q" class="input-text" type="text" placeholder="例如：耀武碎片、衝擊之暈、龍之心、水龍鱗、死亡騎士之印記、傲慢之塔...">
+        <select id="mode-select" class="select-box">
+          <option value="item">依道具分組顯示</option>
+          <option value="mob">依怪物分組顯示</option>
+        </select>
+        <button class="btn btn-primary" id="btn-search">查詢</button>
+        <button class="btn btn-ghost" id="btn-clear">清除</button>
+      </div>
+      <div class="tabs" id="quick-tabs">
+        <button class="tab-btn active" data-filter="all">全部掉落</button>
+        <button class="tab-btn" data-filter="boss">👑 僅看 BOSS</button>
+        <button class="tab-btn" data-filter="toi">🗼 傲慢之塔</button>
+        <button class="tab-btn" data-filter="mapdrop">🗺 指定地圖掉落</button>
+      </div>
+      <div class="tabs" style="margin-top:8px;" id="hot-tags">
+        <span style="font-size:0.8rem;color:var(--text-muted);align-self:center;">熱門查詢：</span>
+        <button class="tab-btn" data-q="耀武">耀武系列</button>
+        <button class="tab-btn" data-q="底比斯">底比斯</button>
+        <button class="tab-btn" data-q="提卡爾">提卡爾</button>
+        <button class="tab-btn" data-q="龍鱗">四色龍鱗</button>
+        <button class="tab-btn" data-q="龍之心">龍之心</button>
+        <button class="tab-btn" data-q="死亡騎士之印記">死亡騎士之印記</button>
+        <button class="tab-btn" data-q="衝擊之暈">衝擊之暈</button>
+        <button class="tab-btn" data-q="反擊屏障">反擊屏障</button>
+        <button class="tab-btn" data-q="魔物的氣息">魔物的氣息</button>
+        <button class="tab-btn" data-q="飾品強化卷軸">飾品強化卷軸</button>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <div id="result-meta">載入全服掉寶資料庫中...</div>
+      <div id="updated-at"></div>
+    </div>
+
+    <div id="drop-results"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+  <script>
+  (async function () {
+    const res = await fetch('data/drops.json');
+    const data = await res.json();
+    document.getElementById('updated-at').textContent = `收錄 ${data.dropCount.toLocaleString('zh-TW')} 筆活怪掉寶｜同步時間：${data.updated}`;
+
+    const qInput = document.getElementById('q');
+    const modeSel = document.getElementById('mode-select');
+    const outEl = document.getElementById('drop-results');
+    const metaEl = document.getElementById('result-meta');
+    let curFilter = 'all';
+
+    function renderMapDrops(q) {
+      const list = data.mapDrops.filter(x => !q || (x.name + ' ' + x.maps).toLowerCase().includes(q));
+      metaEl.textContent = `指定地圖掉落：共 ${list.length} 種道具（地圖徽章證明、抗魔法脛甲、純白萬能藥等）`;
+      if (!list.length) {
+        outEl.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);">查無符合的指定地圖掉落。</div>';
+        return;
+      }
+      outEl.innerHTML = `
+        <section class="drop-group">
+          <div class="drop-group-head">
+            <div class="drop-group-title">🗺 指定地圖全域掉落一覽（w_指定地圖掉落）</div>
+            <span class="badge b-p1">全地圖內掛皆可取得</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>道具名稱</th><th class="num">基準掉率</th><th>出沒地圖</th></tr></thead>
+              <tbody>
+                ${list.map(x => `
+                  <tr>
+                    <td><div class="item-cell">${SiteUtils.icon(x.gfx, x.name)}<strong>${SiteUtils.esc(x.name)}</strong></div></td>
+                    <td class="num" style="color:var(--gold);">${x.pct}%</td>
+                    <td style="color:var(--text-muted);font-size:0.86rem;">${SiteUtils.esc(x.maps)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      const q = qInput.value.trim().toLowerCase();
+      if (curFilter === 'mapdrop') {
+        renderMapDrops(q);
+        return;
+      }
+
+      const mode = modeSel.value;
+      // 未輸入關鍵字且在全部模式時，預設展示熱門核心道具與頂王掉落，避免一次渲染數千組卡頓
+      const needDefaultHint = (!q && curFilter === 'all');
+      const filtered = data.drops.filter(d => {
+        if (curFilter === 'boss' && !d.b) return false;
+        if (curFilter === 'toi' && !d.loc.includes('傲慢之塔')) return false;
+        if (q) {
+          const hay = (d.i + ' ' + d.m + ' ' + d.loc).toLowerCase();
+          if (!hay.includes(q)) return false;
+        } else if (needDefaultHint) {
+          return d.b && d.l >= 70;
+        }
+        return true;
+      });
+
+      const grouped = new Map();
+      for (const d of filtered) {
+        const key = (mode === 'item') ? d.i : `${d.m} (Lv.${d.l})`;
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(d);
+      }
+
+      const MAX_GROUPS = 45;
+      const keys = [...grouped.keys()];
+      const shownKeys = keys.slice(0, MAX_GROUPS);
+
+      if (needDefaultHint) {
+        metaEl.textContent = `未輸入關鍵字，目前預覽 Lv.70+ BOSS 核心掉落（共 ${keys.length} 項，顯示前 ${shownKeys.length} 項；請輸入關鍵字查詢全服 ${data.dropCount.toLocaleString('zh-TW')} 筆掉落）`;
+      } else {
+        metaEl.textContent = `找到 ${keys.length} 組結果（共 ${filtered.length} 筆掉落${keys.length > MAX_GROUPS ? `，僅顯示前 ${MAX_GROUPS} 組，請輸入更精確關鍵字` : ''}）`;
+      }
+
+      if (!shownKeys.length) {
+        outEl.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);">查無符合的掉落紀錄，請嘗試縮短關鍵字或切換「指定地圖掉落」。</div>';
+        return;
+      }
+
+      let html = '';
+      for (const k of shownKeys) {
+        const arr = grouped.get(k);
+        if (mode === 'item') {
+          html += `
+            <section class="drop-group">
+              <div class="drop-group-head">
+                <div class="drop-group-title item-cell">${SiteUtils.icon(arr[0].g, k)}<span>${SiteUtils.esc(k)}（${arr.length} 隻怪）</span></div>
+              </div>
+              <div class="drop-grid">
+                ${arr.slice(0, 30).map(d => `
+                  <div class="drop-cell">
+                    <div class="drop-cell-top">
+                      <span class="drop-mob">${d.b ? '<span class="badge b-boss" style="margin-right:4px;">BOSS</span>' : ''}${SiteUtils.esc(d.m)} <span style="font-size:0.76rem;color:var(--text-muted);">Lv.${d.l}</span></span>
+                      <span class="drop-qty">${SiteUtils.esc(d.q)} 個・${d.p}%</span>
+                    </div>
+                    <div class="drop-loc">出沒地圖：${SiteUtils.esc(d.loc)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          `;
+        } else {
+          const sample = arr[0];
+          html += `
+            <section class="drop-group">
+              <div class="drop-group-head">
+                <div class="drop-group-title">${sample.b ? '<span class="badge b-boss" style="margin-right:6px;">BOSS</span>' : ''}${SiteUtils.esc(k)}（掉 ${arr.length} 種道具）</div>
+                <span style="font-size:0.82rem;color:var(--text-muted);">出沒：${SiteUtils.esc(sample.loc)}</span>
+              </div>
+              <div class="drop-grid">
+                ${arr.slice(0, 36).map(d => `
+                  <div class="drop-cell">
+                    <div class="drop-cell-top">
+                      <span class="drop-mob item-cell">${SiteUtils.icon(d.g, d.i, 'item-icon-sm')}${SiteUtils.esc(d.i)}</span>
+                      <span class="drop-qty">${SiteUtils.esc(d.q)} 個・${d.p}%</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          `;
+        }
+      }
+      outEl.innerHTML = html;
+    }
+
+    document.getElementById('quick-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#quick-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curFilter = btn.dataset.filter;
+      render();
+    });
+
+    document.getElementById('hot-tags').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn || !btn.dataset.q) return;
+      qInput.value = btn.dataset.q;
+      if (curFilter === 'mapdrop') {
+        curFilter = 'all';
+        document.querySelectorAll('#quick-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      }
+      render();
+    });
+
+    document.getElementById('btn-search').addEventListener('click', render);
+    document.getElementById('btn-clear').addEventListener('click', () => { qInput.value = ''; render(); });
+    qInput.addEventListener('keydown', e => { if (e.key === 'Enter') render(); });
+    modeSel.addEventListener('change', render);
+
+    // 支援 URL 參數 ?q=xxx 直達
+    const urlQ = new URLSearchParams(location.search).get('q');
+    if (urlQ) qInput.value = urlQ;
+    render();
+  })();
+  </script>
+</body>
+</html>

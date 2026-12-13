@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冥界戰魂變身圖騰系統 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 冥界戰魂變身圖騰系統</div>
+      <h1 class="page-title">🗿 冥界戰魂變身圖騰系統</h1>
+      <p class="page-desc">
+        三線純血單線直上（藍變 → 紅變 → 金變），100% 升階絕不爆裝！本頁完整收錄遊戲內全部 <strong>21 款實機變身真身外觀圖</strong>、各階動態能力加成與完整升階配方。
+      </p>
+    </div>
+
+    <section class="card">
+      <h2>⚙ 核心規則與機制總覽</h2>
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="stat-tile">
+          <div class="stat-label">購買與升階 NPC</div>
+          <div class="stat-value" style="font-size:1.08rem;">99150 阿努比斯使者</div>
+          <div class="stat-sub">位於主城；嚴格禁止跨線升級，100% 成功</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">變身持續 / 獨立冷卻</div>
+          <div class="stat-value" style="font-size:1.15rem;">20 分 / 60 分</div>
+          <div class="stat-sub">單顆實體圖騰獨立記錄冷卻，重登不重置</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">動態能力與防誤按</div>
+          <div class="stat-value" style="font-size:1.12rem;">變身即觸發</div>
+          <div class="stat-sub">變身結束即刻扣除；生效中切換具 8 秒覆蓋確認</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">攻速 / 射速 / 施法速</div>
+          <div class="stat-value" style="font-size:1.15rem;">逐階嚴格遞增</div>
+          <div class="stat-sub">藍 → 紅 → 金三階速度與屬性全面躍升</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:8px;">🔨 三階購買與升階消耗表（100% 成功）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>階級進化</th><th>等級限制</th><th>升級所需材料（100% 成功・保留原線純血）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5595.png" alt="藍圖騰"><strong>一階藍變圖騰購買</strong></div></td>
+              <td>無限制</td>
+              <td><strong>元寶 × 500</strong>（三線任選：近戰／遠程／魔法）</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5593.png" alt="紅圖騰"><strong>一階藍變 → 二階紅變</strong></div></td>
+              <td><strong>Lv 52 以上</strong></td>
+              <td>原一階藍變圖騰 ＋ <strong>元寶 × 1,500</strong> ＋ 天幣 <strong>1,500 萬</strong> ＋ Boss證明 × <strong>15</strong> ＋ 光明的鱗片 × <strong>50</strong> ＋ 金屬塊 × <strong>100</strong></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5592.png" alt="金圖騰"><strong>二階紅變 → 三階金變</strong></div></td>
+              <td><strong>Lv 80 以上</strong></td>
+              <td>原二階紅變圖騰 ＋ <strong>元寶 × 3,000</strong> ＋ 天幣 <strong>2,500 萬</strong> ＋ Boss證明 × <strong>30</strong> ＋ 光明的鱗片 × <strong>90</strong> ＋ 金屬塊 × <strong>200</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:12px;">
+        💡 <strong>單線畢業總消耗</strong>：元寶 <strong>5,000</strong>、天幣 <strong>4,000 萬</strong>、Boss證明 <strong>45</strong>、光明的鱗片 <strong>140</strong>、金屬塊 <strong>300</strong>。所有農材（光明的鱗片、金屬塊、Boss證明）皆可透過日常打怪與搶王累積。
+      </div>
+    </section>
+
+    <section class="search-panel">
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+        <div>
+          <span class="search-label" style="margin-bottom:6px;">依路線篩選（近戰 / 遠程 / 魔法）</span>
+          <div class="tabs" id="line-tabs">
+            <button class="tab-btn active" data-line="all">全部路線（21 款）</button>
+            <button class="tab-btn" data-line="melee">⚔ 近戰純血線（11 款）</button>
+            <button class="tab-btn" data-line="bow">🏹 遠程純血線（4 款）</button>
+            <button class="tab-btn" data-line="magic">🔮 魔法純血線（6 款）</button>
+          </div>
+        </div>
+        <div>
+          <span class="search-label" style="margin-bottom:6px;">依階級篩選（藍 / 紅 / 金）</span>
+          <div class="tabs" id="tier-tabs">
+            <button class="tab-btn active" data-tier="all">全部階級</button>
+            <button class="tab-btn" data-tier="blue">🔵 一階藍變</button>
+            <button class="tab-btn" data-tier="red">🔴 二階紅變</button>
+            <button class="tab-btn" data-tier="gold">👑 三階金變</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="totem-showcase"></div>
+
+    <section class="card" style="margin-top:24px;">
+      <h2>📊 三線三階動態能力加成完整對照總表</h2>
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.88rem;">下列能力加成直接讀取自伺服器 <code>config/totem.properties</code>，僅於圖騰變身 20 分鐘期間動態生效，變身結束或切換其他變身時自動扣除：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>圖騰道具名稱</th>
+              <th>階級 / 路線</th>
+              <th>適用職業</th>
+              <th>近傷/命</th>
+              <th>遠傷/命</th>
+              <th>魔攻/命</th>
+              <th>減傷</th>
+              <th>HP / MP</th>
+              <th>回魔 / 魔防</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5595.png" alt="藍戰魂"><strong>藍．戰魂騎士圖騰</strong></div></td>
+              <td>一階藍變・近戰</td><td>王/騎/黑/龍</td>
+              <td><strong>+1 / +1</strong></td><td>—</td><td>—</td><td><strong>+1</strong></td><td>+30 / —</td><td>— / —</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5595.png" alt="藍疾風"><strong>藍．疾風巡守圖騰</strong></div></td>
+              <td>一階藍變・遠程</td><td>妖精</td>
+              <td>—</td><td><strong>+1 / +1</strong></td><td>—</td><td>—</td><td>+30 / —</td><td>+1 / —</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5595.png" alt="藍秘法"><strong>藍．秘法學者圖騰</strong></div></td>
+              <td>一階藍變・魔法</td><td>法師/幻術</td>
+              <td>—</td><td>—</td><td><strong>+1 / +1</strong></td><td>—</td><td>— / +30</td><td>+2 / —</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5593.png" alt="紅焚焰"><strong>紅．焚焰死騎圖騰</strong></div></td>
+              <td>二階紅變・近戰</td><td>王/騎/黑/龍</td>
+              <td><strong>+2 / +3</strong></td><td>—</td><td>—</td><td><strong>+2</strong></td><td>+80 / —</td><td>— / —</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5593.png" alt="紅月影"><strong>紅．月影弓神圖騰</strong></div></td>
+              <td>二階紅變・遠程</td><td>妖精</td>
+              <td>—</td><td><strong>+2 / +3</strong></td><td>—</td><td>—</td><td>+60 / +30</td><td>+2 / —</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5593.png" alt="紅赤焰"><strong>紅．赤焰魔導圖騰</strong></div></td>
+              <td>二階紅變・魔法</td><td>法師/幻術</td>
+              <td>—</td><td>—</td><td><strong>+2 / +2</strong></td><td>—</td><td>— / +60</td><td>+4 / +5</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5592.png" alt="金近戰"><strong>金．至尊近戰圖騰</strong></div></td>
+              <td>三階金變・近戰</td><td>王/騎/黑/龍</td>
+              <td><strong>+4 / +4</strong></td><td>—</td><td>—</td><td><strong>+4</strong></td><td>+150 / —</td><td>— / +10</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5592.png" alt="金神射"><strong>金．至尊神射圖騰</strong></div></td>
+              <td>三階金變・遠程</td><td>妖精</td>
+              <td>—</td><td><strong>+4 / +5</strong></td><td>—</td><td><strong>+2</strong></td><td>+120 / +60</td><td>+4 / +10</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img class="item-icon" src="img/icons/5592.png" alt="金魔神"><strong>金．至尊魔神圖騰</strong></div></td>
+              <td>三階金變・魔法</td><td>法師/幻術</td>
+              <td>—</td><td>—</td><td><strong>+4 / +4</strong></td><td><strong>+2</strong></td><td>+100 / +100</td><td>+6 / +10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <a class="btn btn-primary" href="drops.html?q=%E5%85%89%E6%98%8E%E7%9A%84%E9%B1%97%E7%89%87">查詢光明的鱗片掉落</a>
+        <a class="btn btn-ghost" href="drops.html?q=%E9%87%91%E5%B1%AC%E5%A1%8A">查詢金屬塊掉落</a>
+        <a class="btn btn-ghost" href="drops.html?q=Boss%E8%AD%89%E6%98%8E">查詢 Boss證明掉落</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+  <script>
+  (function () {
+    const SECTIONS = [
+      {
+        tier: 'blue',
+        title: '🔵 一階藍變圖騰・實機變身外觀（3 款）',
+        desc: '主城 99150 直接以 500 元寶購買入手，無等級限制，開啟純血變身之路。',
+        cards: [
+          {
+            poly: 23565, line: 'melee', icon: 5595, pill: '一階藍變・近戰',
+            name: '鋼鐵阿頓', totem: '藍．戰魂騎士圖騰', cls: '王族 / 騎士 / 黑妖 / 龍騎',
+            stats: ['近戰傷 +1', '近戰命中 +1', '傷害減免 +1', 'HP +30']
+          },
+          {
+            poly: 12314, line: 'bow', icon: 5595, pill: '一階藍變・遠程',
+            name: '絲莉安', totem: '藍．疾風巡守圖騰', cls: '妖精專屬遠程',
+            stats: ['遠戰傷 +1', '遠戰命中 +1', 'HP +30', '回魔 +1']
+          },
+          {
+            poly: 24239, line: 'magic', icon: 5595, pill: '一階藍變・魔法',
+            name: '莉茲', totem: '藍．秘法學者圖騰', cls: '法師 / 幻術師',
+            stats: ['魔攻 +1', '魔法命中 +1', 'MP +30', '回魔 +2']
+          }
+        ]
+      },
+      {
+        tier: 'red',
+        title: '🔴 二階紅變圖騰・實機變身外觀（4 款・近戰雙選）',
+        desc: '角色 Lv 52 以上可 100% 升階；近戰紅變可於「傳說烈焰死騎」與「神話龍鬥士」之間雙外觀任選！',
+        cards: [
+          {
+            poly: 24019, line: 'melee', icon: 5593, pill: '二階紅變・近戰選一',
+            name: '傳說烈焰死騎', totem: '紅．焚焰死騎圖騰', cls: '王族 / 騎士 / 黑妖 / 龍騎 (Lv52+)',
+            stats: ['近戰傷 +2', '近戰命中 +3', '傷害減免 +2', 'HP +80']
+          },
+          {
+            poly: 662, line: 'melee', icon: 5593, pill: '二階紅變・近戰選二',
+            name: '神話龍鬥士', totem: '紅．焚焰死騎圖騰（雙外觀）', cls: '王族 / 騎士 / 黑妖 / 龍騎 (Lv52+)',
+            stats: ['近戰傷 +2', '近戰命中 +3', '傷害減免 +2', 'HP +80']
+          },
+          {
+            poly: 19995, line: 'bow', icon: 5593, pill: '二階紅變・遠程',
+            name: '赫發斯特斯', totem: '紅．月影弓神圖騰', cls: '妖精專屬遠程 (Lv52+)',
+            stats: ['遠戰傷 +2', '遠戰命中 +3', 'HP +60', 'MP +30', '回魔 +2']
+          },
+          {
+            poly: 24014, line: 'magic', icon: 5593, pill: '二階紅變・魔法',
+            name: '紅白巴風特', totem: '紅．赤焰魔導圖騰', cls: '法師 / 幻術師 (Lv52+)',
+            stats: ['魔攻 +2', '魔法命中 +2', 'MP +60', '回魔 +4', '魔防 +5']
+          }
+        ]
+      },
+      {
+        tier: 'gold',
+        title: '👑 三階金變圖騰・神話真身外觀全覽（14 款・依職業性別自動對應）',
+        desc: '角色 Lv 80 以上 100% 終極升階！使用後自動依自身職業與性別幻化為專屬神話真身，享有全服頂尖攻速、射速與施法速。',
+        cards: [
+          {
+            poly: 24599, line: 'melee', icon: 5592, pill: '三階金變・王族男',
+            name: '神話男王族', totem: '金．至尊近戰圖騰', cls: '男性王族自動對應',
+            stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
+            poly: 24604, line: 'melee', icon: 5592, pill: '三階金變・王族女',
+            name: '神話女王族', totem: '金．至尊近戰圖騰', cls: '女性王族自動對應',
+            stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
+            poly: 20044, line: 'melee', icon: 5592, pill: '三階金變・騎士男',
+            name: '神話男騎士', totem: '金．至尊近戰圖騰', cls: '男性騎士自動對應',
+            stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
+            poly: 20049, line: 'melee', icon: 5592, pill: '三階金變・騎士女',
+            name: '神話女騎士', totem: '金．至尊近戰圖騰', cls: '女性騎士自動對應',
+            stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
+            poly: 6111, line: 'melee', icon: 5592, pill: '三階金變・黑妖男',
+            name: '神話男黑妖', totem: '金．至尊近戰圖騰', cls: '男性黑暗妖精自動對應',
+            stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
+            poly: 6106, line: 'melee', icon: 5592, pill: '三階金變・黑妖女',
+            name: '神話女黑妖', totem: '金．至尊近戰圖騰', cls: '女性黑暗妖精自動對應',
+            stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
+            poly: 24204, line: 'melee', icon: 5592, pill: '三階金變・龍騎男',
+            name: '神話男龍騎', totem: '金．至尊近戰圖騰', cls: '男性龍騎士自動對應',
+            stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
+            poly: 24209, line: 'melee', icon: 5592, pill: '三階金變・龍騎女',
+            name: '神話女龍騎', totem: '金．至尊近戰圖騰', cls: '女性龍騎士自動對應',
+            stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
+            poly: 20014, line: 'bow', icon: 5592, pill: '三階金變・妖精男',
+            name: '風暴神射手', totem: '金．至尊神射圖騰', cls: '男性妖精自動對應（頂射速）',
+            stats: ['遠戰傷 +4', '遠戰命中 +5', '減傷 +2', 'HP +120', 'MP +60', '回魔 +4', '魔防 +10']
+          },
+          {
+            poly: 20019, line: 'bow', icon: 5592, pill: '三階金變・妖精女',
+            name: '月之絲莉安', totem: '金．至尊神射圖騰', cls: '女性妖精自動對應（頂射速）',
+            stats: ['遠戰傷 +4', '遠戰命中 +5', '減傷 +2', 'HP +120', 'MP +60', '回魔 +4', '魔防 +10']
+          },
+          {
+            poly: 573, line: 'magic', icon: 5592, pill: '三階金變・法師男',
+            name: '神話男法師', totem: '金．至尊魔神圖騰', cls: '男性法師自動對應（頂施法速）',
+            stats: ['魔攻 +4', '魔法命中 +4', '減傷 +2', 'HP +100', 'MP +100', '回魔 +6', '魔防 +10']
+          },
+          {
+            poly: 584, line: 'magic', icon: 5592, pill: '三階金變・法師女',
+            name: '神話女法師', totem: '金．至尊魔神圖騰', cls: '女性法師自動對應（頂施法速）',
+            stats: ['魔攻 +4', '魔法命中 +4', '減傷 +2', 'HP +100', 'MP +100', '回魔 +6', '魔防 +10']
+          },
+          {
+            poly: 574, line: 'magic', icon: 5592, pill: '三階金變・幻術男',
+            name: '神話男幻術', totem: '金．至尊魔神圖騰', cls: '男性幻術師自動對應（頂施法速）',
+            stats: ['魔攻 +4', '魔法命中 +4', '減傷 +2', 'HP +100', 'MP +100', '回魔 +6', '魔防 +10']
+          },
+          {
+            poly: 23654, line: 'magic', icon: 5592, pill: '三階金變・幻術女',
+            name: '神話女幻術', totem: '金．至尊魔神圖騰', cls: '女性幻術師自動對應（頂施法速）',
+            stats: ['魔攻 +4', '魔法命中 +4', '減傷 +2', 'HP +100', 'MP +100', '回魔 +6', '魔防 +10']
+          }
+        ]
+      }
+    ];
+
+    let curLine = 'all';
+    let curTier = 'all';
+    const root = document.getElementById('totem-showcase');
+
+    function render() {
+      let html = '';
+      for (const sec of SECTIONS) {
+        if (curTier !== 'all' && sec.tier !== curTier) continue;
+        const cards = sec.cards.filter(c => curLine === 'all' || c.line === curLine);
+        if (!cards.length) continue;
+        html += `
+          <section class="card">
+            <h2>${sec.title}</h2>
+            <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.9rem;">${sec.desc}</p>
+            <div class="totem-grid">
+              ${cards.map(c => `
+                <article class="totem-card tier-${sec.tier}">
+                  <div class="totem-stage">
+                    <span class="totem-tier-pill">${SiteUtils.esc(c.pill)}</span>
+                    <span class="totem-item-badge" title="${SiteUtils.esc(c.totem)}">
+                      <img src="img/icons/${c.icon}.png" alt="${SiteUtils.esc(c.totem)}">
+                    </span>
+                    <img class="totem-sprite" src="img/totems/poly_${c.poly}.png" alt="${SiteUtils.esc(c.name)}">
+                  </div>
+                  <div class="totem-body">
+                    <div class="totem-morph-name">${SiteUtils.esc(c.name)}</div>
+                    <div class="totem-sub">對應圖騰：<strong>${SiteUtils.esc(c.totem)}</strong></div>
+                    <div class="totem-sub">適用職業：${SiteUtils.esc(c.cls)}</div>
+                    <div class="totem-stats">
+                      ${c.stats.map(s => `<span class="stat-chip">${SiteUtils.esc(s)}</span>`).join('')}
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+      root.innerHTML = html || '<div class="card" style="text-align:center;color:var(--text-muted);">目前篩選條件無符合之變身圖騰。</div>';
+    }
+
+    document.getElementById('line-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#line-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curLine = btn.dataset.line;
+      render();
+    });
+
+    document.getElementById('tier-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#tier-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curTier = btn.dataset.tier;
+      render();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

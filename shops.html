@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主城與商城價目表 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 主城與商城價目表</div>
+      <h1 class="page-title">主城與商城價目表</h1>
+      <p class="page-desc">主城天幣武器／防具商、元寶商城、綁定元寶與推廣幣商店全品項透明公開（綁元與推廣商店為元寶價 +20% 基準）。</p>
+    </div>
+
+    <section class="search-panel">
+      <label class="search-label" for="q">搜尋商品名稱（例如：力量手套、幽暗、保護卷軸、飾品強化卷軸）</label>
+      <div class="search-row">
+        <input id="q" class="input-text" type="text" placeholder="輸入商品關鍵字...">
+        <button class="btn btn-ghost" id="btn-clear">清除</button>
+      </div>
+      <div class="tabs" id="shop-tabs"></div>
+    </section>
+
+    <div class="meta-bar">
+      <div id="result-meta">載入商店資料中...</div>
+      <div id="updated-at"></div>
+    </div>
+
+    <div id="shop-container"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+  <script>
+  (async function () {
+    const res = await fetch('data/shops.json');
+    const data = await res.json();
+    document.getElementById('updated-at').textContent = '資料庫同步時間：' + data.updated;
+
+    const tabsEl = document.getElementById('shop-tabs');
+    let curShop = 'all';
+    tabsEl.innerHTML = `<button class="tab-btn active" data-shop="all">全部商店</button>` +
+      data.shops.map(s => `<button class="tab-btn" data-shop="${s.npcId}">${SiteUtils.esc(s.title)}（${s.items.length}）</button>`).join('');
+
+    const qInput = document.getElementById('q');
+    const outEl = document.getElementById('shop-container');
+    const metaEl = document.getElementById('result-meta');
+
+    function render() {
+      const q = qInput.value.trim().toLowerCase();
+      let totalShown = 0;
+      let html = '';
+      for (const s of data.shops) {
+        if (curShop !== 'all' && String(s.npcId) !== curShop) continue;
+        const items = s.items.filter(it => !q || (it.name + ' ' + it.stat).toLowerCase().includes(q));
+        if (!items.length) continue;
+        totalShown += items.length;
+        html += `
+          <section class="drop-group">
+            <div class="drop-group-head">
+              <div class="drop-group-title">${SiteUtils.esc(s.title)}（NPC ${s.npcId}）</div>
+              <span class="badge b-gold">交易幣別：${SiteUtils.esc(s.currency)}</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>商品名稱</th><th>說明／素質</th><th class="num">單價</th></tr></thead>
+                <tbody>
+                  ${items.map(it => `
+                    <tr>
+                      <td><div class="item-cell">${SiteUtils.icon(it.gfx, it.name)}<div><strong>${SiteUtils.esc(it.name)}</strong>${it.pack > 1 ? ` <span class="badge b-p1">×${it.pack}</span>` : ''}</div></div></td>
+                      <td style="color:var(--text-muted);font-size:0.85rem;">${SiteUtils.esc(it.stat || '-')}</td>
+                      <td class="num" style="color:var(--gold);font-weight:700;">${SiteUtils.fmtNum(it.price)} ${SiteUtils.esc(s.currency)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+      metaEl.textContent = `顯示 ${totalShown} 筆上架商品`;
+      outEl.innerHTML = html || '<div class="card" style="text-align:center;color:var(--text-muted);">查無符合商品。</div>';
+    }
+
+    tabsEl.addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      tabsEl.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curShop = btn.dataset.shop;
+      render();
+    });
+    qInput.addEventListener('input', render);
+    document.getElementById('btn-clear').addEventListener('click', () => { qInput.value = ''; render(); });
+    render();
+  })();
+  </script>
+</body>
+</html>
