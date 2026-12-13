@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>娃娃系統總覽 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .tier-w { color: #f5f5f5; font-weight: 700; }
+    .tier-g { color: #69c98c; font-weight: 700; }
+    .tier-b { color: #7ab7f0; font-weight: 700; }
+    .tier-r { color: #f07b7b; font-weight: 700; }
+    .tier-p { color: #c593f7; font-weight: 700; }
+    .tier-y { color: #f3c98b; font-weight: 700; }
+    .doll-card {
+      background: rgba(20, 15, 11, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .doll-card h3 {
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .doll-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 獨立系統專頁 / 娃娃系統</div>
+      <h1 class="page-title">🧸 魔法娃娃系統大全（獨立專頁）</h1>
+      <p class="page-desc">三大獨立欄位最多同時攜帶 3 隻不同類娃娃（一般＋補助＋特殊），涵蓋 6 階天M合成、紫金 100% 指定互換、四龍神話進階、經驗公主 +50% 與橘熾四色成長體系。</p>
+    </div>
+
+    <div class="callout">
+      📌 <strong>攜帶規則與限制（實機設定）：</strong><br>
+      • <strong>三大欄位同時並存：</strong>「一般魔法娃娃（1 隻）」＋「補助魔法娃娃（1 隻）」＋「特殊娃娃（1 隻）」＝ 最多同時召喚 <strong>3 隻不同類娃娃</strong>，能力完全疊加！<br>
+      • <strong>兩項禁止：</strong>① <strong>禁止攜帶相同款式的娃娃</strong>；② <strong>攻城戰旗幟範圍內禁止召喚與攜帶娃娃</strong>（<code>war_doll = false</code>）。
+    </div>
+
+    <section class="card">
+      <h2>🧩 三大娃娃欄位定位一覽</h2>
+      <div class="grid-3">
+        <div class="stat-tile">
+          <div style="margin-bottom:6px;"><span class="badge b-gold">欄位 1・限 1 隻（mode=0）</span></div>
+          <div class="stat-value" style="font-size:1.15rem;">一般魔法娃娃</div>
+          <div class="stat-sub">主力戰鬥／功能娃娃（全 263 款）。由 <strong>魔法娃娃箱子（83012）</strong> 開出並於 <strong>娃娃合成 NPC（93064）</strong> 依白→綠→藍→紅→紫→金 6 階合成，頂階四龍寶寶更可一路進化為<strong>神話級</strong>！</div>
+        </div>
+        <div class="stat-tile">
+          <div style="margin-bottom:6px;"><span class="badge b-p1">欄位 2・限 1 隻（mode=1）</span></div>
+          <div class="stat-value" style="font-size:1.15rem;">補助魔法娃娃（經驗公主）</div>
+          <div class="stat-sub">代表為 <strong>魔法娃娃：經驗公主</strong>（已完成品、不再升階）。常駐 <strong>HP+50、MP+25、負重 +25%、狩獵經驗值 +50%</strong>（<code>Doll_Exp</code> 直接疊加伺服器 20 倍與經驗藥水），完全不搶主力娃娃欄位！</div>
+        </div>
+        <div class="stat-tile">
+          <div style="margin-bottom:6px;"><span class="badge b-p2">欄位 3・限 1 隻（mode=2）</span></div>
+          <div class="stat-value" style="font-size:1.15rem;">特殊成長娃娃（橘熾四色）</div>
+          <div class="stat-sub">代表為 <strong>橘熾娃娃：紅火／黃燄／綠光／藍炙</strong>。搭配 <strong>魔法娃娃成長藥劑（橘熾，60219）</strong> 6 階成長，<strong>失敗不爆不退階</strong>，完美補足近戰、遠程、回魔或坦防屬性！</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚗ 6 階魔法娃娃合成系統（NPC 93064 ｜ map 800：32808, 32952）</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        舊中階兌換已關閉，一般魔法娃娃統一於主城南底 <strong>娃娃合成（93064）</strong> 以 <strong>3 隻相同娃娃</strong> 合成下一階禮盒（失敗不退還）。<strong>金色是目前合成頂階</strong>（暫不開放往上合），並提供 <strong>100% 紫換／金換</strong> 解決抽到重複或非本職痛點！
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>階級</th>
+              <th>合成條件</th>
+              <th>成功率</th>
+              <th>產物</th>
+              <th>實機對應娃娃名單與代表能力</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tier-w">1 階・白色</span></td>
+              <td>相同白娃 ×3</td>
+              <td style="color:var(--accent-green);font-weight:700;">90%</td>
+              <td>綠色娃娃禮盒</td>
+              <td>野狼寶寶、奎斯坦修、希爾黛斯、蛇女、肥肥、高侖、雪怪、木偶</td>
+            </tr>
+            <tr>
+              <td><span class="tier-g">2 階・綠色</span></td>
+              <td>相同綠娃 ×3</td>
+              <td style="color:var(--accent-green);font-weight:700;">70%</td>
+              <td>藍色娃娃禮盒</td>
+              <td>小思克巴（回魔+15）、長老、亞力安、聖誕雪人、美人魚（水底呼吸/回魔）、熔岩高崙、阿魯巴</td>
+            </tr>
+            <tr>
+              <td><span class="tier-b">3 階・藍色</span></td>
+              <td>相同藍娃 ×3</td>
+              <td style="color:var(--accent-blue);font-weight:700;">50%</td>
+              <td>紅色娃娃禮盒</td>
+              <td>食人妖精王、飛龍、黑長者（魔攻+3/回魔+15）、思克巴女皇（魔攻+3/回魔+12/MP+20）、巨人、鑽石高崙</td>
+            </tr>
+            <tr>
+              <td><span class="tier-r">4 階・紅色</span></td>
+              <td>相同紅娃 ×3</td>
+              <td style="color:var(--gold);font-weight:700;">40%</td>
+              <td>紫色娃娃禮盒</td>
+              <td>騎士范德（AC-7/近傷+4/命中+2/減傷+3/抗暈+8/暈等+2）、幻象眼魔、巫妖（AC-7/近傷+4/魔攻+4/減傷+3/MP+60）、獨眼巨人</td>
+            </tr>
+            <tr>
+              <td><span class="tier-p">5 階・紫色</span></td>
+              <td>相同紫娃 ×3</td>
+              <td style="color:var(--accent-red);font-weight:700;">30%</td>
+              <td>金色娃娃禮盒</td>
+              <td>惡魔、木乃伊王（遠傷+6/遠命+5）、艾莉絲（魔攻+6/回魔+20）、死亡騎士（AC-10/近遠傷+3/減傷+7/5%地獄火）</td>
+            </tr>
+            <tr>
+              <td><span class="tier-p">紫色指定互換</span></td>
+              <td>另 3 種紫娃各 ×1</td>
+              <td style="color:var(--accent-green);font-weight:700;">100%</td>
+              <td>自選指定紫娃</td>
+              <td>於「惡魔／木乃伊王／艾莉絲／死亡騎士」4 隻中 100% 必換指定那 1 隻</td>
+            </tr>
+            <tr>
+              <td><span class="tier-y">金色指定互換</span></td>
+              <td>任 2 隻不同金娃</td>
+              <td style="color:var(--accent-green);font-weight:700;">100%</td>
+              <td>自選四龍寶寶</td>
+              <td>於「寶寶-巴拉卡斯／林德拜爾／法利昂／安塔瑞斯」4 隻頂階金娃中 100% 必換</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🐉 頂階「四龍寶寶」終極進階（四龍娃娃升階藥劑 61017）</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        金色四龍寶寶使用 <strong>四龍娃娃升階藥劑（61017）</strong> 可一路進階：<strong>寶寶 → 壹級（10%）→ 貳級（9%）→ 傳說（8%）→ 神話（4%）</strong>；採 <code>mode=0</code> 安全機制，<strong>失敗僅消耗藥劑、絕不爆娃也不退階</strong>！召喚時間 3,600 秒且自帶通暢＋體魄（神話再加靈魂昇華）。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>四龍系列</th>
+              <th>推薦職業</th>
+              <th>寶寶階（初始金娃）</th>
+              <th>神話階（滿階終極能力）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--accent-red);">巴拉卡斯（火龍）</strong></td>
+              <td>騎士／黑妖／龍騎／力王</td>
+              <td>通暢/體魄、近命+2、近傷+2、減傷+2、4%減傷+15</td>
+              <td>通暢/體魄/靈魂昇華、<strong>近命+10、近傷+10、額外近傷+5、減傷+6、AC-5、6%金箍震擊</strong>、4%減傷+15</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-blue);">林德拜爾（風龍）</strong></td>
+              <td>敏弓妖精</td>
+              <td>通暢/體魄、遠命+2、遠傷+1、回魔+1、4%減傷+15</td>
+              <td>通暢/體魄/靈魂昇華/暴風神射、<strong>遠命+8、遠傷+10、回魔+10、AC-10、抗暈+5、6%炎龍彈</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-purple);">法利昂（水龍）</strong></td>
+              <td>法師／幻術／智妖／魅王</td>
+              <td>通暢/體魄、64秒回血30/回魔5、魔攻+1、魅力+1</td>
+              <td>通暢/體魄/靈魂昇華、<strong>32秒回血150、64秒回魔21、魔攻+9、魅力+3、抗暈+5、減傷+3、HP+50、6%流沙瀑布</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-green);">安塔瑞斯（地龍）</strong></td>
+              <td>體騎／體龍／體補法</td>
+              <td>通暢/體魄、AC-3、MR+10、HP+50、減傷+1、4%減傷+15</td>
+              <td>通暢/體魄/靈魂昇華、<strong>HP+250、MR+25、減傷+8、2%攻擊迴避、6%金箍震擊</strong>、4%減傷+15</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔥 特殊欄位：橘熾四色成長娃娃（mode=2，不與一般／經驗娃衝突）</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        使用 <strong>魔法娃娃成長藥劑（橘熾，60219）</strong> 進行 6 階升級（升級時請先收回娃娃）：<strong>初始 → 燃燒（80%）→ 猛烈（40%）→ 爆發（20%）→ 雷厲（15%）→ 猖狂（10%）</strong>；<strong>失敗僅消耗藥劑、不爆不退階</strong>！
+      </p>
+      <div class="grid-4">
+        <div class="doll-card">
+          <h3 style="color:var(--accent-red);">紅火（近戰）<span class="badge b-p3">近傷命中</span></h3>
+          <p>
+            <strong>初始：</strong>近命+1<br>
+            <strong>燃燒：</strong>近命+1、近傷+1、HP+10<br>
+            <strong>猛烈：</strong>近命+2、近傷+1、HP+15<br>
+            <strong>爆發：</strong>近命+2、近傷+2、HP+20<br>
+            <strong>雷厲：</strong>近命+3、近傷+3、HP+25<br>
+            <strong style="color:var(--gold);">猖狂（頂）：近命+5、近傷+5、HP+35</strong>
+          </p>
+        </div>
+        <div class="doll-card">
+          <h3 style="color:var(--gold);">黃燄（遠程）<span class="badge b-gold">遠傷遠命</span></h3>
+          <p>
+            <strong>初始：</strong>遠傷+1<br>
+            <strong>燃燒：</strong>遠傷+1、遠命+1<br>
+            <strong>猛烈：</strong>遠傷+1、遠命+2<br>
+            <strong>爆發：</strong>遠傷+2、遠命+2<br>
+            <strong>雷厲：</strong>遠傷+3、遠命+3<br>
+            <strong style="color:var(--gold);">猖狂（頂）：遠傷+5、遠命+5、HP+15、MP+15</strong>
+          </p>
+        </div>
+        <div class="doll-card">
+          <h3 style="color:var(--accent-green);">綠光（回魔）<span class="badge b-p1">法師續航</span></h3>
+          <p>
+            <strong>初始：</strong>回魔+6<br>
+            <strong>燃燒：</strong>回魔+8、MP+10<br>
+            <strong>猛烈：</strong>回魔+9、MP+10<br>
+            <strong>爆發：</strong>回魔+12、MP+15、負重+2%<br>
+            <strong>雷厲：</strong>回魔+14、MP+20、負重+4%<br>
+            <strong style="color:var(--gold);">猖狂（頂）：回魔+21、MP+30、負重+7%、減傷+3</strong>
+          </p>
+        </div>
+        <div class="doll-card">
+          <h3 style="color:var(--accent-blue);">藍炙（坦防）<span class="badge b-p2">減傷抗魔</span></h3>
+          <p>
+            <strong>初始：</strong>AC-1<br>
+            <strong>燃燒：</strong>AC-1、MR+2<br>
+            <strong>猛烈：</strong>AC-2、MR+4<br>
+            <strong>爆發：</strong>AC-2、MR+6、4%減傷+5<br>
+            <strong>雷厲：</strong>AC-3、MR+8、4%減傷+10<br>
+            <strong style="color:var(--gold);">猖狂（頂）：AC-5、MR+12、4%減傷+15</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🏪 娃娃商城與隨身祭司體系價目速查</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>道具名稱</th><th class="num">元寶</th><th class="num">綁定元寶</th><th class="num">推廣幣</th><th>取得與用途說明</th></tr></thead>
+          <tbody>
+            <tr><td><strong>魔法娃娃箱子（83012）</strong></td><td class="num">3,000</td><td class="num">4,500</td><td class="num">6,900</td><td>開出各階魔法娃娃（亦為 <a href="arcade.html">驚喜抽抽樂</a> 尊爵豪抽全服大獎！）</td></tr>
+            <tr><td><strong>橘熾娃娃（紅火/黃燄/綠光/藍炙）</strong></td><td class="num">1,500</td><td class="num">2,250</td><td class="num">—</td><td>特殊娃娃欄位（mode=2），可與一般娃娃＋經驗公主同時召喚</td></tr>
+            <tr><td><strong>魔法娃娃成長藥劑（橘熾，60219）</strong></td><td class="num">100</td><td class="num">150</td><td class="num">230</td><td>橘熾娃娃升級用（驚喜抽抽樂幸運抽 6% ／ 尊爵豪抽 12% 產出）</td></tr>
+            <tr><td><strong>初級隨身祭司（90045）</strong></td><td class="num">1,000</td><td class="num">1,500</td><td class="num">—</td><td>隨身自動輔助夥伴（尊爵豪抽 0.5% 亦可抽得）</td></tr>
+            <tr><td><strong>祭司升級石（90042）</strong></td><td class="num">200</td><td class="num">300</td><td class="num">—</td><td>升級隨身祭司階級（尊爵豪抽 3% 產出）</td></tr>
+            <tr><td><strong>24H ／ 168H 能量石</strong></td><td class="num">80 ／ 500</td><td class="num">120 ／ 750</td><td class="num">—</td><td>隨身祭司續航能量補充</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+</body>
+</html>

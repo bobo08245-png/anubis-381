@@ -4,8 +4,11 @@
 (function () {
   const NAV_ITEMS = [
     { href: 'index.html',     label: '首頁' },
+    { href: 'classes.html',   label: '職業流派' },
     { href: 'guide.html',     label: '遊戲設定' },
+    { href: 'dolls.html',     label: '娃娃系統' },
     { href: 'totems.html',    label: '變身圖騰' },
+    { href: 'arcade.html',    label: '小瑪莉＆新系統' },
     { href: 'craft.html',     label: '高階製作' },
     { href: 'items.html',     label: '裝備圖鑑' },
     { href: 'shops.html',     label: '主城商城' },
@@ -44,10 +47,13 @@
   if (footerEl) {
     footerEl.className = 'site-footer';
     footerEl.innerHTML = `
-      <div>Anubis 天堂 3.81 — 長久耐玩微變伺服器｜所有數據皆由資料庫即時同步</div>
+      <div>Anubis 天堂 3.81 — 非寶版長久耐玩伺服器｜所有數據皆由資料庫即時同步</div>
       <div style="margin-top:6px;">
+        <a href="classes.html">職業流派</a> ・
         <a href="guide.html">遊戲設定</a> ・
+        <a href="dolls.html">娃娃系統</a> ・
         <a href="totems.html">變身圖騰</a> ・
+        <a href="arcade.html">小瑪莉＆新系統</a> ・
         <a href="craft.html">高階製作</a> ・
         <a href="drops.html">掉落查詢</a> ・
         <a href="festivals.html">自動節慶＆下雪</a>
