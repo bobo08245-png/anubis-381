@@ -3,89 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>七職 21 流派與素質門檻 — Anubis 天堂 3.81</title>
+  <title>七大職業與 21 流派配點 — Anubis 天堂 3.81</title>
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .subtab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
-    .subtab-btn {
-      background: rgba(34, 25, 18, 0.9);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 15px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.18s ease;
-    }
-    .subtab-btn:hover { color: var(--text); border-color: var(--border-strong); }
-    .subtab-btn.active {
-      background: linear-gradient(135deg, rgba(168, 96, 42, 0.45), rgba(88, 52, 20, 0.72));
-      color: var(--gold);
-      border-color: var(--border-strong);
-      box-shadow: 0 0 12px rgba(243, 201, 139, 0.22);
-    }
-    .class-panel { display: none; }
-    .class-panel.active { display: block; }
-    .meta-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .meta-chips span {
-      background: rgba(243, 201, 139, 0.08);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.84rem;
-      color: var(--text);
-    }
-    .build-card {
-      background: rgba(18, 13, 10, 0.88);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--gold-dim);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .build-card h3 {
-      margin: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 1rem;
-      color: var(--gold);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-    }
-    .build-stat {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(226, 181, 114, 0.14);
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
-      line-height: 1.65;
-    }
-    .build-card p { margin: 0; font-size: 0.86rem; color: var(--text-muted); line-height: 1.65; }
-    .build-card p strong { color: var(--text); }
-  </style>
 </head>
 <body>
   <header id="site-header"></header>
 
   <main class="container">
     <div class="page-head">
-      <div class="page-breadcrumb">Anubis 天堂 3.81 / 非寶版職業重構</div>
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 七大職業與 21 流派配點</div>
       <h1 class="page-title">⚔ 七大職業定位、六大素質門檻與 21 流派配點</h1>
-      <p class="page-desc">非寶版方案 A（單項上限 35 ／ 萬能藥上限 5 瓶 ／ 99 級滿藥 129 總點）× 獨家六大素質流派門檻引擎，讓體騎、智黑妖、魅王與全 7 職 21 流派真正有感！</p>
-    </div>
-
-    <div class="callout">
-      🎯 <strong>非寶版數值紀律：</strong>創角固定 <strong>75 點</strong> ＋ 51～99 級 <strong>49 點</strong> ＋ 萬能藥最多 <strong>5 瓶</strong> ＝ 滿等滿藥 <strong>129 總點</strong>（單項上限 35、回憶蠟燭同步 35）。PvP 物傷收斂於 <code>0.90～1.05</code>、BOSS 額外命中 <code>+20%</code>，隨時可至主城 <strong>人物屬性掃描員（32783, 32901）</strong> 檢視即時門檻戰力面板！
+      <p class="page-desc">
+        非寶版方案 A（單項上限 35 ／ 萬能藥上限 5 瓶 ／ 99 級滿藥 129 總點）× 獨家六大素質流派門檻引擎。本頁完整收錄 <strong>全部 7 大職業 × 21 種流派實機造型展示卡</strong>、詳細配點路線與各職血魔上限！
+      </p>
     </div>
 
     <section class="card">
       <h2>🛡 七大職業重構定位與血魔天花板總表</h2>
+      <div class="callout" style="margin-top:0;">
+        🎯 <strong>配點計算鐵則：</strong>創角固定 <strong>75 點</strong> ＋ 51～99 級升級 <strong>49 點</strong> ＋ 萬能藥最多 <strong>5 瓶</strong> ＝ 滿等滿藥 <strong>129 總點</strong>（回憶蠟燭同步上限 35）。PvP 物傷收斂於 <code>0.90～1.05</code>、BOSS 額外命中 <code>+20%</code>；隨時可點主城 <strong>人物屬性掃描員（32783, 32901）</strong> 檢視即時門檻戰力面板！
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -113,11 +50,41 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2>🔥 獨家六大素質流派門檻引擎（點滿達標即觸發質變）</h2>
+    <section class="search-panel">
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+        <div>
+          <span class="search-label" style="margin-bottom:6px;">依職業篩選（7 大職業・21 種流派）</span>
+          <div class="tabs" id="cls-tabs">
+            <button class="tab-btn active" data-cls="all">全部職業（21 流派）</button>
+            <button class="tab-btn" data-cls="knight">🛡 騎士</button>
+            <button class="tab-btn" data-cls="darkelf">🗡 黑暗妖精</button>
+            <button class="tab-btn" data-cls="elf">🏹 妖精</button>
+            <button class="tab-btn" data-cls="wizard">🔮 法師</button>
+            <button class="tab-btn" data-cls="dragon">🐉 龍騎士</button>
+            <button class="tab-btn" data-cls="illusion">✨ 幻術師</button>
+            <button class="tab-btn" data-cls="crown">👑 王族</button>
+          </div>
+        </div>
+        <div>
+          <span class="search-label" style="margin-bottom:6px;">依流派戰鬥定位篩選</span>
+          <div class="tabs" id="role-tabs">
+            <button class="tab-btn active" data-role="all">全部定位</button>
+            <button class="tab-btn" data-role="dps">⚔ 爆發輸出</button>
+            <button class="tab-btn" data-role="tank">🛡 鐵壁坦克</button>
+            <button class="tab-btn" data-role="magic">🔮 魔武／法控</button>
+            <button class="tab-btn" data-role="aura">👑 團隊輔助／光環</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="build-showcase"></div>
+
+    <section class="card" style="margin-top:24px;">
+      <h2>🔥 獨家六大素質流派門檻引擎對照表（達標自動觸發）</h2>
       <div class="grid-3">
         <article class="recipe-card">
-          <div class="recipe-head"><div class="recipe-title">力量 STR（總力）</div><span class="badge b-p3">近戰暴擊／破甲</span></div>
+          <div class="recipe-head"><div class="recipe-title">力量 STR（看總力）</div><span class="badge b-p3">近戰暴擊／破甲</span></div>
           <div class="table-wrap" style="margin-top:8px;">
             <table>
               <thead><tr><th>門檻</th><th>近暴 (1.35×)</th><th>破甲</th></tr></thead>
@@ -130,7 +97,7 @@
           </div>
         </article>
         <article class="recipe-card">
-          <div class="recipe-head"><div class="recipe-title">敏捷 DEX（總敏）</div><span class="badge b-p2">遠程暴擊／高閃</span></div>
+          <div class="recipe-head"><div class="recipe-title">敏捷 DEX（看總敏）</div><span class="badge b-p2">遠程暴擊／高閃</span></div>
           <div class="table-wrap" style="margin-top:8px;">
             <table>
               <thead><tr><th>門檻</th><th>遠暴 (1.35×)</th><th>物理閃避</th></tr></thead>
@@ -143,7 +110,7 @@
           </div>
         </article>
         <article class="recipe-card">
-          <div class="recipe-head"><div class="recipe-title">體質 CON（Base CON）</div><span class="badge b-p1">洗掉即失去</span></div>
+          <div class="recipe-head"><div class="recipe-title">體質 CON（看 Base CON）</div><span class="badge b-p1">洗掉即失去</span></div>
           <div class="table-wrap" style="margin-top:8px;">
             <table>
               <thead><tr><th>Base CON</th><th>減傷</th><th>喝水</th><th>抗暈</th></tr></thead>
@@ -156,7 +123,7 @@
           </div>
         </article>
         <article class="recipe-card">
-          <div class="recipe-head"><div class="recipe-title">智力 INT（總智）</div><span class="badge b-p2">魔武混傷／控場</span></div>
+          <div class="recipe-head"><div class="recipe-title">智力 INT（看總智）</div><span class="badge b-p2">魔武混傷／控場</span></div>
           <div class="table-wrap" style="margin-top:8px;">
             <table>
               <thead><tr><th>門檻</th><th>魔武倍率</th><th>發動率</th></tr></thead>
@@ -169,7 +136,7 @@
           </div>
         </article>
         <article class="recipe-card">
-          <div class="recipe-head"><div class="recipe-title">精神 WIS（總精）</div><span class="badge b-zhen">魔減／全異常抗</span></div>
+          <div class="recipe-head"><div class="recipe-title">精神 WIS（看總精）</div><span class="badge b-zhen">魔減／全異常抗</span></div>
           <div class="table-wrap" style="margin-top:8px;">
             <table>
               <thead><tr><th>門檻</th><th>常駐魔減</th><th>全抗性</th></tr></thead>
@@ -196,177 +163,264 @@
         </article>
       </div>
     </section>
-
-    <section class="card">
-      <h2>🧭 七職 21 流派詳細配點指南（點擊切換職業）</h2>
-      <div class="subtab-bar">
-        <button class="subtab-btn active" onclick="openClass(event,'ClsKnight')">騎士（3 流派）</button>
-        <button class="subtab-btn" onclick="openClass(event,'ClsDarkelf')">黑暗妖精（3 流派）</button>
-        <button class="subtab-btn" onclick="openClass(event,'ClsElf')">妖精（3 流派）</button>
-        <button class="subtab-btn" onclick="openClass(event,'ClsWizard')">法師（3 流派）</button>
-        <button class="subtab-btn" onclick="openClass(event,'ClsDragon')">龍騎士（3 流派）</button>
-        <button class="subtab-btn" onclick="openClass(event,'ClsIllusion')">幻術師（3 流派）</button>
-        <button class="subtab-btn" onclick="openClass(event,'ClsCrown')">王族（3 流派）</button>
-      </div>
-
-      <div id="ClsKnight" class="class-panel active">
-        <div class="meta-chips"><span>底質：STR16/DEX12/CON14/WIS9/CHA12/INT8（自由+4）</span><span>HP 3,000 / MP 650</span><span>被打命中：<strong>-8%</strong></span><span>衝暈 2~4 秒 ／ 反屏 28% 1.25×</span></div>
-        <div class="grid-3">
-          <div class="build-card">
-            <h3>1. 力騎（衝暈斬殺流）<span class="badge b-p3">單挑收割</span></h3>
-            <div class="build-stat"><strong>創角：</strong>STR 20（+4）<br><strong>80 級：</strong>STR 35 → CON 25 → DEX 18<br><strong>99 級滿藥：</strong><code>STR 35 / CON 30 / DEX 25 / WIS 19</code></div>
-            <p><strong>門檻：</strong>STR 35（近暴+10%、破甲+4）＋ CON 30（減傷+9、喝水+16%、抗暈+10）＋ DEX 25（閃避+3%）。衝暈鎖人一輪帶走脆皮！</p>
-          </div>
-          <div class="build-card">
-            <h3>2. 體騎（反屏鐵壁主坦）<span class="badge b-p1">城門／王團神坦</span></h3>
-            <div class="build-stat"><strong>創角：</strong>CON 18（+4）<br><strong>80 級：</strong>CON 35 → STR 25 → DEX 17<br><strong>99 級滿藥：</strong><code>CON 35 / STR 30 / DEX 22 / WIS 22</code></div>
-            <p><strong>門檻：</strong>Base CON 35（常駐減傷+12、喝水+20%、抗暈+15）＋ STR 30 ＋ WIS 20。雙手劍開反屏扛王與堵城門幾乎打不動，<strong>勿洗掉 Base CON</strong>！</p>
-          </div>
-          <div class="build-card">
-            <h3>3. 智騎（魔武續航流）<span class="badge b-p2">掛機混傷</span></h3>
-            <div class="build-stat"><strong>創角：</strong>CON 18（+4）或 STR 18 / INT 10<br><strong>80 級：</strong>STR 25 → INT 25 → CON 22<br><strong>99 級滿藥：</strong><code>INT 30 / STR 30 / CON 25 / DEX 20</code></div>
-            <p><strong>門檻：</strong>INT 30（魔武 1.40×、發動+3%）＋ STR 30 ＋ CON 25。搭耀武神兵魔武發動頻繁、自補省水，打高防怪穿透佳！</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="ClsDarkelf" class="class-panel">
-        <div class="meta-chips"><span>底質：STR12/DEX15/CON8/WIS10/CHA9/INT11（自由+10）</span><span>HP 2,000 / MP 1,000</span><span>PvE 1.45× ／ 被打 -3%</span><span>雙破 1.8× ／ 破盔吃 INT</span></div>
-        <div class="grid-3">
-          <div class="build-card">
-            <h3>1. 力黑妖（極限爆發刺客）<span class="badge b-p3">最高單體 DPS</span></h3>
-            <div class="build-stat"><strong>創角：</strong>STR 18 / CON 12<br><strong>80 級：</strong>STR 35 → DEX 25 → CON 18<br><strong>99 級滿藥：</strong><code>STR 35 / DEX 30 / CON 22 / WIS 22</code></div>
-            <p><strong>門檻：</strong>STR 35（近暴+10%、破甲+4）＋ DEX 30（閃避+6%）＋ CON 22 ＋ WIS 20。雙破 1.8×＋燃燒 1.5×＋破盔 1.35×，打王切後排第一！</p>
-          </div>
-          <div class="build-card">
-            <h3>2. 智黑妖（破盔魔武混傷）<span class="badge b-p2">本服特色王牌</span></h3>
-            <div class="build-stat"><strong>創角：</strong>INT 18 / STR 15<br><strong>80 級：</strong>INT 35 → STR 25 → DEX 20<br><strong>99 級滿藥：</strong><code>INT 35 / STR 30 / DEX 25 / CON 18</code></div>
-            <p><strong>門檻：</strong>INT 35（魔武 <strong>1.55×、發動+5%</strong>、破盔命中+14%、盲咒+17%）＋ STR 30 ＋ DEX 25。專剋高防鐵板體騎體龍！</p>
-          </div>
-          <div class="build-card">
-            <h3>3. 敏黑妖（極限閃避游擊）<span class="badge b-p1">高閃游擊</span></h3>
-            <div class="build-stat"><strong>創角：</strong>DEX 18 / CON 15<br><strong>80 級：</strong>DEX 35 → STR 25 → CON 22<br><strong>99 級滿藥：</strong><code>DEX 35 / STR 30 / CON 25 / WIS 19</code></div>
-            <p><strong>門檻：</strong>DEX 35（物理閃避+9%）＋ 暗影閃避 ＋ 被打 -3% ＋ CON 25。物理職業揮半天全 MISS，單刷高圖極度輕鬆！</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="ClsElf" class="class-panel">
-        <div class="meta-chips"><span>底質：STR11/DEX12/CON12/WIS12/CHA9/INT12（自由+7）</span><span>HP 1,900 / MP 1,500</span><span>三重矢 0.88× ／ 風枷鎖真減速 2×</span><span>四屬控場全接 INT</span></div>
-        <div class="grid-3">
-          <div class="build-card">
-            <h3>1. 風敏弓妖（三重狙擊手）<span class="badge b-p3">遠程火力王</span></h3>
-            <div class="build-stat"><strong>創角：</strong>DEX 18 / CON 13<br><strong>80 級：</strong>DEX 35 → CON 22 → WIS 20<br><strong>99 級滿藥：</strong><code>DEX 35 / CON 25 / WIS 25 / INT 20</code></div>
-            <p><strong>門檻：</strong>DEX 35（遠暴+10%、閃避+9%）＋ CON 25 ＋ WIS 25。暴風神射＋精準射擊 1.25×＋三重矢＋風之枷鎖，拉打無解！</p>
-          </div>
-          <div class="build-card">
-            <h3>2. 火刀妖（烈焰近戰戰士）<span class="badge b-gold">近戰神話妖精</span></h3>
-            <div class="build-stat"><strong>創角：</strong>STR 18（+7）<br><strong>80 級：</strong>STR 35 → CON 25 → DEX 18<br><strong>99 級滿藥：</strong><code>STR 35 / CON 30 / DEX 22 / WIS 20</code></div>
-            <p><strong>門檻：</strong>STR 35（近暴+10%、破甲+4）＋ CON 30 ＋ WIS 20。烈焰之魂＋屬性之火＋魂體自補，還可變身近戰神話妖精金變（615/620）！</p>
-          </div>
-          <div class="build-card">
-            <h3>3. 水地智控妖（戰術核心）<span class="badge b-zhen">魔消／污濁／大地</span></h3>
-            <div class="build-stat"><strong>創角：</strong>INT 18 / CON 13<br><strong>80 級：</strong>INT 35 → CON 22 → WIS 22<br><strong>99 級滿藥：</strong><code>INT 35 / WIS 30 / CON 25 / DEX 18</code></div>
-            <p><strong>門檻：</strong>INT 35（魔武 1.55×、魔消／污濁／大地高命中）＋ WIS 30（魔減+10、全抗+10）＋ CON 25。攻城與盟戰 MVP！</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="ClsWizard" class="class-panel">
-        <div class="meta-chips"><span>底質：STR8/DEX7/CON12/WIS12/CHA8/INT12（自由+16）</span><span>HP 1,650 / MP <strong>2,200</strong></span><span>聖結界除數 1.45（減傷 31%）</span><span>究光 15% 總傷 2×</span></div>
-        <div class="grid-3">
-          <div class="build-card">
-            <h3>1. 極智爆裂法（清怪／究光）<span class="badge b-p2">法術核彈</span></h3>
-            <div class="build-stat"><strong>創角：</strong>INT 18 / WIS 18 / CON 16<br><strong>80 級：</strong>INT 35 → WIS 25 → CON 22<br><strong>99 級滿藥：</strong><code>INT 35 / WIS 30 / CON 25 / DEX 18</code></div>
-            <p><strong>門檻：</strong>INT 35 ＋ WIS 30（高回魔、魔減+10、全抗+10）＋ CON 25。全服最快範圍清怪，PvP 相消藥霜接爆擊究光定勝負！</p>
-          </div>
-          <div class="build-card">
-            <h3>2. 精體鐵補法（不死聖界奶媽）<span class="badge b-p1">城戰鐵補</span></h3>
-            <div class="build-stat"><strong>創角：</strong>CON 18 / WIS 18 / INT 16<br><strong>80 級：</strong>CON 30 → WIS 30 → INT 25<br><strong>99 級滿藥：</strong><code>CON 35 / WIS 30 / INT 30 / DEX 15</code></div>
-            <p><strong>門檻：</strong>Base CON 35（減傷+12、喝水+20%、抗暈+15）＋ WIS 30 ＋ INT 30。開聖結界硬吃集火也不會倒，穩穩保住全隊！</p>
-          </div>
-          <div class="build-card">
-            <h3>3. 力智魔武法（魔杖單刷流）<span class="badge b-p3">省水暴力掛機</span></h3>
-            <div class="build-stat"><strong>創角：</strong>STR 16 / INT 18 / CON 14<br><strong>80 級：</strong>INT 35 → STR 25 → CON 22<br><strong>99 級滿藥：</strong><code>INT 35 / STR 30 / CON 25 / WIS 20</code></div>
-            <p><strong>門檻：</strong>INT 35（魔杖魔武 <strong>1.55×、發動+5%</strong>）＋ STR 30 ＋ CON 25。瑪那／耀武魔杖邊吸魔邊炸魔武，近乎 0 消耗全天候掛機！</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="ClsDragon" class="class-panel">
-        <div class="meta-chips"><span>底質：STR13/DEX11/CON14/WIS12/CHA8/INT11（自由+6）</span><span>HP <strong>2,700</strong> / MP 800</span><span>弱點三階屠宰 +20/+40/+65 每刀</span><span>致命身軀 22% 反 35 傷</span></div>
-        <div class="grid-3">
-          <div class="build-card">
-            <h3>1. 力鎖鏈屠宰龍（三連斬殺）<span class="badge b-p3">破陣終結者</span></h3>
-            <div class="build-stat"><strong>創角：</strong>STR 19（+6）<br><strong>80 級：</strong>STR 35 → CON 25 → DEX 18<br><strong>99 級滿藥：</strong><code>STR 35 / CON 30 / DEX 25 / WIS 20</code></div>
-            <p><strong>門檻：</strong>STR 35（近暴+10%、破甲+4）＋ CON 30 ＋ DEX 25。2 格距離疊滿 Lv3 弱點後屠宰三連額外 +195 固傷，殘血直接收頭！</p>
-          </div>
-          <div class="build-card">
-            <h3>2. 體坦反傷龍（致命身軀副坦）<span class="badge b-p1">鋼鐵前排</span></h3>
-            <div class="build-stat"><strong>創角：</strong>CON 18 / STR 15<br><strong>80 級：</strong>CON 35 → STR 25 → WIS 20<br><strong>99 級滿藥：</strong><code>CON 35 / STR 30 / WIS 25 / DEX 20</code></div>
-            <p><strong>門檻：</strong>Base CON 35（減傷+12、喝水+20%、抗暈+15）＋ WIS 25 ＋ STR 30。2,700 高基礎血量配致命身軀站樁扛王極具威脅！</p>
-          </div>
-          <div class="build-card">
-            <h3>3. 智鎖鏈奪命龍（控場混傷）<span class="badge b-zhen">留人專家</span></h3>
-            <div class="build-stat"><strong>創角：</strong>INT 17（+6）<br><strong>80 級：</strong>INT 30 → STR 25 → CON 25<br><strong>99 級滿藥：</strong><code>INT 35 / STR 30 / CON 25 / WIS 20</code></div>
-            <p><strong>門檻：</strong>INT 35（魔武 1.55×、奪命之雷命中+14%）＋ STR 30 ＋ CON 25。高命中奪命留住弓妖與法師，接屠宰一套帶走！</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="ClsIllusion" class="class-panel">
-        <div class="meta-chips"><span>底質：STR11/DEX10/CON12/WIS12/CHA8/INT12（自由+10）</span><span>HP 2,000 / MP 1,600</span><span>奇古獸<strong>必中</strong></span><span>生命果實 0.87× 攻速 ／ 疼痛上限 500</span></div>
-        <div class="grid-3">
-          <div class="build-card">
-            <h3>1. 極智奇古獸幻（高防剋星）<span class="badge b-p2">必中穿透</span></h3>
-            <div class="build-stat"><strong>創角：</strong>INT 18 / CON 16<br><strong>80 級：</strong>INT 35 → CON 25 → WIS 22<br><strong>99 級滿藥：</strong><code>INT 35 / WIS 30 / CON 25 / DEX 18</code></div>
-            <p><strong>門檻：</strong>INT 35（奇古獸最大化、魔武 1.55×、骷髏／幻想+21%命中）＋ WIS 30 ＋ CON 25。高閃敏黑妖與高防體騎的最大天敵！</p>
-          </div>
-          <div class="build-card">
-            <h3>2. 體坦疼痛幻（反殺炸彈流）<span class="badge b-p1">以血換血</span></h3>
-            <div class="build-stat"><strong>創角：</strong>CON 18 / INT 16<br><strong>80 級：</strong>CON 35 → INT 25 → WIS 20<br><strong>99 級滿藥：</strong><code>CON 35 / INT 30 / WIS 25 / DEX 18</code></div>
-            <p><strong>門檻：</strong>Base CON 35（減傷+12、喝水+20%、抗暈+15）＋ INT 30 ＋ WIS 25。壓血線吃滿疼痛的歡愉（上限 500 反殺），貼身反被炸！</p>
-          </div>
-          <div class="build-card">
-            <h3>3. 精智團控幻（立方／幻想輔）<span class="badge b-zhen">團隊神輔</span></h3>
-            <div class="build-stat"><strong>創角：</strong>INT 18 / WIS 16<br><strong>80 級：</strong>INT 30 → WIS 30 → CON 22<br><strong>99 級滿藥：</strong><code>INT 35 / WIS 30 / CON 25 / DEX 18</code></div>
-            <p><strong>門檻：</strong>INT 35 ＋ WIS 30（魔減+10、全抗+10）＋ CON 25。攻城團戰必備，提供耐力／魔力／化身增益並持續丟控場！</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="ClsCrown" class="class-panel">
-        <div class="meta-chips"><span>底質：STR13/DEX10/CON10/WIS11/CHA13/INT10（自由+8）</span><span>HP 2,300 / MP 900</span><span>強化：AC/4 ／ ER=Lv/7 ／ 基礎 MR 12</span><span>王者之劍 45% 暈 2~4 秒</span></div>
-        <div class="grid-3">
-          <div class="build-card">
-            <h3>1. 體魅指揮王（攻城／王團神王）<span class="badge b-gold">全隊 +3 光環</span></h3>
-            <div class="build-stat"><strong>創角：</strong>CON 18（+8）<br><strong>80 級：</strong>CON 30 → CHA 25 → STR 22<br><strong>99 級滿藥：</strong><code>CON 35 / CHA 30 / STR 25 / WIS 20</code></div>
-            <p><strong>門檻：</strong>Base CON 35（減傷+12、喝水+20%、抗暈+15）＋ <strong>CHA 30（三光環全隊額外+3命/+3減/+3傷）</strong>！強大血盟必備！</p>
-          </div>
-          <div class="build-card">
-            <h3>2. 力戰霸王（王者之劍前排）<span class="badge b-p3">單練／先手王</span></h3>
-            <div class="build-stat"><strong>創角：</strong>STR 18 / CON 13<br><strong>80 級：</strong>STR 35 → CON 25 → CHA 20<br><strong>99 級滿藥：</strong><code>STR 35 / CON 30 / CHA 20 / DEX 22</code></div>
-            <p><strong>門檻：</strong>STR 35（近暴+10%、破甲+4）＋ CON 30 ＋ CHA 20（全隊光環+1）。搭王者之劍 45% 衝暈，單練野戰皆猛！</p>
-          </div>
-          <div class="build-card">
-            <h3>3. 智魅魔武王（全能帶隊王）<span class="badge b-p2">省水魔武＋光環</span></h3>
-            <div class="build-stat"><strong>創角：</strong>INT 16 / CHA 15<br><strong>80 級：</strong>INT 30 → CHA 25 → CON 22<br><strong>99 級滿藥：</strong><code>INT 30 / CHA 30 / CON 25 / STR 22</code></div>
-            <p><strong>門檻：</strong>CHA 30（全隊光環+3）＋ INT 30（魔武 1.40×、發動+3%）＋ CON 25。兼顧頂規光環與魔武自補續航！</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer id="site-footer"></footer>
   <script src="js/common.js"></script>
   <script>
-    function openClass(evt, panelId) {
-      document.querySelectorAll('.class-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(panelId).classList.add('active');
-      evt.currentTarget.classList.add('active');
+  (function () {
+    const CLASS_GROUPS = [
+      {
+        cls: 'knight', title: '🛡 騎士（3 大流派）',
+        meta: '底質 STR16/DEX12/CON14/WIS9/CHA12/INT8（自由+4）｜基礎上限 HP 3,000 / MP 650｜被打命中 -8%｜衝暈 2~4 秒・反屏 28% 1.25×',
+        builds: [
+          {
+            role: 'dps', tier: 'red', poly: 20044, icon: 5592, pill: '騎士・單挑爆發',
+            name: '力騎（衝暈斬殺流）',
+            plan: '創角 STR 20 → 80 級 STR 35 / CON 25 / DEX 18 → 99 滿藥 STR 35 / CON 30 / DEX 25 / WIS 19',
+            desc: '靠 2~4 秒衝暈鎖人，搭配破甲與 10% 近暴一輪帶走脆皮法師、妖精與黑妖。',
+            stats: ['STR 35 近暴+10%', '破甲 +4 DR', 'CON 30 減傷+9', '喝水 +16%', '抗暈 +10', 'DEX 25 閃避+3%']
+          },
+          {
+            role: 'tank', tier: 'green', poly: 20049, icon: 5593, pill: '騎士・王團城門神坦',
+            name: '體騎（反屏鐵壁主坦）',
+            plan: '創角 CON 18 → 80 級 CON 35 / STR 25 / DEX 17 → 99 滿藥 CON 35 / STR 30 / DEX 22 / WIS 22',
+            desc: '雙手劍開 28% 反擊屏障扛 BOSS 與堵城門幾乎打不動！千萬別洗掉 Base CON。',
+            stats: ['Base CON 35 減傷+12', '喝水 +20%', '抗暈 +15', 'STR 30 破甲+2', 'WIS 20 全抗+3']
+          },
+          {
+            role: 'magic', tier: 'blue', poly: 24019, icon: 5595, pill: '騎士・魔武續航',
+            name: '智騎（魔武續航流）',
+            plan: '創角 CON 18 或 STR 18/INT 10 → 80 級 STR 25 / INT 25 / CON 22 → 99 滿藥 INT 30 / STR 30 / CON 25 / DEX 20',
+            desc: '拿耀武／高階魔武單雙手劍，魔武頻繁觸發且自補量足，掛機省水、打高防穿透佳。',
+            stats: ['INT 30 魔武 1.40×', '魔武發動 +3%', 'STR 30 近暴+6%', 'CON 25 減傷+6', '喝水 +12%']
+          }
+        ]
+      },
+      {
+        cls: 'darkelf', title: '🗡 黑暗妖精（3 大流派）',
+        meta: '底質 STR12/DEX15/CON8/WIS10/CHA9/INT11（自由+10）｜基礎上限 HP 2,000 / MP 1,000｜PvE 1.45×・被打 -3%｜雙破 1.8×・破盔吃 INT',
+        builds: [
+          {
+            role: 'dps', tier: 'red', poly: 6111, icon: 5592, pill: '黑妖・全服最高單體',
+            name: '力黑妖（極限爆發刺客）',
+            plan: '創角 STR 18 / CON 12 → 80 級 STR 35 / DEX 25 / CON 18 → 99 滿藥 STR 35 / DEX 30 / CON 22 / WIS 22',
+            desc: '雙重破壞 1.8× ＋ 燃燒鬥志 1.5× ＋ 破盔 1.35× ＋ STR 暴擊破甲，打王與切後排 DPS 第一！',
+            stats: ['STR 35 近暴+10%', '破甲 +4 DR', 'DEX 30 閃避+6%', 'CON 22 減傷+4', 'WIS 20 魔減+3']
+          },
+          {
+            role: 'magic', tier: 'purple', poly: 6106, icon: 5593, pill: '黑妖・本服特色王牌',
+            name: '智黑妖（破盔魔武混傷）',
+            plan: '創角 INT 18 / STR 15 → 80 級 INT 35 / STR 25 / DEX 20 → 99 滿藥 INT 35 / STR 30 / DEX 25 / CON 18',
+            desc: '專剋高防鐵板體騎／體龍！破盔成功率暴漲、搭耀武魔武爪雙刀打出 1.55× 魔法連爆！',
+            stats: ['INT 35 魔武 1.55×', '發動率 +5%', '破盔命中 +14%', '暗盲 +17%', 'STR 30 破甲+2']
+          },
+          {
+            role: 'tank', tier: 'green', poly: 23565, icon: 5595, pill: '黑妖・高閃游擊',
+            name: '敏黑妖（極限閃避游擊）',
+            plan: '創角 DEX 18 / CON 15 → 80 級 DEX 35 / STR 25 / CON 22 → 99 滿藥 DEX 35 / STR 30 / CON 25 / WIS 19',
+            desc: '疊滿高敏閃避＋暗影閃避＋被打 -3%，物理職業揮半天全 MISS，單刷高圖極度輕鬆！',
+            stats: ['DEX 35 物理閃避+9%', '被打命中 -3%', 'CON 25 減傷+6', '喝水 +12%', 'STR 30 破甲+2']
+          }
+        ]
+      },
+      {
+        cls: 'elf', title: '🏹 妖精（3 大流派）',
+        meta: '底質 STR11/DEX12/CON12/WIS12/CHA9/INT12（自由+7）｜基礎上限 HP 1,900 / MP 1,500｜三重矢 0.88×・風枷鎖真減速 2×・四屬控場全接 INT',
+        builds: [
+          {
+            role: 'dps', tier: 'red', poly: 20014, icon: 5592, pill: '妖精・遠程狙擊王',
+            name: '風敏弓妖（三重狙擊手）',
+            plan: '創角 DEX 18 / CON 13 → 80 級 DEX 35 / CON 22 / WIS 20 → 99 滿藥 DEX 35 / CON 25 / WIS 25 / INT 20',
+            desc: '暴風神射＋精準射擊 1.25×＋三重矢三連＋風之枷鎖（真減速 2 倍），遠程拉打無人能敵！',
+            stats: ['DEX 35 遠暴+10%', '物理閃避 +9%', 'CON 25 減傷+6', 'WIS 25 魔減+6', '全抗 +6']
+          },
+          {
+            role: 'dps', tier: 'gold', poly: 615, icon: 5592, pill: '妖精・近戰神話劍妖',
+            name: '火刀妖（烈焰近戰戰士）',
+            plan: '創角 STR 18 → 80 級 STR 35 / CON 25 / DEX 18 → 99 滿藥 STR 35 / CON 30 / DEX 22 / WIS 20',
+            desc: '烈焰之魂＋屬性之火＋魂體自補，還可變身專屬近戰神話劍妖金變（615/620，單手劍頂速）！',
+            stats: ['STR 35 近暴+10%', '破甲 +4 DR', 'CON 30 減傷+9', '抗暈 +10', '專屬近戰金變']
+          },
+          {
+            role: 'aura', tier: 'blue', poly: 20019, icon: 5595, pill: '妖精・團戰戰術核心',
+            name: '水地智控妖（魔消／污濁／大地）',
+            plan: '創角 INT 18 / CON 13 → 80 級 INT 35 / CON 22 / WIS 22 → 99 滿藥 INT 35 / WIS 30 / CON 25 / DEX 18',
+            desc: '攻城與盟戰 MVP！高智魔消拔光神坦魔防，接污濁之水砍半喝水或大地屏障拆隊形！',
+            stats: ['INT 35 控場高命中', '魔武 1.55×', 'WIS 30 魔減+10', '全抗 +10', 'CON 25 減傷+6']
+          }
+        ]
+      },
+      {
+        cls: 'wizard', title: '🔮 法師（3 大流派）',
+        meta: '底質 STR8/DEX7/CON12/WIS12/CHA8/INT12（自由+16）｜基礎上限 HP 1,650 / MP 2,200｜聖結界減傷 31%・究光 15% 總傷 2×',
+        builds: [
+          {
+            role: 'magic', tier: 'purple', poly: 573, icon: 5592, pill: '法師・法術核彈',
+            name: '極智爆裂法（範圍清怪／究光）',
+            plan: '創角 INT 18 / WIS 18 / CON 16 → 80 級 INT 35 / WIS 25 / CON 22 → 99 滿藥 INT 35 / WIS 30 / CON 25 / DEX 18',
+            desc: '火風暴／流星雨全服最快清怪；PvP 相消／藥霜／木乃伊接 15% 爆擊究光掌握生殺大權！',
+            stats: ['INT 35 高 SP＆控場', '魔武 1.55×', 'WIS 30 魔減+10', '全抗 +10', 'CON 25 減傷+6']
+          },
+          {
+            role: 'tank', tier: 'green', poly: 584, icon: 5593, pill: '法師・不死聖界奶媽',
+            name: '精體鐵補法（城戰王團鐵補）',
+            plan: '創角 CON 18 / WIS 18 / INT 16 → 80 級 CON 30 / WIS 30 / INT 25 → 99 滿藥 CON 35 / WIS 30 / INT 30 / DEX 15',
+            desc: '開聖結界（減傷約 31%）＋ Base CON 35 減傷 12 DR ＋ 高抗暈，集火也秒不掉你！',
+            stats: ['Base CON 35 減傷+12', '喝水 +20%', '抗暈 +15', 'WIS 30 全抗+10', 'INT 30 高補量']
+          },
+          {
+            role: 'dps', tier: 'red', poly: 24014, icon: 5593, pill: '法師・魔杖暴力單刷',
+            name: '力智魔武法（魔杖單刷流）',
+            plan: '創角 STR 16 / INT 18 / CON 14 → 80 級 INT 35 / STR 25 / CON 22 → 99 滿藥 INT 35 / STR 30 / CON 25 / WIS 20',
+            desc: '拿瑪那／巴風特／耀武法杖邊吸魔邊敲出毀滅性魔武爆發，自補近乎 0 消耗全天候掛機！',
+            stats: ['INT 35 魔武 1.55×', '發動率 +5%', 'STR 30 近暴+6%', '破甲 +2 DR', 'CON 25 減傷+6']
+          }
+        ]
+      },
+      {
+        cls: 'dragon', title: '🐉 龍騎士（3 大流派）',
+        meta: '底質 STR13/DEX11/CON14/WIS12/CHA8/INT11（自由+6）｜基礎上限 HP 2,700 / MP 800｜弱點三階屠宰 +20/+40/+65 每刀・致命身軀 22% 反 35 傷',
+        builds: [
+          {
+            role: 'dps', tier: 'red', poly: 24204, icon: 5592, pill: '龍騎・破陣終結者',
+            name: '力鎖鏈屠宰龍（三連斬殺王）',
+            plan: '創角 STR 19 → 80 級 STR 35 / CON 25 / DEX 18 → 99 滿藥 STR 35 / CON 30 / DEX 25 / WIS 20',
+            desc: '鎖鏈劍 2 格距離疊出 Lv3 弱點後瞬放屠宰三連（額外 +195 固定斬殺傷），殘血直接收頭！',
+            stats: ['STR 35 近暴+10%', '破甲 +4 DR', '屠宰三連 +195 固傷', 'CON 30 減傷+9', 'DEX 25 閃避+3%']
+          },
+          {
+            role: 'tank', tier: 'green', poly: 24209, icon: 5593, pill: '龍騎・鋼鐵反傷副坦',
+            name: '體坦反傷龍（致命身軀副坦）',
+            plan: '創角 CON 18 / STR 15 → 80 級 CON 35 / STR 25 / WIS 20 → 99 滿藥 CON 35 / STR 30 / WIS 25 / DEX 20',
+            desc: '2,700 高基礎血量 ＋ 致命身軀 22% 反彈 35 固傷 ＋ 護衛毀滅，站樁扛王與團戰極具威脅！',
+            stats: ['Base CON 35 減傷+12', '喝水 +20%', '抗暈 +15', 'WIS 25 全抗+6', 'STR 30 破甲+2']
+          },
+          {
+            role: 'magic', tier: 'purple', poly: 662, icon: 5593, pill: '龍騎・控場留人專家',
+            name: '智鎖鏈奪命龍（控場混傷流）',
+            plan: '創角 INT 17 → 80 級 INT 30 / STR 25 / CON 25 → 99 滿藥 INT 35 / STR 30 / CON 25 / WIS 20',
+            desc: '奪命之雷束縛命中大增，專鎖想逃跑的弓妖／法師，再用魔武鎖鏈劍＋屠宰一套帶走！',
+            stats: ['INT 35 魔武 1.55×', '發動率 +5%', '奪命命中 +14%', 'STR 30 破甲+2', 'CON 25 減傷+6']
+          }
+        ]
+      },
+      {
+        cls: 'illusion', title: '✨ 幻術師（3 大流派）',
+        meta: '底質 STR11/DEX10/CON12/WIS12/CHA8/INT12（自由+10）｜基礎上限 HP 2,000 / MP 1,600｜奇古獸必中・生命果實 0.87×・疼痛上限 500',
+        builds: [
+          {
+            role: 'magic', tier: 'purple', poly: 574, icon: 5592, pill: '幻術・必中穿透砲台',
+            name: '極智奇古獸幻（高防剋星）',
+            plan: '創角 INT 18 / CON 16 → 80 級 INT 35 / CON 25 / WIS 22 → 99 滿藥 INT 35 / WIS 30 / CON 25 / DEX 18',
+            desc: '奇古獸 100% 必中無視閃避與格檔，是高閃敏黑妖與高防鐵板體騎的最大天敵！',
+            stats: ['奇古獸 100% 必中', 'INT 35 魔武 1.55×', '骷髏／幻想 +21%', 'WIS 30 魔減+10', 'CON 25 減傷+6']
+          },
+          {
+            role: 'tank', tier: 'green', poly: 23654, icon: 5592, pill: '幻術・以血換血反殺',
+            name: '體坦疼痛幻（反殺炸彈流）',
+            plan: '創角 CON 18 / INT 16 → 80 級 CON 35 / INT 25 / WIS 20 → 99 滿藥 CON 35 / INT 30 / WIS 25 / DEX 18',
+            desc: '壓血線吃滿「疼痛的歡愉」（上限 500 反殺），搭體質 12 DR 與鏡像閃避，貼身反被炸！',
+            stats: ['Base CON 35 減傷+12', '喝水 +20%', '抗暈 +15', '疼痛上限 500', 'WIS 25 全抗+6']
+          },
+          {
+            role: 'aura', tier: 'blue', poly: 24239, icon: 5595, pill: '幻術・團隊神輔',
+            name: '精智團控幻（立方／幻想輔助）',
+            plan: '創角 INT 18 / WIS 16 → 80 級 INT 30 / WIS 30 / CON 22 → 99 滿藥 INT 35 / WIS 30 / CON 25 / DEX 18',
+            desc: '攻城與團戰必備！提供隊友耐力／魔力／化身增益，並持續丟骷髏毀壞與幻想打亂敵方節奏！',
+            stats: ['INT 35 高控場命中', 'WIS 30 魔減+10', '全抗 +10', 'CON 25 減傷+6', '立方團戰增益']
+          }
+        ]
+      },
+      {
+        cls: 'crown', title: '👑 王族（3 大流派）',
+        meta: '底質 STR13/DEX10/CON10/WIS11/CHA13/INT10（自由+8）｜基礎上限 HP 2,300 / MP 900｜強化 AC/4・ER=Lv/7・基礎 MR 12・王者之劍 45% 暈 2~4 秒',
+        builds: [
+          {
+            role: 'aura', tier: 'gold', poly: 24599, icon: 5592, pill: '王族・全隊 +3 光環神王',
+            name: '體魅指揮王（攻城／王團神王）',
+            plan: '創角 CON 18 → 80 級 CON 30 / CHA 25 / STR 22 → 99 滿藥 CON 35 / CHA 30 / STR 25 / WIS 20',
+            desc: '強大血盟必備！自己硬如坦克站著吹衝鋒號，三大光環讓全盟打手攻命減傷全面跳階！',
+            stats: ['CHA 30 全隊三光環+3', 'Base CON 35 減傷+12', '喝水 +20%', '抗暈 +15', 'WIS 20 魔減+3']
+          },
+          {
+            role: 'dps', tier: 'red', poly: 24604, icon: 5592, pill: '王族・單練先手霸王',
+            name: '力戰霸王（王者之劍前排）',
+            plan: '創角 STR 18 / CON 13 → 80 級 STR 35 / CON 25 / CHA 20 → 99 滿藥 STR 35 / CON 30 / CHA 20 / DEX 22',
+            desc: '搭配王者之劍（45% 暈 2~4 秒）與強化後的 AC/4、ER=Lv/7，單練流暢、野戰控人斬殺！',
+            stats: ['STR 35 近暴+10%', '破甲 +4 DR', '王者之劍 45% 暈', 'CON 30 減傷+9', 'CHA 20 光環+1']
+          },
+          {
+            role: 'magic', tier: 'blue', poly: 24599, icon: 5593, pill: '王族・省水魔武＋光環',
+            name: '智魅魔武王（全能帶隊王）',
+            plan: '創角 INT 16 / CHA 15 → 80 級 INT 30 / CHA 25 / CON 22 → 99 滿藥 INT 30 / CHA 30 / CON 25 / STR 22',
+            desc: '兼顧頂規全隊光環與魔武練功輸出，能幫隊友開光環又能自補續航，散人王族超順手！',
+            stats: ['CHA 30 全隊光環+3', 'INT 30 魔武 1.40×', '發動率 +3%', 'CON 25 減傷+6', '喝水 +12%']
+          }
+        ]
+      }
+    ];
+
+    let curCls = 'all';
+    let curRole = 'all';
+    const root = document.getElementById('build-showcase');
+
+    function render() {
+      let html = '';
+      for (const grp of CLASS_GROUPS) {
+        if (curCls !== 'all' && grp.cls !== curCls) continue;
+        const cards = grp.builds.filter(b => curRole === 'all' || b.role === curRole);
+        if (!cards.length) continue;
+
+        html += `
+          <section class="card">
+            <h2>${grp.title}</h2>
+            <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.88rem;">${grp.meta}</p>
+            <div class="totem-grid">
+              ${cards.map(b => `
+                <article class="totem-card tier-${b.tier}">
+                  <div class="totem-stage">
+                    <span class="totem-tier-pill">${SiteUtils.esc(b.pill)}</span>
+                    <span class="totem-item-badge" title="對應圖騰階級"><img src="img/icons/${b.icon}.png" alt="職業徽章"></span>
+                    <img class="totem-sprite" src="img/totems/poly_${b.poly}.png" alt="${SiteUtils.esc(b.name)}" loading="lazy">
+                  </div>
+                  <div class="totem-body">
+                    <div class="totem-morph-name">${SiteUtils.esc(b.name)}</div>
+                    <div class="totem-sub" style="color:#f3d7a3;"><strong>配點：</strong>${SiteUtils.esc(b.plan)}</div>
+                    <div class="totem-sub">${SiteUtils.esc(b.desc)}</div>
+                    <div class="totem-stats">
+                      ${b.stats.map(s => `<span class="stat-chip">${SiteUtils.esc(s)}</span>`).join('')}
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+      root.innerHTML = html || '<div class="card" style="text-align:center;color:var(--text-muted);">目前篩選條件無符合之職業流派。</div>';
     }
+
+    document.getElementById('cls-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#cls-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curCls = btn.dataset.cls;
+      render();
+    });
+
+    document.getElementById('role-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#role-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curRole = btn.dataset.role;
+      render();
+    });
+
+    render();
+  })();
   </script>
 </body>
 </html>

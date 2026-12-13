@@ -17,7 +17,7 @@
     </div>
 
     <section class="search-panel">
-      <label class="search-label" for="q">搜尋裝備名稱、屬性或系列（例如：耀武、底比斯、提卡爾、圖騰、四龍、巴拉卡斯、滅魔、真、冥皇）</label>
+      <label class="search-label" for="q">搜尋裝備名稱、屬性或系列（例如：耀武、底比斯、提卡爾、四龍、巴拉卡斯、滅魔、真、冥皇）</label>
       <div class="search-row">
         <input id="q" class="input-text" type="text" placeholder="輸入裝備關鍵字...">
         <select id="grp-select" class="select-box">
@@ -50,8 +50,11 @@
       box.innerHTML = `👑 <strong>真．冥皇終極套裝（安定 0）</strong> — ${SiteUtils.esc(data.mhSetBonus)}`;
     }
 
+    // 圖騰已由「變身圖騰」專頁獨立介紹，裝備與武器圖鑑僅呈現武器、防具與飾品
+    const equipItems = (data.items || []).filter(i => !String(i.group || '').includes('圖騰'));
+
     const grpSel = document.getElementById('grp-select');
-    const groups = [...new Set(data.items.map(i => i.group))];
+    const groups = [...new Set(equipItems.map(i => i.group))];
     groups.forEach(g => {
       const opt = document.createElement('option');
       opt.value = g; opt.textContent = g;
@@ -65,7 +68,7 @@
     function render() {
       const q = qInput.value.trim().toLowerCase();
       const gFilter = grpSel.value;
-      const filtered = data.items.filter(it => {
+      const filtered = equipItems.filter(it => {
         if (gFilter !== 'all' && it.group !== gFilter) return false;
         if (q) {
           const hay = (it.name + ' ' + it.group + ' ' + it.summary + ' ' + it.classes).toLowerCase();
@@ -73,7 +76,7 @@
         }
         return true;
       });
-      metaEl.textContent = `顯示 ${filtered.length} / ${data.items.length} 件核心裝備與武器`;
+      metaEl.textContent = `顯示 ${filtered.length} / ${equipItems.length} 件核心裝備與武器`;
 
       const byGroup = new Map();
       for (const it of filtered) {
@@ -119,6 +122,7 @@
     document.getElementById('btn-clear').addEventListener('click', () => {
       qInput.value = ''; grpSel.value = 'all'; render();
     });
+
     render();
   })();
   </script>
