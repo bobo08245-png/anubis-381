@@ -14,7 +14,7 @@
       <div class="page-breadcrumb">Anubis 天堂 3.81 / 魔法娃娃系統</div>
       <h1 class="page-title">🧸 魔法娃娃系統</h1>
       <p class="page-desc">
-        三大獨立欄位最多同時攜帶 <strong>3 隻不同類娃娃</strong>（一般魔法娃娃＋補助經驗公主＋橘熾特殊娃娃）。本頁收錄全部 <strong>42 款核心娃娃高清圖鑑與能力詳解</strong>、93064 六階合成與紫金 100% 互換、四龍神話進階與橘熾不爆成長表。
+        三大獨立欄位最多同時攜帶 <strong>3 隻不同類娃娃</strong>（一般魔法娃娃＋補助經驗公主＋橘熾特殊娃娃）。本頁收錄全部 <strong>42 款核心實機娃娃外觀與能力圖鑑</strong>、93064 六階合成與紫金 100% 互換、四龍神話進階與橘熾不爆成長表。
       </p>
     </div>
 
@@ -78,15 +78,14 @@
           <span class="search-label" style="margin-bottom:6px;">依階級色系篩選</span>
           <div class="tabs" id="tier-tabs">
             <button class="tab-btn active" data-tier="all">全部階級</button>
-            <button class="tab-btn" data-tier="myth">🐉 神話四龍</button>
-            <button class="tab-btn" data-tier="gold">👑 金色寶寶</button>
-            <button class="tab-btn" data-tier="assist">⭐ 經驗公主</button>
-            <button class="tab-btn" data-tier="orange">🔥 橘熾</button>
-            <button class="tab-btn" data-tier="purple">🟪 紫色</button>
-            <button class="tab-btn" data-tier="red">🟥 紅色</button>
-            <button class="tab-btn" data-tier="blue">🟦 藍色</button>
-            <button class="tab-btn" data-tier="green">🟩 綠色</button>
             <button class="tab-btn" data-tier="white">⬜ 白色</button>
+            <button class="tab-btn" data-tier="green">🟩 綠色</button>
+            <button class="tab-btn" data-tier="blue">🟦 藍色</button>
+            <button class="tab-btn" data-tier="red">🟥 紅色</button>
+            <button class="tab-btn" data-tier="purple">🟪 紫色</button>
+            <button class="tab-btn" data-tier="gold">👑 金色寶寶</button>
+            <button class="tab-btn" data-tier="myth">🐉 神話四龍</button>
+            <button class="tab-btn" data-tier="orange">🔥 橘熾</button>
           </div>
         </div>
       </div>
@@ -121,7 +120,7 @@
           <thead><tr><th>道具名稱</th><th class="num">元寶</th><th class="num">綁定元寶</th><th class="num">推廣幣</th><th>用途說明</th></tr></thead>
           <tbody>
             <tr><td><div class="item-cell"><img class="item-icon" src="img/icons/16027.png" alt="娃娃箱"><strong>魔法娃娃箱子（83012）</strong></div></td><td class="num">3,000</td><td class="num">4,500</td><td class="num">6,900</td><td>開出各階魔法娃娃（<a href="arcade.html#draw">驚喜抽抽樂</a> 尊爵豪抽亦可抽中！）</td></tr>
-            <tr><td><div class="item-cell"><img class="item-icon" src="img/icons/10791.png" alt="橘熾娃娃"><strong>橘熾四色成長娃娃</strong></div></td><td class="num">1,500</td><td class="num">2,250</td><td class="num">—</td><td>特殊欄位（紅火／黃燄／綠光／藍炙）</td></tr>
+            <tr><td><div class="item-cell"><img class="item-icon" src="img/icons/10791.png" alt="橘熾藥劑"><strong>橘熾四色成長娃娃</strong></div></td><td class="num">1,500</td><td class="num">2,250</td><td class="num">—</td><td>特殊欄位（紅火／黃燄／綠光／藍炙）</td></tr>
             <tr><td><div class="item-cell"><img class="item-icon" src="img/icons/10791.png" alt="成長藥劑"><strong>魔法娃娃成長藥劑（橘熾，60219）</strong></div></td><td class="num">100</td><td class="num">150</td><td class="num">230</td><td>橘熾四色娃娃升級用（抽抽樂 6%／12% 高機率產出）</td></tr>
             <tr><td><div class="item-cell"><img class="item-icon" src="img/icons/10789.png" alt="四龍藥劑"><strong>四龍娃娃升階藥劑（61017）</strong></div></td><td class="num">活動／製作</td><td class="num">—</td><td class="num">—</td><td>金色四龍寶寶 → 壹級 → 貳級 → 傳說 → 神話（失敗不爆不退）</td></tr>
             <tr><td><div class="item-cell"><img class="item-icon" src="img/icons/9055.png" alt="隨身祭司"><strong>初級隨身祭司（90045）</strong></div></td><td class="num">1,000</td><td class="num">1,500</td><td class="num">—</td><td>隨身自動輔助夥伴（尊爵豪抽 0.5% 亦可抽得）</td></tr>
@@ -137,28 +136,9 @@
   <script src="js/common.js"></script>
   <script>
   (async function () {
-    const res = await fetch('data/dolls.json?v=3');
+    const res = await fetch('data/dolls.json');
     const data = await res.json();
     const DOLLS = data.dolls || [];
-
-    function artForDoll(d) {
-      const n = d.name || '';
-      if (n.includes('巴拉卡斯')) return 'img/art/doll_valakas.jpg';
-      if (n.includes('林德拜爾')) return 'img/art/doll_lindvior.jpg';
-      if (n.includes('法利昂'))   return 'img/art/doll_fafurion.jpg';
-      if (n.includes('安塔瑞斯')) return 'img/art/doll_antharas.jpg';
-      if (n.includes('經驗公主')) return 'img/art/doll_princess.jpg';
-      if (n.includes('紅火'))     return 'img/art/doll_orange_red.jpg';
-      if (n.includes('黃燄'))     return 'img/art/doll_orange_yellow.jpg';
-      if (n.includes('綠光'))     return 'img/art/doll_orange_green.jpg';
-      if (n.includes('藍炙'))     return 'img/art/doll_orange_blue.jpg';
-      if (n.includes('死亡騎士')) return 'img/art/doll_dk.jpg';
-      if (n.includes('木乃伊'))   return 'img/art/doll_mummy.jpg';
-      if (n.includes('艾莉絲') || n.includes('巫妖') || n.includes('眼魔')) return 'img/art/doll_lich.jpg';
-      if (n.includes('范德') || n.includes('惡魔') || n.includes('獨眼'))   return 'img/art/doll_vander.jpg';
-      if (d.tier === 'blue') return 'img/art/doll_blue_elder.jpg';
-      return 'img/art/doll_green_white.jpg';
-    }
 
     const GROUP_META = [
       { key: 'myth',   title: '🐉 神話四龍娃娃・終極進化全覽（4 款）', desc: '由金色四龍寶寶吃「四龍娃娃升階藥劑（61017）」進化：寶寶 → 壹級(10%) → 貳級(9%) → 傳說(8%) → 神話(4%)，全程不爆不退階！' },
@@ -190,12 +170,13 @@
             <div class="totem-grid">
               ${cards.map(d => {
                 const slotText = d.mode === 1 ? '補助欄位（限 1 隻）' : (d.mode === 2 ? '特殊欄位（限 1 隻）' : '一般欄位（限 1 隻）');
+                const spriteStyle = d.isIconFallback ? 'width:92px;height:92px;' : '';
                 return `
                   <article class="totem-card tier-${d.tier}">
-                    <div class="totem-stage hd-stage">
+                    <div class="totem-stage">
                       <span class="totem-tier-pill">${SiteUtils.esc(d.pill)}</span>
-                      ${d.icon ? `<span class="totem-item-badge" title="遊戲實機道具圖示 #${d.id}"><img src="img/icons/${d.icon}.png" alt="${SiteUtils.esc(d.name)}"></span>` : ''}
-                      <img class="totem-art" src="${artForDoll(d)}" alt="${SiteUtils.esc(d.name)}" loading="lazy">
+                      ${d.icon ? `<span class="totem-item-badge" title="道具編號 ${d.id}"><img src="img/icons/${d.icon}.png" alt="${SiteUtils.esc(d.name)}"></span>` : ''}
+                      ${d.sprite ? `<img class="totem-sprite" style="${spriteStyle}" src="${d.sprite}" alt="${SiteUtils.esc(d.name)}" loading="lazy">` : ''}
                     </div>
                     <div class="totem-body">
                       <div class="totem-morph-name">${SiteUtils.esc(d.name)}</div>
