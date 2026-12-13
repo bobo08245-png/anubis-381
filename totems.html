@@ -14,7 +14,7 @@
       <div class="page-breadcrumb">Anubis 天堂 3.81 / 冥界戰魂變身圖騰系統</div>
       <h1 class="page-title">🗿 冥界戰魂變身圖騰系統</h1>
       <p class="page-desc">
-        三線純血單線直上（藍變 → 紅變 → 金變），100% 升階絕不爆裝！本頁完整收錄遊戲內全部 <strong>21 款實機變身真身外觀圖</strong>、各階動態能力加成與完整升階配方。
+        三線純血單線直上（藍變 → 紅變 → 金變），100% 升階絕不爆裝！本頁完整收錄遊戲內全部 <strong>23 款實機變身真身外觀圖</strong>（含三階金變 <strong>16 款神話真身自由任選</strong> 與 <strong>近戰神話妖精・禁弓專屬版</strong>）、各階動態能力加成與完整升階配方。
       </p>
     </div>
 
@@ -78,8 +78,8 @@
         <div>
           <span class="search-label" style="margin-bottom:6px;">依路線篩選（近戰 / 遠程 / 魔法）</span>
           <div class="tabs" id="line-tabs">
-            <button class="tab-btn active" data-line="all">全部路線（21 款）</button>
-            <button class="tab-btn" data-line="melee">⚔ 近戰純血線（11 款）</button>
+            <button class="tab-btn active" data-line="all">全部路線（23 款）</button>
+            <button class="tab-btn" data-line="melee">⚔ 近戰純血線（13 款・含劍妖禁弓）</button>
             <button class="tab-btn" data-line="bow">🏹 遠程純血線（4 款）</button>
             <button class="tab-btn" data-line="magic">🔮 魔法純血線（6 款）</button>
           </div>
@@ -119,7 +119,7 @@
           <tbody>
             <tr>
               <td><div class="item-cell"><img class="item-icon" src="img/icons/5595.png" alt="藍戰魂"><strong>藍．戰魂騎士圖騰</strong></div></td>
-              <td>一階藍變・近戰</td><td>王/騎/黑/龍</td>
+              <td>一階藍變・近戰</td><td>王/騎/黑/龍/劍妖</td>
               <td><strong>+1 / +1</strong></td><td>—</td><td>—</td><td><strong>+1</strong></td><td>+30 / —</td><td>— / —</td>
             </tr>
             <tr>
@@ -134,7 +134,7 @@
             </tr>
             <tr>
               <td><div class="item-cell"><img class="item-icon" src="img/icons/5593.png" alt="紅焚焰"><strong>紅．焚焰死騎圖騰</strong></div></td>
-              <td>二階紅變・近戰</td><td>王/騎/黑/龍</td>
+              <td>二階紅變・近戰</td><td>王/騎/黑/龍/劍妖</td>
               <td><strong>+2 / +3</strong></td><td>—</td><td>—</td><td><strong>+2</strong></td><td>+80 / —</td><td>— / —</td>
             </tr>
             <tr>
@@ -149,7 +149,7 @@
             </tr>
             <tr>
               <td><div class="item-cell"><img class="item-icon" src="img/icons/5592.png" alt="金近戰"><strong>金．至尊近戰圖騰</strong></div></td>
-              <td>三階金變・近戰</td><td>王/騎/黑/龍</td>
+              <td>三階金變・近戰</td><td>王/騎/黑/龍/劍妖</td>
               <td><strong>+4 / +4</strong></td><td>—</td><td>—</td><td><strong>+4</strong></td><td>+150 / —</td><td>— / +10</td>
             </tr>
             <tr>
@@ -229,77 +229,87 @@
       },
       {
         tier: 'gold',
-        title: '👑 三階金變圖騰・神話真身外觀全覽（14 款・依職業性別自動對應）',
-        desc: '角色 Lv 80 以上 100% 終極升階！使用後自動依自身職業與性別幻化為專屬神話真身，享有全服頂尖攻速、射速與施法速。',
+        title: '👑 三階金變圖騰・神話真身外觀全覽（16 款自由任選・含近戰神話妖精禁弓版）',
+        desc: '角色 Lv 80 以上 100% 終極升階！點擊後可於 16 款神話真身自由任選（快速變身依自身職業性別對應；火妖／劍妖使用近戰金變自動對應「神話近戰妖精・嚴格禁止拿弓」且享同級頂速揮劍）。',
         cards: [
           {
             poly: 24599, line: 'melee', icon: 5592, pill: '三階金變・王族男',
-            name: '神話男王族', totem: '金．至尊近戰圖騰', cls: '男性王族自動對應',
+            name: '神話男王族（黃金帝王）', totem: '金．至尊近戰圖騰', cls: '男性王族預設／16款任選',
             stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
           },
           {
             poly: 24604, line: 'melee', icon: 5592, pill: '三階金變・王族女',
-            name: '神話女王族', totem: '金．至尊近戰圖騰', cls: '女性王族自動對應',
+            name: '神話女王族（黃金女皇）', totem: '金．至尊近戰圖騰', cls: '女性王族預設／16款任選',
             stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
           },
           {
             poly: 20044, line: 'melee', icon: 5592, pill: '三階金變・騎士男',
-            name: '神話男騎士', totem: '金．至尊近戰圖騰', cls: '男性騎士自動對應',
+            name: '神話男騎士（黃金屠龍者）', totem: '金．至尊近戰圖騰', cls: '男性騎士預設／16款任選',
             stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
           },
           {
             poly: 20049, line: 'melee', icon: 5592, pill: '三階金變・騎士女',
-            name: '神話女騎士', totem: '金．至尊近戰圖騰', cls: '女性騎士自動對應',
+            name: '神話女騎士（黃金女武神）', totem: '金．至尊近戰圖騰', cls: '女性騎士預設／16款任選',
             stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
           },
           {
+            poly: 615, line: 'melee', icon: 5592, pill: '三階金變・近戰男妖精',
+            name: '神話近戰男妖精（烈焰劍聖）', totem: '金．至尊近戰圖騰', cls: '火妖／劍妖專屬・嚴格禁止拿弓',
+            stats: ['🚫 禁止拿弓', '單手劍頂速', '近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
+            poly: 620, line: 'melee', icon: 5592, pill: '三階金變・近戰女妖精',
+            name: '神話近戰女妖精（星刃劍姬）', totem: '金．至尊近戰圖騰', cls: '火妖／劍妖專屬・嚴格禁止拿弓',
+            stats: ['🚫 禁止拿弓', '單手劍頂速', '近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
+          },
+          {
             poly: 6111, line: 'melee', icon: 5592, pill: '三階金變・黑妖男',
-            name: '神話男黑妖', totem: '金．至尊近戰圖騰', cls: '男性黑暗妖精自動對應',
+            name: '神話男黑妖（暗影修羅）', totem: '金．至尊近戰圖騰', cls: '男性黑暗妖精預設／16款任選',
             stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
           },
           {
             poly: 6106, line: 'melee', icon: 5592, pill: '三階金變・黑妖女',
-            name: '神話女黑妖', totem: '金．至尊近戰圖騰', cls: '女性黑暗妖精自動對應',
+            name: '神話女黑妖（暗夜魅影）', totem: '金．至尊近戰圖騰', cls: '女性黑暗妖精預設／16款任選',
             stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
           },
           {
             poly: 24204, line: 'melee', icon: 5592, pill: '三階金變・龍騎男',
-            name: '神話男龍騎', totem: '金．至尊近戰圖騰', cls: '男性龍騎士自動對應',
+            name: '神話男龍騎（覺醒巴拉卡斯）', totem: '金．至尊近戰圖騰', cls: '男性龍騎士預設／16款任選',
             stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
           },
           {
             poly: 24209, line: 'melee', icon: 5592, pill: '三階金變・龍騎女',
-            name: '神話女龍騎', totem: '金．至尊近戰圖騰', cls: '女性龍騎士自動對應',
+            name: '神話女龍騎（赤焰龍姬）', totem: '金．至尊近戰圖騰', cls: '女性龍騎士預設／16款任選',
             stats: ['近戰傷 +4', '近戰命中 +4', '減傷 +4', 'HP +150', '魔防 +10']
           },
           {
-            poly: 20014, line: 'bow', icon: 5592, pill: '三階金變・妖精男',
-            name: '風暴神射手', totem: '金．至尊神射圖騰', cls: '男性妖精自動對應（頂射速）',
+            poly: 20014, line: 'bow', icon: 5592, pill: '三階金變・弓妖男',
+            name: '神話男妖精（風暴神射手）', totem: '金．至尊神射圖騰', cls: '男性弓妖預設（頂射速）',
             stats: ['遠戰傷 +4', '遠戰命中 +5', '減傷 +2', 'HP +120', 'MP +60', '回魔 +4', '魔防 +10']
           },
           {
-            poly: 20019, line: 'bow', icon: 5592, pill: '三階金變・妖精女',
-            name: '月之絲莉安', totem: '金．至尊神射圖騰', cls: '女性妖精自動對應（頂射速）',
+            poly: 20019, line: 'bow', icon: 5592, pill: '三階金變・弓妖女',
+            name: '神話女妖精（月之絲莉安）', totem: '金．至尊神射圖騰', cls: '女性弓妖預設（頂射速）',
             stats: ['遠戰傷 +4', '遠戰命中 +5', '減傷 +2', 'HP +120', 'MP +60', '回魔 +4', '魔防 +10']
           },
           {
             poly: 573, line: 'magic', icon: 5592, pill: '三階金變・法師男',
-            name: '神話男法師', totem: '金．至尊魔神圖騰', cls: '男性法師自動對應（頂施法速）',
+            name: '神話男法師（星辰大魔導）', totem: '金．至尊魔神圖騰', cls: '男性法師預設（頂施法速）',
             stats: ['魔攻 +4', '魔法命中 +4', '減傷 +2', 'HP +100', 'MP +100', '回魔 +6', '魔防 +10']
           },
           {
             poly: 584, line: 'magic', icon: 5592, pill: '三階金變・法師女',
-            name: '神話女法師', totem: '金．至尊魔神圖騰', cls: '女性法師自動對應（頂施法速）',
+            name: '神話女法師（秘法大賢者）', totem: '金．至尊魔神圖騰', cls: '女性法師預設（頂施法速）',
             stats: ['魔攻 +4', '魔法命中 +4', '減傷 +2', 'HP +100', 'MP +100', '回魔 +6', '魔防 +10']
           },
           {
             poly: 574, line: 'magic', icon: 5592, pill: '三階金變・幻術男',
-            name: '神話男幻術', totem: '金．至尊魔神圖騰', cls: '男性幻術師自動對應（頂施法速）',
+            name: '神話男幻術（時空支配者）', totem: '金．至尊魔神圖騰', cls: '男性幻術預設（頂施法速）',
             stats: ['魔攻 +4', '魔法命中 +4', '減傷 +2', 'HP +100', 'MP +100', '回魔 +6', '魔防 +10']
           },
           {
             poly: 23654, line: 'magic', icon: 5592, pill: '三階金變・幻術女',
-            name: '神話女幻術', totem: '金．至尊魔神圖騰', cls: '女性幻術師自動對應（頂施法速）',
+            name: '神話女幻術（星界幻夢師）', totem: '金．至尊魔神圖騰', cls: '女性幻術預設（頂施法速）',
             stats: ['魔攻 +4', '魔法命中 +4', '減傷 +2', 'HP +100', 'MP +100', '回魔 +6', '魔防 +10']
           }
         ]
