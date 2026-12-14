@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>動態變異怪物系統 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <style>
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .tier-grid { grid-template-columns: 1fr; }
+    }
+    .tier-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .tier-card.t1 { border-color: rgba(88, 176, 255, 0.45); }
+    .tier-card.t2 { border-color: rgba(255, 92, 114, 0.55); background: linear-gradient(180deg, rgba(255, 65, 95, 0.07), rgba(255, 255, 255, 0.02)); }
+    .tier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tier-title { font-size: 1.15rem; font-weight: 800; }
+    .tier-kv {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tier-kv-item {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+    .tier-kv-item .k { color: var(--text-muted); font-size: 0.78rem; }
+    .tier-kv-item .v { font-weight: 700; margin-top: 2px; }
+    .shield-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 196, 61, 0.07);
+      border: 1px dashed rgba(255, 196, 61, 0.35);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+    .bag-pct-bar {
+      display: inline-block;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), #ff9f43);
+      vertical-align: middle;
+      margin-right: 6px;
+      min-width: 3px;
+    }
+    .rare-row {
+      background: rgba(255, 196, 61, 0.07);
+    }
+    .qa-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .qa-list { grid-template-columns: 1fr; }
+    }
+    .qa-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .qa-q { font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 動態變異怪物系統</div>
+      <h1 class="page-title">🔥 動態變異怪物系統（擊殺覺醒・半血反屏・雙袋經濟）</h1>
+      <p class="page-desc">
+        全服 <strong>Lv.15 以上</strong>所有一般練功與打寶怪物皆有機會於擊殺後就地覺醒為 <strong>【變異】</strong> 或 <strong>【混沌】</strong> 變異體！不僅原有掉寶重滾 <strong>×2～×3 次</strong>，再直掉 <strong>綁定元寶</strong> 與 <strong>可交易變異寶袋</strong>，讓每一趟練功都充滿驚喜！
+      </p>
+    </div>
+
+    <section class="card">
+      <h2>⚡ 系統核心規則一覽</h2>
+      <div class="grid-4" id="summary-tiles">
+        <div class="stat-tile">
+          <div class="stat-label">覺醒門檻</div>
+          <div class="stat-value">怪物 Lv.15+</div>
+          <div class="stat-sub">自動排除新手怪、BOSS、活動怪與安全區</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">雙階覺醒比例</div>
+          <div class="stat-value">85% / 15%</div>
+          <div class="stat-sub">一階【變異】85% ・ 二階【混沌】15%</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">半血全職反屏</div>
+          <div class="stat-value">近戰／弓／法</div>
+          <div class="stat-sub">法師「相消術」可提前破盾・單次反傷 10% 封頂</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">專屬額外獎勵</div>
+          <div class="stat-value">綁元＋可交易寶袋</div>
+          <div class="stat-sub">原表掉寶 ×2/×3 重滾＋雙階變異寶袋</div>
+        </div>
+      </div>
+      <div class="callout" id="rule-callout" style="margin-top:14px;">
+        📌 <strong>防洗場與公平機制：</strong>每張地圖同時最多存在 <strong>5 隻</strong>變異怪（僅真人擊殺觸發覺醒）；無人擊殺將於 <strong>10 分鐘</strong>自動消散（戰鬥中自動續命不蒸發）；變異怪<strong>無法使用復活卷軸／返生術復活</strong>，杜絕刷寶漏洞。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚔ 一階【變異】 vs 二階【混沌】屬性與反屏機制</h2>
+      <div class="tier-grid" id="tier-cards">
+        <!-- 由 data/mutants.json 動態填入 -->
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📊 分等級區間覺醒機率與獎勵總表</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        怪物等級越高，擊殺後覺醒變異的機率與獎勵越豐厚；打死 <strong>Lv.45 以上</strong>變異怪可直接獲得高階 <strong>混沌變異寶袋（可交易／可擺攤）</strong>！
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>怪物等級區間</th>
+              <th class="num">擊殺覺醒率</th>
+              <th>掉落寶袋</th>
+              <th class="num">一階掉袋率</th>
+              <th class="num">二階掉袋率</th>
+              <th class="num">一階綁定元寶</th>
+              <th class="num">二階綁定元寶</th>
+            </tr>
+          </thead>
+          <tbody id="bracket-tbody">
+            <tr><td colspan="7" style="text-align:center;color:var(--text-muted);">正在讀取最新伺服器數據...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🎁 雙階可交易變異寶袋 — 公開透明獎池（實機精準加權）</h2>
+      <div class="callout">
+        💎 <strong>完全可交易、可擺攤！</strong>雙袋皆採實機 <code>1,000,000</code> 精準加權抽選（零空包、每次必得 1 項）。內容聚焦於強化卷、防具武器衝裝資源、高階圖騰／娃娃成長素材與極低機率 <strong>可流通元寶（44070）</strong>，<strong>不投放龍心與死亡騎士之印記</strong>，絕不破壞 BOSS 核心價值！
+      </div>
+      <div class="grid-2" id="bag-grid" style="margin-top:14px;">
+        <!-- 由 data/mutants.json 動態填入 -->
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🧭 實戰攻略與常見問題（FAQ）</h2>
+      <div class="qa-list">
+        <div class="qa-item">
+          <div class="qa-q">Q1：怎麼在畫面上認出變異怪？</div>
+          <div>一階怪名稱前會顯示青色 <strong>【變異】</strong>與稱號「變異覺醒」並附帶覺醒光效；二階怪名稱為紅色 <strong>【混沌】</strong>與金色稱號「★混沌覺醒★」，出現時<strong>同地圖所有玩家都會收到綠色橫幅廣播</strong>！</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q2：開內掛打變異怪會不會被反屏秒殺？</div>
+          <div>不會！系統設有 <strong>單次反傷安全封頂（不超過角色最大 HP 的 10%）</strong>，且聖結界與角色防具／額外減傷皆可有效降低反震傷害；只要藥水設定正常，掛機與手動都打得過，只是二階混沌需要更注意補血或組隊。</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q3：法師打變異怪有什麼優勢？</div>
+          <div>當變異怪血量降到 <strong>50% 以下</strong>展開反屏護盾時，法師可直接施放 <strong>相消術（Cancellation）</strong> 立刻破除它的反屏護盾（跳出成功提示與破盾光效），大幅加速全隊擊殺！</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q4：遊戲內查怪魔杖看得到變異狀態嗎？</div>
+          <div>可以！對著活著的變異怪使用<strong>怪物查詢魔杖／怪物資訊道具</strong>，會即時顯示該隻怪物的「變異階級、實際含變異加成之減傷數值、原掉寶重滾倍率（×2 / ×3）與對應寶袋」。</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:0.82rem;color:var(--text-muted);text-align:right;" id="sync-stamp"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/common.js?v=6"></script>
+  <script>
+  (async function () {
+    const U = window.SiteUtils;
+    try {
+      const res = await fetch('data/mutants.json?v=' + Date.now());
+      const data = await res.json();
+      const cfg = data.config;
+      const t1 = cfg.tier1;
+      const t2 = cfg.tier2;
+
+      // 1. 更新頂部卡片與規則橫幅
+      const t1Ratio = 100 - cfg.chaosRatioPercent;
+      document.getElementById('summary-tiles').innerHTML = `
+        <div class="stat-tile">
+          <div class="stat-label">覺醒門檻</div>
+          <div class="stat-value">怪物 Lv.${cfg.minMonsterLevel}+</div>
+          <div class="stat-sub">自動排除新手怪、BOSS、活動怪、變形怪與安全區</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">雙階覺醒比例</div>
+          <div class="stat-value">${t1Ratio}% / ${cfg.chaosRatioPercent}%</div>
+          <div class="stat-sub">一階【變異】${t1Ratio}% ・ 二階【混沌】${cfg.chaosRatioPercent}%</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">半血全職反屏</div>
+          <div class="stat-value">近戰／弓／法</div>
+          <div class="stat-sub">相消術可提前破盾・單次反傷封頂 MaxHP ${cfg.reflectMaxHpCapPercent}%</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">專屬額外獎勵</div>
+          <div class="stat-value">綁元＋可交易寶袋</div>
+          <div class="stat-sub">原表掉寶 ×${1 + t1.extraDropRolls} / ×${1 + t2.extraDropRolls} 重滾＋雙階寶袋</div>
+        </div>
+      `;
+
+      const despawnMin = Math.round(cfg.despawnSeconds / 60);
+      document.getElementById('rule-callout').innerHTML = `
+        📌 <strong>防洗場與公平機制：</strong>每張地圖同時最多存活 <strong>${cfg.maxAlivePerMap} 隻</strong>變異怪（僅真人擊殺觸發覺醒）；無人擊殺將於 <strong>${despawnMin} 分鐘</strong>自動消散（戰鬥中自動續命不蒸發）；變異怪<strong>禁止使用復活卷軸／返生術復活</strong>，杜絕刷寶漏洞。
+      `;
+
+      // 2. 渲染一階 / 二階對照卡
+      function buildTierCard(isChaos, t) {
+        const cls = isChaos ? 't2' : 't1';
+        const badge = isChaos
+          ? `<span class="badge b-p3">二階稀有機率 ${cfg.chaosRatioPercent}%・同圖橫幅廣播</span>`
+          : `<span class="badge b-p2">一階常見 ${t1Ratio}%・擊殺者通知</span>`;
+        const title = isChaos ? '🔴 二階【混沌】變異怪' : '🔵 一階【變異】怪物';
+        const dmgKeep = Math.round(t.playerDmgScale * 100);
+        const shieldDesc = t.shieldEnabled
+          ? `血量低於 <strong>${t.shieldHpPercent}%</strong> 展開反屏 <strong>${t.shieldDurationSec} 秒</strong>（冷卻 ${t.shieldCooldownSec} 秒）<br>`
+            + `• 反震機率：<strong>${t.reflectChance}%</strong>（近戰、弓箭、主動攻擊法術一視同仁）<br>`
+            + `• 反震傷害：<strong>${t.reflectDmgMin}～${t.reflectDmgMax}</strong>（套用聖界與減傷、單次封頂 MaxHP ${cfg.reflectMaxHpCapPercent}%）<br>`
+            + `• 觸發反震當下，該次攻擊對怪傷害降為 <strong>${dmgKeep}%</strong>（法師「相消術」可破盾）`
+          : '本階級不開啟反屏護盾。';
+
+        return `
+          <div class="tier-card ${cls}">
+            <div class="tier-head">
+              <div class="tier-title">${title}</div>
+              ${badge}
+            </div>
+            <div class="tier-kv">
+              <div class="tier-kv-item"><div class="k">血量倍率</div><div class="v">原怪 × ${t.hpMult} 倍</div></div>
+              <div class="tier-kv-item"><div class="k">經驗倍率</div><div class="v" style="color:var(--accent-green);">原怪 × ${t.expMult} 倍</div></div>
+              <div class="tier-kv-item"><div class="k">力量 / 防禦 (AC)</div><div class="v">STR +${t.addStr} ／ AC ${t.addAc}</div></div>
+              <div class="tier-kv-item"><div class="k">額外傷害減免</div><div class="v">全傷減免 +${t.addDr}</div></div>
+              <div class="tier-kv-item"><div class="k">原表掉寶重滾</div><div class="v" style="color:var(--gold);">總計 × ${1 + t.extraDropRolls} 次判定</div></div>
+              <div class="tier-kv-item"><div class="k">專屬額外掉落</div><div class="v">${isChaos ? '大量綁元 ＋ 必掉寶袋' : '綁定元寶 ＋ 機率掉寶袋'}</div></div>
+            </div>
+            <div class="shield-box">
+              🛡 <strong>半血反屏護盾：</strong>${shieldDesc}
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById('tier-cards').innerHTML = buildTierCard(false, t1) + buildTierCard(true, t2);
+
+      // 3. 渲染分等級區間總表
+      const ingotIcon = U.icon(cfg.boundIngotGfx, cfg.boundIngotName, 'item-icon-sm');
+      document.getElementById('bracket-tbody').innerHTML = cfg.brackets.map(b => {
+        const t1Ingot = b.t1IngotMin === b.t1IngotMax ? `${b.t1IngotMin} 顆` : `${b.t1IngotMin}～${b.t1IngotMax} 顆`;
+        const t2Ingot = b.t2IngotMin === b.t2IngotMax ? `${b.t2IngotMin} 顆` : `${b.t2IngotMin}～${b.t2IngotMax} 顆`;
+        const t2BagText = b.t2BagChance >= 100
+          ? '<strong style="color:var(--gold);">100%（必掉）</strong>'
+          : `<strong>${b.t2BagChance}%</strong>`;
+        return `
+          <tr>
+            <td><strong>${U.esc(b.label)}</strong></td>
+            <td class="num" style="color:var(--accent-blue);font-weight:700;">${b.spawnPct}%</td>
+            <td><div class="item-cell">${U.icon(b.bagGfx, b.bagName, 'item-icon-sm')}<span>${U.esc(b.bagName)}</span></div></td>
+            <td class="num">${b.t1BagChance}%</td>
+            <td class="num">${t2BagText}</td>
+            <td class="num"><span style="display:inline-flex;align-items:center;gap:4px;">${ingotIcon}${t1Ingot}</span></td>
+            <td class="num" style="color:var(--gold);font-weight:700;"><span style="display:inline-flex;align-items:center;gap:4px;">${ingotIcon}${t2Ingot}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      // 4. 渲染雙袋開袋獎池
+      document.getElementById('bag-grid').innerHTML = data.boxes.map(box => {
+        const isChaosBag = box.boxId === 410291;
+        const rowsHtml = box.rewards.map(r => {
+          const isIngot = r.id === 44070;
+          const barW = Math.min(70, Math.max(4, Math.round(r.pct * 2.2)));
+          const tag = isIngot
+            ? '<span class="badge b-p3" style="margin-right:4px;">流通元寶</span>'
+            : (r.rare ? '<span class="badge b-gold" style="margin-right:4px;">大獎</span>' : '');
+          return `
+            <tr class="${(r.rare || isIngot) ? 'rare-row' : ''}">
+              <td>
+                <div class="item-cell">
+                  ${U.icon(r.gfx, r.name, 'item-icon-sm')}
+                  <span>${tag}${U.esc(r.name)}</span>
+                </div>
+              </td>
+              <td class="num">${U.esc(r.qty)}</td>
+              <td class="num" style="${(r.rare || isIngot) ? 'color:var(--gold);font-weight:800;' : ''}">
+                <span class="bag-pct-bar" style="width:${barW}px;"></span>${r.pct.toFixed(2)}%
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <article class="recipe-card">
+            <div class="recipe-head">
+              <div class="recipe-title item-cell">
+                ${U.icon(box.gfx, box.boxName, 'item-icon')}
+                <span>${U.esc(box.boxName)}</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge ${isChaosBag ? 'b-p3' : 'b-p2'}">${U.esc(box.tierHint)}</span>
+                <span class="badge b-p1">可交易・共 ${box.rewards.length} 項</span>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top:8px;">
+              <table>
+                <thead><tr><th>開啟內容物</th><th class="num">數量</th><th class="num">實機機率</th></tr></thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('sync-stamp').textContent = '資料由伺服器資料庫與設定檔自動同步：' + data.updated;
+    } catch (e) {
+      document.getElementById('bracket-tbody').innerHTML =
+        '<tr><td colspan="7" style="color:var(--accent-red);text-align:center;">讀取 data/mutants.json 失敗，請重新整理頁面。</td></tr>';
+    }
+  })();
+  </script>
+</body>
+</html>

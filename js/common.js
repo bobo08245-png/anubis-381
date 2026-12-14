@@ -8,6 +8,7 @@
     { href: 'guide.html',     label: '遊戲設定' },
     { href: 'dolls.html',     label: '娃娃系統' },
     { href: 'totems.html',    label: '變身圖騰' },
+    { href: 'mutants.html',   label: '變異怪物' },
     { href: 'arcade.html',    label: '小瑪莉＆新系統' },
     { href: 'craft.html',     label: '高階製作' },
     { href: 'items.html',     label: '裝備圖鑑' },
@@ -53,6 +54,7 @@
         <a href="guide.html">遊戲設定</a> ・
         <a href="dolls.html">娃娃系統</a> ・
         <a href="totems.html">變身圖騰</a> ・
+        <a href="mutants.html">變異怪物</a> ・
         <a href="arcade.html">小瑪莉＆新系統</a> ・
         <a href="craft.html">高階製作</a> ・
         <a href="drops.html">掉落查詢</a> ・
