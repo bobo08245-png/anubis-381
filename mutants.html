@@ -46,15 +46,6 @@
     }
     .tier-kv-item .k { color: var(--text-muted); font-size: 0.78rem; }
     .tier-kv-item .v { font-weight: 700; margin-top: 2px; }
-    .shield-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: rgba(255, 196, 61, 0.07);
-      border: 1px dashed rgba(255, 196, 61, 0.35);
-      font-size: 0.86rem;
-      line-height: 1.6;
-    }
     .bag-pct-bar {
       display: inline-block;
       height: 6px;
@@ -92,9 +83,9 @@
   <main class="container">
     <div class="page-head">
       <div class="page-breadcrumb">Anubis 天堂 3.81 / 動態變異怪物系統</div>
-      <h1 class="page-title">🔥 動態變異怪物系統（擊殺覺醒・半血反屏・雙袋經濟）</h1>
+      <h1 class="page-title">🔥 動態變異怪物系統（擊殺覺醒・雙階強敵・雙袋經濟）</h1>
       <p class="page-desc">
-        全服 <strong>Lv.15 以上</strong>所有一般練功與打寶怪物皆有機會於擊殺後就地覺醒為 <strong>【變異】</strong> 或 <strong>【混沌】</strong> 變異體！不僅原有掉寶重滾 <strong>×2～×3 次</strong>，再直掉 <strong>綁定元寶</strong> 與 <strong>可交易變異寶袋</strong>，讓每一趟練功都充滿驚喜！
+        全服 <strong>Lv.30 以上</strong>所有一般練功與打寶怪物皆有機會於擊殺後就地覺醒為 <strong>【變異】</strong> 或 <strong>【混沌】</strong> 強敵！不僅原有掉寶重滾 <strong>×2～×3 次</strong>，再直掉 <strong>綁定元寶</strong> 與 <strong>可交易變異寶袋</strong>，讓每一趟練功打寶都充滿驚喜！
       </p>
     </div>
 
@@ -103,7 +94,7 @@
       <div class="grid-4" id="summary-tiles">
         <div class="stat-tile">
           <div class="stat-label">覺醒門檻</div>
-          <div class="stat-value">怪物 Lv.15+</div>
+          <div class="stat-value">怪物 Lv.30+</div>
           <div class="stat-sub">自動排除新手怪、BOSS、活動怪與安全區</div>
         </div>
         <div class="stat-tile">
@@ -112,9 +103,9 @@
           <div class="stat-sub">一階【變異】85% ・ 二階【混沌】15%</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-label">半血全職反屏</div>
-          <div class="stat-value">近戰／弓／法</div>
-          <div class="stat-sub">法師「相消術」可提前破盾・單次反傷 10% 封頂</div>
+          <div class="stat-label">高強度挑戰</div>
+          <div class="stat-value">4 倍 / 8 倍血量</div>
+          <div class="stat-sub">大幅提升坦度、防禦與減傷，實戰更有挑戰感</div>
         </div>
         <div class="stat-tile">
           <div class="stat-label">專屬額外獎勵</div>
@@ -128,7 +119,7 @@
     </section>
 
     <section class="card">
-      <h2>⚔ 一階【變異】 vs 二階【混沌】屬性與反屏機制</h2>
+      <h2>⚔ 一階【變異】 vs 二階【混沌】屬性對照</h2>
       <div class="tier-grid" id="tier-cards">
         <!-- 由 data/mutants.json 動態填入 -->
       </div>
@@ -162,7 +153,7 @@
     <section class="card">
       <h2>🎁 雙階可交易變異寶袋 — 公開透明獎池（實機精準加權）</h2>
       <div class="callout">
-        💎 <strong>完全可交易、可擺攤！</strong>雙袋皆採實機 <code>1,000,000</code> 精準加權抽選（零空包、每次必得 1 項）。內容聚焦於強化卷、防具武器衝裝資源、高階圖騰／娃娃成長素材與極低機率 <strong>可流通元寶（44070）</strong>，<strong>不投放龍心與死亡騎士之印記</strong>，絕不破壞 BOSS 核心價值！
+        💎 <strong>完全可交易、可擺攤！</strong>雙袋皆採實機 <code>1,000,000</code> 精準加權抽選（零空包、每次必得 1 項）。內容聚焦於強化卷、衝裝資源、高階圖騰／娃娃成長素材與極低機率 <strong>可流通元寶（44070）</strong>，<strong>不投放龍心與死亡騎士之印記</strong>，絕不破壞 BOSS 核心價值！
       </div>
       <div class="grid-2" id="bag-grid" style="margin-top:14px;">
         <!-- 由 data/mutants.json 動態填入 -->
@@ -177,12 +168,12 @@
           <div>一階怪名稱前會顯示青色 <strong>【變異】</strong>與稱號「變異覺醒」並附帶覺醒光效；二階怪名稱為紅色 <strong>【混沌】</strong>與金色稱號「★混沌覺醒★」，出現時<strong>同地圖所有玩家都會收到綠色橫幅廣播</strong>！</div>
         </div>
         <div class="qa-item">
-          <div class="qa-q">Q2：開內掛打變異怪會不會被反屏秒殺？</div>
-          <div>不會！系統設有 <strong>單次反傷安全封頂（不超過角色最大 HP 的 10%）</strong>，且聖結界與角色防具／額外減傷皆可有效降低反震傷害；只要藥水設定正常，掛機與手動都打得過，只是二階混沌需要更注意補血或組隊。</div>
+          <div class="qa-q">Q2：傲慢之塔與各大高階地監都會出變異怪嗎？</div>
+          <div>是的！只要是 <strong>Lv.30 以上</strong>的一般怪物（包含傲慢之塔各樓層、龍之谷、象牙塔、古魯丁地監、底比斯、遺忘之島等）擊殺後皆會依等級區間機率就地覺醒。</div>
         </div>
         <div class="qa-item">
-          <div class="qa-q">Q3：法師打變異怪有什麼優勢？</div>
-          <div>當變異怪血量降到 <strong>50% 以下</strong>展開反屏護盾時，法師可直接施放 <strong>相消術（Cancellation）</strong> 立刻破除它的反屏護盾（跳出成功提示與破盾光效），大幅加速全隊擊殺！</div>
+          <div class="qa-q">Q3：打變異怪需要特別準備什麼？</div>
+          <div>變異怪血量、防禦與減傷皆大幅強化，尤其二階【混沌】具有相當挑戰性，建議備妥充足藥水、輔助狀態，或與盟友組隊合力圍殺，效率與收益都會高出許多！</div>
         </div>
         <div class="qa-item">
           <div class="qa-q">Q4：遊戲內查怪魔杖看得到變異狀態嗎？</div>
@@ -219,9 +210,9 @@
           <div class="stat-sub">一階【變異】${t1Ratio}% ・ 二階【混沌】${cfg.chaosRatioPercent}%</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-label">半血全職反屏</div>
-          <div class="stat-value">近戰／弓／法</div>
-          <div class="stat-sub">相消術可提前破盾・單次反傷封頂 MaxHP ${cfg.reflectMaxHpCapPercent}%</div>
+          <div class="stat-label">高強度挑戰</div>
+          <div class="stat-value">${t1.hpMult} 倍 / ${t2.hpMult} 倍血量</div>
+          <div class="stat-sub">大幅強化血量、力量、防禦與傷害減免</div>
         </div>
         <div class="stat-tile">
           <div class="stat-label">專屬額外獎勵</div>
@@ -242,13 +233,6 @@
           ? `<span class="badge b-p3">二階稀有機率 ${cfg.chaosRatioPercent}%・同圖橫幅廣播</span>`
           : `<span class="badge b-p2">一階常見 ${t1Ratio}%・擊殺者通知</span>`;
         const title = isChaos ? '🔴 二階【混沌】變異怪' : '🔵 一階【變異】怪物';
-        const dmgKeep = Math.round(t.playerDmgScale * 100);
-        const shieldDesc = t.shieldEnabled
-          ? `血量低於 <strong>${t.shieldHpPercent}%</strong> 展開反屏 <strong>${t.shieldDurationSec} 秒</strong>（冷卻 ${t.shieldCooldownSec} 秒）<br>`
-            + `• 反震機率：<strong>${t.reflectChance}%</strong>（近戰、弓箭、主動攻擊法術一視同仁）<br>`
-            + `• 反震傷害：<strong>${t.reflectDmgMin}～${t.reflectDmgMax}</strong>（套用聖界與減傷、單次封頂 MaxHP ${cfg.reflectMaxHpCapPercent}%）<br>`
-            + `• 觸發反震當下，該次攻擊對怪傷害降為 <strong>${dmgKeep}%</strong>（法師「相消術」可破盾）`
-          : '本階級不開啟反屏護盾。';
 
         return `
           <div class="tier-card ${cls}">
@@ -263,9 +247,6 @@
               <div class="tier-kv-item"><div class="k">額外傷害減免</div><div class="v">全傷減免 +${t.addDr}</div></div>
               <div class="tier-kv-item"><div class="k">原表掉寶重滾</div><div class="v" style="color:var(--gold);">總計 × ${1 + t.extraDropRolls} 次判定</div></div>
               <div class="tier-kv-item"><div class="k">專屬額外掉落</div><div class="v">${isChaos ? '大量綁元 ＋ 必掉寶袋' : '綁定元寶 ＋ 機率掉寶袋'}</div></div>
-            </div>
-            <div class="shield-box">
-              🛡 <strong>半血反屏護盾：</strong>${shieldDesc}
             </div>
           </div>
         `;
