@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>掉落查詢系統 — Anubis 天堂 3.81</title>
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <header id="site-header"></header>
@@ -176,7 +176,7 @@
                 <span style="font-size:0.82rem;color:var(--text-muted);">出沒：${SiteUtils.esc(sample.loc)}</span>
               </div>
               <div class="drop-grid">
-                ${arr.slice(0, 36).map(d => `
+                ${arr.slice(0, 120).map(d => `
                   <div class="drop-cell">
                     <div class="drop-cell-top">
                       <span class="drop-mob item-cell">${SiteUtils.icon(d.g, d.i, 'item-icon-sm')}${SiteUtils.esc(d.i)}</span>
