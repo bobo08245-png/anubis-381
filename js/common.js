@@ -176,4 +176,127 @@
       return `<img class="${cls}" src="img/icons/${Number(gfx)}.png" alt="${this.esc(alt || '')}" loading="lazy" onerror="this.style.display='none'">`;
     }
   };
+
+  // ==========================================================================
+  // 分期改版即時同步倒數（與伺服器 config/phase_schedule.properties 同源）
+  // ==========================================================================
+  const countdownHosts = Array.from(document.querySelectorAll('[data-phase-countdown]'));
+  if (countdownHosts.length > 0) {
+    const FALLBACK_SCHED = {
+      openDate: '2026-12-17T00:00:00+08:00',
+      openDisplay: '2026-12-17 00:00',
+      p2Days: 60,
+      p2Date: '2027-02-15T00:00:00+08:00',
+      p2Display: '2027-02-15 00:00',
+      p3Days: 180,
+      p3Date: '2027-06-15T00:00:00+08:00',
+      p3Display: '2027-06-15 00:00',
+      accessoryMax: { p1: 5, p2: 7, p3: 9 }
+    };
+
+    function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+    function splitRemain(ms) {
+      if (ms <= 0) return { open: true, d: 0, h: 0, m: 0, s: 0 };
+      const totalSec = Math.floor(ms / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return { open: false, d, h, m, s };
+    }
+
+    function pctProgress(nowMs, openMs, targetMs) {
+      if (targetMs <= openMs) return 100;
+      const ratio = ((nowMs - openMs) / (targetMs - openMs)) * 100;
+      return Math.max(0, Math.min(100, ratio));
+    }
+
+    function buildClockHtml(rem) {
+      if (rem.open) {
+        return `<div style="font-size:1.1rem;font-weight:800;color:var(--accent-green);margin:6px 0 10px;">✅ 已達成開放時間・全服自動解鎖中</div>`;
+      }
+      return `
+        <div class="cd-clock">
+          <div class="cd-seg"><div class="cd-num">${rem.d}</div><div class="cd-unit">天</div></div>
+          <div class="cd-seg"><div class="cd-num">${pad2(rem.h)}</div><div class="cd-unit">時</div></div>
+          <div class="cd-seg"><div class="cd-num">${pad2(rem.m)}</div><div class="cd-unit">分</div></div>
+          <div class="cd-seg"><div class="cd-num">${pad2(rem.s)}</div><div class="cd-unit">秒</div></div>
+        </div>`;
+    }
+
+    function startCountdowns(sched) {
+      const openMs = Date.parse(sched.openDate);
+      const p2Ms = Date.parse(sched.p2Date);
+      const p3Ms = Date.parse(sched.p3Date);
+
+      function tick() {
+        const nowMs = Date.now();
+        const r2 = splitRemain(p2Ms - nowMs);
+        const r3 = splitRemain(p3Ms - nowMs);
+        const p2Pct = pctProgress(nowMs, openMs, p2Ms).toFixed(1);
+        const p3Pct = pctProgress(nowMs, openMs, p3Ms).toFixed(1);
+
+        for (const host of countdownHosts) {
+          const mode = host.getAttribute('data-phase-countdown');
+          if (mode === 'full') {
+            host.innerHTML = `
+              <div class="phase-countdown-grid">
+                <div class="cd-box ${r2.open ? 'cd-open' : ''}">
+                  <div class="cd-head">
+                    <div class="cd-title">⏳ 中期改版自動開放（開服滿 ${sched.p2Days} 天）</div>
+                    <div class="cd-meta">預定 ${SiteUtils.esc(sched.p2Display)} (UTC+8)</div>
+                  </div>
+                  <p class="cd-desc">自動解鎖：<strong>底比斯＆提卡爾時空裂痕</strong>、Phase 2 中期製作、<strong>真系列中期</strong>、飾品強化上限 <strong>+${sched.accessoryMax.p2}</strong></p>
+                  ${buildClockHtml(r2)}
+                  <div class="cd-bar"><div class="cd-bar-fill" style="width:${p2Pct}%;"></div></div>
+                </div>
+                <div class="cd-box cd-p3 ${r3.open ? 'cd-open' : ''}">
+                  <div class="cd-head">
+                    <div class="cd-title">👑 終極改版自動開放（開服滿 ${sched.p3Days} 天）</div>
+                    <div class="cd-meta">預定 ${SiteUtils.esc(sched.p3Display)} (UTC+8)</div>
+                  </div>
+                  <p class="cd-desc">自動解鎖：<strong>Phase 3 傳說紫武</strong>、<strong>真系列終極（真四龍／真冥皇）</strong>、飾品強化上限 <strong>+${sched.accessoryMax.p3}</strong></p>
+                  ${buildClockHtml(r3)}
+                  <div class="cd-bar"><div class="cd-bar-fill" style="width:${p3Pct}%;"></div></div>
+                </div>
+              </div>`;
+          } else if (mode === 'rift') {
+            host.innerHTML = `
+              <div class="cd-banner ${r2.open ? 'cd-open' : ''}">
+                <div>
+                  <div style="font-weight:800;color:${r2.open ? 'var(--accent-green)' : 'var(--gold)'};">
+                    ${r2.open ? '✅ 中期改版已開放・時空裂痕（底比斯＆提卡爾）已啟用！' : `🔒 中期改版限定（開服滿 ${sched.p2Days} 天自動解鎖・預計 ${SiteUtils.esc(sched.p2Display)}）`}
+                  </div>
+                  <div style="font-size:0.84rem;color:var(--text-muted);margin-top:2px;">
+                    ${r2.open ? '每週五、六、日 20:00～22:00 隨機連通底比斯沙漠（map 780）與提卡爾神廟（map 783）。' : '開服前 60 天時空裂痕暫不開啟且封鎖底比斯／提卡爾地圖傳送，倒數歸零即免重開自動解禁！'}
+                  </div>
+                </div>
+                <div class="cd-pill">${r2.open ? '已開放' : `${r2.d}天 ${pad2(r2.h)}:${pad2(r2.m)}:${pad2(r2.s)}`}</div>
+              </div>`;
+          } else if (mode === 'compact') {
+            host.innerHTML = `
+              <div class="cd-compact-row">
+                <div class="cd-compact-item">
+                  <span>⏳ <strong>中期改版（${sched.p2Days}天・含真中期＆底比斯）</strong></span>
+                  <span class="cd-pill">${r2.open ? '✅ 已開放' : `${r2.d}天 ${pad2(r2.h)}:${pad2(r2.m)}:${pad2(r2.s)}`}</span>
+                </div>
+                <div class="cd-compact-item">
+                  <span>👑 <strong>終極改版（${sched.p3Days}天・含真終極）</strong></span>
+                  <span class="cd-pill">${r3.open ? '✅ 已開放' : `${r3.d}天 ${pad2(r3.h)}:${pad2(r3.m)}:${pad2(r3.s)}`}</span>
+                </div>
+              </div>`;
+          }
+        }
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    fetch('data/schedule.json?v=' + Math.floor(Date.now() / 60000))
+      .then(res => res.ok ? res.json() : FALLBACK_SCHED)
+      .then(data => startCountdowns(Object.assign({}, FALLBACK_SCHED, data)))
+      .catch(() => startCountdowns(FALLBACK_SCHED));
+  }
 })();
