@@ -3,19 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>魔法娃娃系統 — Anubis 天堂 3.81</title>
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <title>魔法娃娃與隨身祭司全階系統 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <style>
+    .tier-stat-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .mini-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      background: rgba(243, 201, 139, 0.08);
+      border: 1px solid rgba(243, 201, 139, 0.2);
+      color: var(--text);
+    }
+    .rate-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(105, 201, 140, 0.14);
+      color: var(--accent-green);
+      border: 1px solid rgba(105, 201, 140, 0.35);
+      white-space: nowrap;
+    }
+    .rate-max {
+      background: rgba(243, 201, 139, 0.16);
+      color: var(--gold);
+      border-color: rgba(243, 201, 139, 0.4);
+    }
+  </style>
 </head>
 <body>
   <header id="site-header"></header>
 
   <main class="container">
     <div class="page-head">
-      <div class="page-breadcrumb">Anubis 天堂 3.81 / 魔法娃娃系統</div>
-      <h1 class="page-title">🧸 魔法娃娃系統</h1>
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 魔法娃娃與隨身祭司系統</div>
+      <h1 class="page-title">🧸 魔法娃娃與隨身祭司全階圖鑑</h1>
       <p class="page-desc">
-        三大獨立欄位最多同時攜帶 <strong>3 隻不同類娃娃</strong>（一般魔法娃娃＋補助經驗公主＋橘熾特殊娃娃）。本頁收錄全部 <strong>42 款核心實機娃娃外觀與能力圖鑑</strong>、93064 六階合成與紫金 100% 互換、<strong>經驗公主 10 階不爆成長</strong>、四龍神話進階與橘熾不爆成長表。
+        三大獨立欄位最多同時攜帶 <strong>3 隻不同類娃娃</strong>（一般魔法娃娃＋補助經驗公主＋橘熾特殊娃娃）。本頁收錄全部 <strong>42 款核心實機娃娃外觀</strong>、<strong>四龍 5 階完整進化數值表</strong>、<strong>橘熾四色 6 階表</strong>、<strong>經驗公主 10 階表</strong>與<strong>隨身祭司 4 階技能表</strong>，全部能力與升階機率均由資料庫即時同步。
       </p>
+      <div class="btn-row" style="margin-top:12px;">
+        <a class="btn btn-primary" href="#four-dragons">🐉 四龍 5 階數值表</a>
+        <a class="btn btn-ghost" href="#orange-tiers">🔥 橘熾四色 6 階表</a>
+        <a class="btn btn-ghost" href="#princess-tiers">⭐ 經驗公主 10 階表</a>
+        <a class="btn btn-ghost" href="#priest-tiers">👼 隨身祭司 4 階表</a>
+      </div>
     </div>
 
     <section class="card">
@@ -29,12 +63,12 @@
         <div class="stat-tile">
           <div class="stat-label">6 階合成 NPC</div>
           <div class="stat-value" style="font-size:1.1rem;">93064 娃娃合成</div>
-          <div class="stat-sub">奇岩主城南排（33418, 32829）；白→金 6 階＋紫金 100% 互換</div>
+          <div class="stat-sub">阿努比斯主城（Map 802）；白→金 6 階＋紫金 100% 互換</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-label">四龍＆橘熾升級</div>
+          <div class="stat-label">四龍／橘熾／公主升級</div>
           <div class="stat-value" style="font-size:1.12rem;">失敗不爆不退階</div>
-          <div class="stat-sub">四龍 61017 升神話、橘熾 60219 升猖狂均不爆不退</div>
+          <div class="stat-sub">四龍(61017)、橘熾(60219)、經驗公主(240204) 均不爆不退</div>
         </div>
         <div class="stat-tile">
           <div class="stat-label">攻城戰場限制</div>
@@ -54,7 +88,7 @@
             <tr><td><strong>2 階・綠色 → 藍色</strong></td><td>相同綠色娃娃 × 3</td><td style="color:var(--accent-green);font-weight:700;">70%</td><td>藍色娃娃禮盒</td><td>失敗不退還；含小思克巴、美人魚等</td></tr>
             <tr><td><strong>3 階・藍色 → 紅色</strong></td><td>相同藍色娃娃 × 3</td><td style="color:var(--accent-blue);font-weight:700;">50%</td><td>紅色娃娃禮盒</td><td>失敗不退還；含黑長者、思克巴女皇等</td></tr>
             <tr><td><strong>4 階・紅色 → 紫色</strong></td><td>相同紅色娃娃 × 3</td><td style="color:var(--gold);font-weight:700;">40%</td><td>紫色娃娃禮盒</td><td>失敗不退還；含騎士范德、巫妖等</td></tr>
-            <tr><td><strong>5 階・紫色 → 金色</strong></td><td>相同紫色娃娃 × 3</td><td style="color:var(--accent-red);font-weight:700;">30%</td><td>金色娃娃禮盒</td><td>金色為目前頂階，開出四大龍寶寶</td></tr>
+            <tr><td><strong>5 階・紫色 → 金色</strong></td><td>相同紫色娃娃 × 3</td><td style="color:var(--accent-red);font-weight:700;">30%</td><td>金色娃娃禮盒</td><td>金色為合成頂階，開出四大龍寶寶</td></tr>
             <tr><td><strong>紫色指定互換</strong></td><td>另外 3 種紫色各 × 1</td><td style="color:var(--accent-green);font-weight:700;">100%</td><td>自選指定紫娃</td><td>惡魔／木乃伊王／艾莉絲／死亡騎士 4 選 1</td></tr>
             <tr><td><strong>金色指定互換</strong></td><td>任 2 隻不同金娃</td><td style="color:var(--accent-green);font-weight:700;">100%</td><td>自選四龍寶寶</td><td>巴拉卡斯／林德拜爾／法利昂／安塔瑞斯 4 選 1</td></tr>
           </tbody>
@@ -62,10 +96,49 @@
       </div>
     </section>
 
+    <section class="card" id="four-dragons">
+      <h2>🐉 四龍娃娃 5 階完整進化數值表（寶寶 → 壹級 → 貳級 → 傳說 → 神話）</h2>
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;">
+        使用 <strong>四龍娃娃升階藥劑（61017）</strong> 進階，全程<strong>失敗不爆、不退階</strong>（升級前請先收回娃娃）。以下 4 隻龍 × 5 階全部數值與機率直接從資料庫同步：
+      </p>
+      <div class="tabs" id="dragon-tabs" style="margin-bottom:14px;">
+        <button class="tab-btn active" data-didx="all">全部四龍（5 階全覽）</button>
+        <button class="tab-btn" data-didx="0">🔥 巴拉卡斯（近戰）</button>
+        <button class="tab-btn" data-didx="1">🌪 林德拜爾（遠程）</button>
+        <button class="tab-btn" data-didx="2">💧 法利昂（法系）</button>
+        <button class="tab-btn" data-didx="3">⛰ 安塔瑞斯（坦防）</button>
+      </div>
+      <div id="four-dragons-body" style="color:var(--text-muted);">載入四龍 5 階數值中...</div>
+    </section>
+
+    <section class="card" id="orange-tiers">
+      <h2>🔥 橘熾四色娃娃 6 階完整成長表（使用 60219 成長藥劑，失敗不爆不退階）</h2>
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.88rem;">
+        屬於特殊欄位（mode=2），可與一般魔法娃娃、經驗公主<strong>同時出場疊加</strong>！升級前請先收回娃娃；以下每階能力與升下一階機率由資料庫即時同步：
+      </p>
+      <div id="orange-tiers-body" style="color:var(--text-muted);">載入橘熾四色 6 階數值中...</div>
+    </section>
+
+    <section class="card" id="princess-tiers">
+      <h2>⭐ 經驗公主 10 階完整成長表（使用 240204 成長藥水，失敗不爆不退階）</h2>
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.88rem;">
+        屬於補助欄位（mode=1），可與一般魔法娃娃、橘熾特殊娃娃<strong>同時出場疊加</strong>！於元寶商城購入 Lv.1 後，吃「經驗公主成長藥水（240204）」可一路升至 Lv.10，並搭配「24H／168H 能量石」補充續航。
+      </p>
+      <div id="princess-tiers-body" style="color:var(--text-muted);">載入經驗公主 10 階數值中...</div>
+    </section>
+
+    <section class="card" id="priest-tiers">
+      <h2>👼 隨身祭司 4 階能力與升階表（使用 90042 祭司升級石）</h2>
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.88rem;">
+        隨身自動補放輔助狀態！由元寶商城購入「初級隨身祭司（90045）」或抽抽樂獲得後，使用「祭司升級石（90042）」逐步升階至頂級隨身祭司（常駐自動聖結界＋靈魂昇華＋鋼鐵防護）：
+      </p>
+      <div id="priest-tiers-body" style="color:var(--text-muted);">載入隨身祭司 4 階資料中...</div>
+    </section>
+
     <section class="search-panel">
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
         <div>
-          <span class="search-label" style="margin-bottom:6px;">依娃娃系統欄位篩選</span>
+          <span class="search-label" style="margin-bottom:6px;">依娃娃系統欄位篩選（實機外觀圖鑑）</span>
           <div class="tabs" id="cat-tabs">
             <button class="tab-btn active" data-cat="all">全部娃娃（42 款）</button>
             <button class="tab-btn" data-cat="normal">🧸 一般合成體系（白→金 33 款）</button>
@@ -94,52 +167,6 @@
     <div id="doll-showcase"></div>
 
     <section class="card" style="margin-top:24px;">
-      <h2>🔥 橘熾四色娃娃 6 階完整成長表（使用 60219 成長藥劑，失敗不爆不退階）</h2>
-      <p style="margin-top:0;color:var(--text-muted);font-size:0.88rem;">
-        進化機率：<strong>初始 → 燃燒（80%）→ 猛烈（40%）→ 爆發（20%）→ 雷厲（15%）→ 猖狂（10%）</strong>；升級時請先收回娃娃。屬於特殊欄位（mode=2），可與一般娃娃與經驗公主同時出場！
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>系列</th><th>初始</th><th>燃燒（80%）</th><th>猛烈（40%）</th><th>爆發（20%）</th><th>雷厲（15%）</th><th>猖狂滿階（10%）</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong style="color:var(--accent-red);">紅火（近戰）</strong></td><td>近命+1</td><td>近命+1 近傷+1 HP+10</td><td>近命+2 近傷+1 HP+15</td><td>近命+2 近傷+2 HP+20</td><td>近命+3 近傷+3 HP+25</td><td><strong style="color:var(--gold);">近命+5 近傷+5 HP+35</strong></td></tr>
-            <tr><td><strong style="color:var(--gold);">黃燄（遠程）</strong></td><td>遠傷+1</td><td>遠傷+1 遠命+1</td><td>遠傷+1 遠命+2</td><td>遠傷+2 遠命+2</td><td>遠傷+3 遠命+3</td><td><strong style="color:var(--gold);">遠傷+5 遠命+5 HP+15 MP+15</strong></td></tr>
-            <tr><td><strong style="color:var(--accent-green);">綠光（回魔）</strong></td><td>回魔+6</td><td>回魔+8 MP+10</td><td>回魔+9 MP+10</td><td>回魔+12 MP+15 負重+2%</td><td>回魔+14 MP+20 負重+4%</td><td><strong style="color:var(--gold);">回魔+21 MP+30 負重+7% 減傷+3</strong></td></tr>
-            <tr><td><strong style="color:var(--accent-blue);">藍炙（坦防）</strong></td><td>AC-1</td><td>AC-1 MR+2</td><td>AC-2 MR+4</td><td>AC-2 MR+6 4%減+5</td><td>AC-3 MR+8 4%減+10</td><td><strong style="color:var(--gold);">AC-5 MR+12 4%減+15</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card" style="margin-top:24px;">
-      <h2>⭐ 經驗公主 10 階完整成長表（使用 240204 成長藥水，失敗不爆不退階）</h2>
-      <p style="margin-top:0;color:var(--text-muted);font-size:0.88rem;">
-        屬於補助欄位（mode=1），可與一般魔法娃娃、橘熾特殊娃娃<strong>同時出場疊加</strong>！於元寶商城購入 Lv.1 後，使用「經驗公主成長藥水（240204）」可一路升至 Lv.10（全程失敗不爆、不退階；升級前請先收回娃娃），並搭配「24H／168H 能量石」補充續航時數。
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>階級</th><th>HP 上限</th><th>MP 上限</th><th>負重能力</th><th>狩獵經驗加成</th><th>升至下一階機率（不爆不退）</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Lv.1（綠）</strong></td><td>+50</td><td>+25</td><td>+25%</td><td style="color:var(--gold);font-weight:700;">+50%</td><td>50%</td></tr>
-            <tr><td><strong>Lv.2（綠）</strong></td><td>+60</td><td>+30</td><td>+25%</td><td style="color:var(--gold);font-weight:700;">+60%</td><td>35%</td></tr>
-            <tr><td><strong>Lv.3（藍）</strong></td><td>+70</td><td>+35</td><td>+25%</td><td style="color:var(--gold);font-weight:700;">+65%</td><td>25%</td></tr>
-            <tr><td><strong>Lv.4（藍）</strong></td><td>+80</td><td>+40</td><td>+25%</td><td style="color:var(--gold);font-weight:700;">+70%</td><td>18%</td></tr>
-            <tr><td><strong>Lv.5（紅）</strong></td><td>+90</td><td>+50</td><td>+25%</td><td style="color:var(--gold);font-weight:700;">+75%</td><td>12%</td></tr>
-            <tr><td><strong>Lv.6（紅）</strong></td><td>+100</td><td>+60</td><td>+25%</td><td style="color:var(--gold);font-weight:700;">+80%</td><td>8%</td></tr>
-            <tr><td><strong>Lv.7（紫）</strong></td><td>+110</td><td>+70</td><td>+25%</td><td style="color:var(--gold);font-weight:700;">+85%</td><td>5%</td></tr>
-            <tr><td><strong>Lv.8（紫）</strong></td><td>+120</td><td>+80</td><td>+25%</td><td style="color:var(--gold);font-weight:700;">+90%</td><td>3%</td></tr>
-            <tr><td><strong>Lv.9（金）</strong></td><td>+130</td><td>+100</td><td>+25%</td><td style="color:var(--gold);font-weight:700;">+95%</td><td>2%</td></tr>
-            <tr><td><strong style="color:var(--gold);">Lv.10 滿階（金）</strong></td><td><strong>+150</strong></td><td><strong>+150</strong></td><td><strong>+25%</strong></td><td style="color:var(--accent-green);font-weight:700;">+100%</td><td>—（已滿階）</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card">
       <h2>🏪 娃娃商城與隨身祭司體系價目表</h2>
       <div class="table-wrap">
         <table>
@@ -161,16 +188,144 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="js/common.js?v=6"></script>
+  <script src="js/common.js?v=7"></script>
   <script>
   (async function () {
-    const res = await fetch('data/dolls.json?v=5');
-    const data = await res.json();
+    const [resDolls, resTiers] = await Promise.all([
+      fetch('data/dolls.json?v=6'),
+      fetch('data/dolls_tiers.json?v=20270102')
+    ]);
+    const data = await resDolls.json();
+    const tiersData = resTiers.ok ? await resTiers.json() : null;
     const DOLLS = data.dolls || [];
 
+    function rateBadge(r) {
+      if (r === null || r === undefined) return '<span class="rate-pill rate-max">滿階</span>';
+      return `<span class="rate-pill">升下階 ${r}%</span>`;
+    }
+
+    function statChips(arr) {
+      if (!arr || !arr.length) return '<span style="color:var(--text-muted);">—</span>';
+      return `<div class="tier-stat-list">${arr.map(s => `<span class="mini-chip">${SiteUtils.esc(s)}</span>`).join('')}</div>`;
+    }
+
+    // 1. Render Four Dragons 5-tier tables
+    let curDragon = 'all';
+    function renderDragons() {
+      const host = document.getElementById('four-dragons-body');
+      if (!tiersData || !tiersData.fourDragons) {
+        host.textContent = '查無四龍階級資料。';
+        return;
+      }
+      const list = curDragon === 'all' ? tiersData.fourDragons : [tiersData.fourDragons[Number(curDragon)]].filter(Boolean);
+      const colorMap = { red: 'var(--accent-red)', gold: 'var(--gold)', blue: 'var(--accent-blue)', green: 'var(--accent-green)' };
+      host.innerHTML = list.map(dr => `
+        <h3 style="margin:14px 0 8px;color:${colorMap[dr.color] || 'var(--gold)'};">${SiteUtils.esc(dr.title)}</h3>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead><tr><th style="width:130px;">進化階級</th><th style="width:110px;">升下階機率</th><th>實機完整能力加成</th></tr></thead>
+            <tbody>
+              ${dr.tiers.map(t => `
+                <tr>
+                  <td><div class="item-cell">${SiteUtils.icon(t.gfx, t.name)}<strong>${SiteUtils.esc(t.tier)}</strong></div></td>
+                  <td>${rateBadge(t.nextRate)}</td>
+                  <td>${statChips(t.stats)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+    }
+    document.getElementById('dragon-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#dragon-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curDragon = btn.dataset.didx;
+      renderDragons();
+    });
+    renderDragons();
+
+    // 2. Render Orange Dolls 6-tier table
+    if (tiersData && tiersData.orangeDolls) {
+      const colorMap = { red: 'var(--accent-red)', gold: 'var(--gold)', blue: 'var(--accent-blue)', green: 'var(--accent-green)' };
+      const sampleRates = tiersData.orangeDolls[0].tiers.map(t => t.nextRate);
+      document.getElementById('orange-tiers-body').innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>系列</th>
+                <th>初始（升下階 ${sampleRates[0]}%）</th>
+                <th>燃燒（升下階 ${sampleRates[1]}%）</th>
+                <th>猛烈（升下階 ${sampleRates[2]}%）</th>
+                <th>爆發（升下階 ${sampleRates[3]}%）</th>
+                <th>雷厲（升下階 ${sampleRates[4]}%）</th>
+                <th>猖狂滿階</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tiersData.orangeDolls.map(o => `
+                <tr>
+                  <td style="white-space:nowrap;"><strong style="color:${colorMap[o.color] || 'var(--gold)'};">${SiteUtils.esc(o.title)}</strong></td>
+                  ${o.tiers.map((t, idx) => `<td style="${idx === 5 ? 'color:var(--gold);font-weight:700;' : ''}">${SiteUtils.esc(t.stats.join('、'))}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // 3. Render Experience Princess 10-tier table
+    if (tiersData && tiersData.princessLevels) {
+      document.getElementById('princess-tiers-body').innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>階級</th><th>升至下一階機率（不爆不退）</th><th>完整能力加成（與一般／橘熾娃娃疊加）</th></tr>
+            </thead>
+            <tbody>
+              ${tiersData.princessLevels.map(p => `
+                <tr>
+                  <td style="white-space:nowrap;"><strong style="${p.lv === 10 ? 'color:var(--gold);' : ''}">Lv.${p.lv}（${SiteUtils.esc(p.color)}）${p.lv === 10 ? ' 滿階' : ''}</strong></td>
+                  <td>${rateBadge(p.nextRate)}</td>
+                  <td>${statChips(p.stats)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // 4. Render Portable Priest 4-tier table
+    if (tiersData && tiersData.priests) {
+      document.getElementById('priest-tiers-body').innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>隨身祭司階級</th><th>升至下一階機率（使用 90042）</th><th>自動施放輔助技能一覽</th></tr>
+            </thead>
+            <tbody>
+              ${tiersData.priests.map(p => `
+                <tr>
+                  <td style="white-space:nowrap;"><strong style="${p.tier === 4 ? 'color:var(--gold);' : ''}">${SiteUtils.esc(p.name)}</strong></td>
+                  <td>${rateBadge(p.nextRate)}</td>
+                  <td>${statChips(p.skills)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // 5. Render 42 Visual Doll Cards (unchanged)
     const GROUP_META = [
-      { key: 'myth',   title: '🐉 神話四龍娃娃・終極進化全覽（4 款）', desc: '由金色四龍寶寶吃「四龍娃娃升階藥劑（61017）」進化：寶寶 → 壹級(10%) → 貳級(9%) → 傳說(8%) → 神話(4%)，全程不爆不退階！' },
-      { key: 'gold',   title: '👑 6 階頂階・金色四龍寶寶（4 款・支援 100% 互換）', desc: '紫色娃娃 3 合 1（30%）開出；金色為目前合成頂階，任 2 隻不同金娃可於 93064 100% 互換指定四龍寶寶！' },
+      { key: 'myth',   title: '🐉 神話四龍娃娃・終極進化外觀（4 款）', desc: '由金色四龍寶寶吃「四龍娃娃升階藥劑（61017）」進化：寶寶 → 壹級(10%) → 貳級(9%) → 傳說(8%) → 神話(4%)，全程不爆不退階！' },
+      { key: 'gold',   title: '👑 6 階頂階・金色四龍寶寶（4 款・支援 100% 互換）', desc: '紫色娃娃 3 合 1（30%）開出；金色為合成頂階，任 2 隻不同金娃可於 93064 100% 互換指定四龍寶寶！' },
       { key: 'assist', title: '⭐ 補助欄位・魔法娃娃：經驗公主（Lv.1～Lv.10・不佔一般與特殊格）', desc: '可與一般魔法娃娃、橘熾特殊娃娃同時召喚！元寶商城購入 Lv.1（經驗 +50%），吃「240204 經驗公主成長藥水」可升至 Lv.10（經驗 +100%、不爆不退），搭配能量石補充續航！' },
       { key: 'orange', title: '🔥 特殊欄位・橘熾四色成長娃娃滿階展示（4 款・不佔主格）', desc: '屬於特殊欄位（mode=2），商城直購後吃「60219 魔法娃娃成長藥劑」一路升至猖狂滿階，失敗不爆不退！' },
       { key: 'purple', title: '🟪 5 階・紫色魔法娃娃（4 款・支援 100% 互換）', desc: '紅色 3 合 1（40%）開出；用另外 3 種紫色各 1 隻可 100% 互換指定紫娃！' },

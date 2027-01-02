@@ -3,27 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>裝備與武器圖鑑 — Anubis 天堂 3.81</title>
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <title>裝備、武器、飾品與套裝圖鑑 — Anubis 天堂 3.81</title>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <style>
+    .src-badge {
+      display: inline-block;
+      padding: 1px 7px;
+      margin-left: 4px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(243, 201, 139, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(243, 201, 139, 0.25);
+      vertical-align: middle;
+    }
+    .src-drop { background: rgba(105, 201, 140, 0.12); color: var(--accent-green); border-color: rgba(105, 201, 140, 0.3); }
+    .src-craft { background: rgba(122, 183, 240, 0.12); color: var(--accent-blue); border-color: rgba(122, 183, 240, 0.3); }
+    .src-shop { background: rgba(197, 147, 247, 0.12); color: var(--accent-purple); border-color: rgba(197, 147, 247, 0.3); }
+    .set-members { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .set-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 8px; font-size: 0.82rem;
+      background: rgba(20, 15, 11, 0.9); border: 1px solid var(--border);
+    }
+    .set-chip img { width: 20px; height: 20px; object-fit: contain; }
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  </style>
 </head>
 <body>
   <header id="site-header"></header>
 
   <main class="container">
     <div class="page-head">
-      <div class="page-breadcrumb">Anubis 天堂 3.81 / 裝備與武器圖鑑</div>
-      <h1 class="page-title">裝備與武器圖鑑</h1>
-      <p class="page-desc">全系列高階武器、防具、飾品與套裝素質完整公開，所有數值直接從資料庫同步。</p>
+      <div class="page-breadcrumb">Anubis 天堂 3.81 / 裝備、武器、飾品與套裝圖鑑</div>
+      <h1 class="page-title">🗡 裝備、武器、飾品與套裝全圖鑑</h1>
+      <p class="page-desc">
+        收錄全服實裝可取得之<strong>全部武器、防具、飾品（戒指／項鍊／耳環／腰帶）、符文與套裝加成</strong>，所有素質、特效與飾品強化品質皆直接由資料庫即時同步。
+      </p>
+      <div class="quick-jump">
+        <a class="btn btn-primary" href="#enhance-quick">✨ 祝福與過安定強化速查</a>
+        <a class="btn btn-ghost" href="guide.html#bless">📜 前往祝福加成完整表</a>
+        <a class="btn btn-ghost" href="guide.html#oversafe">🔥 前往過安定＆飾品強化完整表</a>
+        <a class="btn btn-ghost" href="dolls.html">🧸 娃娃全階數值</a>
+      </div>
     </div>
 
     <section class="search-panel">
-      <label class="search-label" for="q">搜尋裝備名稱、屬性或系列（例如：耀武、底比斯、提卡爾、四龍、巴拉卡斯、滅魔、真、冥皇）</label>
+      <label class="search-label" for="q">搜尋裝備／飾品／套裝名稱、屬性或系列（例如：耀武、滅魔、四龍、底比斯、耳環、戒指、吸血、魔攻、減傷）</label>
       <div class="search-row">
-        <input id="q" class="input-text" type="text" placeholder="輸入裝備關鍵字...">
+        <input id="q" class="input-text" type="text" placeholder="輸入關鍵字即時篩選...">
         <select id="grp-select" class="select-box">
-          <option value="all">全部系列</option>
+          <option value="all">全部系列／部位</option>
+        </select>
+        <select id="cls-select" class="select-box" style="min-width:130px;">
+          <option value="all">全部職業</option>
+          <option value="王">王族</option>
+          <option value="騎">騎士</option>
+          <option value="妖">妖精</option>
+          <option value="法">法師</option>
+          <option value="黑">黑暗妖精</option>
+          <option value="龍">龍騎士</option>
+          <option value="幻">幻術士</option>
         </select>
         <button class="btn btn-ghost" id="btn-clear">清除</button>
+      </div>
+      <div class="tabs" id="cat-tabs">
+        <button class="tab-btn active" data-cat="featured">⭐ 核心高階精選</button>
+        <button class="tab-btn" data-cat="weapon">⚔ 全部武器</button>
+        <button class="tab-btn" data-cat="armor">🛡 全部防具</button>
+        <button class="tab-btn" data-cat="accessory">💍 全部飾品＆符文</button>
+        <button class="tab-btn" data-cat="sets">👑 套裝加成</button>
+        <button class="tab-btn" data-cat="all">📚 全部實裝裝備</button>
       </div>
     </section>
 
@@ -35,14 +86,27 @@
     </div>
 
     <div id="item-groups"></div>
+
+    <section class="card" id="enhance-quick" style="margin-top:28px;">
+      <h2>✨ 祝福加成 ＆ 🔥 過安定額外數值速查</h2>
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;">
+        點選裝備或衝裝前快速對照！完整 16 類武器明細、飾品強化品質 +1～+8 表與指定武器／臂甲強化等級加成，請查看 <a href="guide.html#bless">遊戲設定 → 祝福與過安定強化大全</a>。
+      </p>
+      <div id="enhance-quick-body" style="color:var(--text-muted);">載入強化與祝福速查中...</div>
+    </section>
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="js/common.js?v=6"></script>
+  <script src="js/common.js?v=7"></script>
   <script>
   (async function () {
-    const res = await fetch('data/items.json');
-    const data = await res.json();
+    const [resItems, resEnh] = await Promise.all([
+      fetch('data/items.json?v=20270102'),
+      fetch('data/enhance.json?v=20270102')
+    ]);
+    const data = await resItems.json();
+    const enh = resEnh.ok ? await resEnh.json() : null;
+
     document.getElementById('updated-at').textContent = '資料庫同步時間：' + data.updated;
     if (data.mhSetBonus) {
       const box = document.getElementById('mh-callout');
@@ -50,33 +114,136 @@
       box.innerHTML = `👑 <strong>真．冥皇終極套裝（安定 0）</strong> — ${SiteUtils.esc(data.mhSetBonus)}`;
     }
 
-    // 圖騰已由「變身圖騰」專頁獨立介紹，裝備與武器圖鑑僅呈現武器、防具與飾品
-    const equipItems = (data.items || []).filter(i => !String(i.group || '').includes('圖騰'));
+    const allItems = (data.items || []).filter(i => i.cat !== 'totem' && !String(i.group || '').includes('圖騰'));
+    const allSets = data.sets || [];
+    const counts = data.counts || {};
 
-    const grpSel = document.getElementById('grp-select');
-    const groups = [...new Set(equipItems.map(i => i.group))];
-    groups.forEach(g => {
-      const opt = document.createElement('option');
-      opt.value = g; opt.textContent = g;
-      grpSel.appendChild(opt);
+    // Update tab labels with real counts
+    const tabCounts = {
+      featured: counts.featured || allItems.filter(i => i.featured).length,
+      weapon: counts.weapon || allItems.filter(i => i.cat === 'weapon').length,
+      armor: counts.armor || allItems.filter(i => i.cat === 'armor').length,
+      accessory: (counts.accessory || 0) + (counts.rune || 0),
+      sets: allSets.length,
+      all: allItems.length
+    };
+    document.querySelectorAll('#cat-tabs .tab-btn').forEach(btn => {
+      const k = btn.dataset.cat;
+      if (tabCounts[k] != null) {
+        btn.textContent = btn.textContent + ` (${tabCounts[k]})`;
+      }
     });
 
+    let curCat = 'featured';
+    const grpSel = document.getElementById('grp-select');
+    const clsSel = document.getElementById('cls-select');
     const qInput = document.getElementById('q');
     const outEl = document.getElementById('item-groups');
     const metaEl = document.getElementById('result-meta');
 
+    function getBaseList() {
+      if (curCat === 'featured') return allItems.filter(i => i.featured);
+      if (curCat === 'weapon') return allItems.filter(i => i.cat === 'weapon');
+      if (curCat === 'armor') return allItems.filter(i => i.cat === 'armor');
+      if (curCat === 'accessory') return allItems.filter(i => i.cat === 'accessory' || i.cat === 'rune');
+      return allItems;
+    }
+
+    function rebuildGroupOptions() {
+      const prev = grpSel.value;
+      grpSel.innerHTML = '<option value="all">全部系列／部位</option>';
+      if (curCat === 'sets') {
+        grpSel.disabled = true;
+        clsSel.disabled = true;
+        return;
+      }
+      grpSel.disabled = false;
+      clsSel.disabled = false;
+      const groups = [...new Set(getBaseList().map(i => i.group))];
+      groups.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g;
+        opt.textContent = g;
+        grpSel.appendChild(opt);
+      });
+      if (groups.includes(prev)) grpSel.value = prev;
+    }
+
+    function srcHtml(sources) {
+      if (!sources || !sources.length) return '';
+      return sources.map(s => {
+        let cls = 'src-badge';
+        if (s.includes('掉落')) cls += ' src-drop';
+        else if (s.includes('製作')) cls += ' src-craft';
+        else if (s.includes('商店') || s.includes('商城')) cls += ' src-shop';
+        return `<span class="${cls}">${SiteUtils.esc(s)}</span>`;
+      }).join('');
+    }
+
+    function renderSets(q) {
+      const filtered = allSets.filter(s => {
+        if (!q) return true;
+        const hay = (s.name + ' ' + s.bonus + ' ' + s.members.map(m => m.name).join(' ')).toLowerCase();
+        return hay.includes(q);
+      });
+      metaEl.textContent = `顯示 ${filtered.length} / ${allSets.length} 套實裝套裝加成`;
+      if (!filtered.length) {
+        outEl.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);">查無符合的套裝。</div>';
+        return;
+      }
+      outEl.innerHTML = `
+        <section class="drop-group">
+          <div class="drop-group-head">
+            <div class="drop-group-title">👑 全服實裝套裝加成一覽（${filtered.length} 套）</div>
+            <div><span class="badge b-gold">穿齊自動生效</span></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>套裝名稱</th><th>組成部件</th><th>全套額外加成</th></tr></thead>
+              <tbody>
+                ${filtered.map(s => `
+                  <tr>
+                    <td style="white-space:nowrap;"><strong>${SiteUtils.esc(s.name)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${s.count} 件套</div></td>
+                    <td>
+                      <div class="set-members">
+                        ${s.members.map(m => `<span class="set-chip">${SiteUtils.icon(m.gfx, m.name)}${SiteUtils.esc(m.name)}</span>`).join('')}
+                      </div>
+                    </td>
+                    <td style="color:var(--gold);font-weight:600;">${SiteUtils.esc(s.bonus)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
     function render() {
       const q = qInput.value.trim().toLowerCase();
+      // 若使用者直接輸入關鍵字搜尋且停在「核心高階精選」，仍搜尋全部實裝裝備以便查到任何道具
+      if (curCat === 'sets') {
+        renderSets(q);
+        return;
+      }
       const gFilter = grpSel.value;
-      const filtered = equipItems.filter(it => {
+      const cFilter = clsSel.value;
+      const base = (q && curCat === 'featured' && gFilter === 'all') ? allItems : getBaseList();
+      const filtered = base.filter(it => {
         if (gFilter !== 'all' && it.group !== gFilter) return false;
+        if (cFilter !== 'all') {
+          const cl = it.classes || '全職';
+          if (cl !== '全職' && !cl.includes(cFilter)) return false;
+        }
         if (q) {
-          const hay = (it.name + ' ' + it.group + ' ' + it.summary + ' ' + it.classes).toLowerCase();
+          const hay = (it.name + ' ' + it.group + ' ' + (it.subTypeLabel || '') + ' ' + it.summary + ' ' + (it.classes || '') + ' ' + (it.sources || []).join(' ')).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
-      metaEl.textContent = `顯示 ${filtered.length} / ${equipItems.length} 件核心裝備與武器`;
+
+      const scopeHint = (q && curCat === 'featured' && gFilter === 'all') ? '（已自動擴大搜尋全部實裝裝備）' : '';
+      metaEl.textContent = `顯示 ${filtered.length} / ${base.length} 件裝備${scopeHint}`;
 
       const byGroup = new Map();
       for (const it of filtered) {
@@ -85,25 +252,35 @@
       }
 
       if (!byGroup.size) {
-        outEl.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);">查無符合的裝備。</div>';
+        outEl.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);">查無符合的裝備，建議切換至「全部實裝裝備」或換個關鍵字試試。</div>';
         return;
       }
 
       let html = '';
       for (const [grp, arr] of byGroup.entries()) {
+        const badge = arr[0].featured ? SiteUtils.phaseBadge(arr[0].phase) : '<span class="badge b-p1">實裝可取得</span>';
         html += `
           <section class="drop-group">
             <div class="drop-group-head">
               <div class="drop-group-title">${SiteUtils.esc(grp)}（${arr.length} 件）</div>
-              <div>${SiteUtils.phaseBadge(arr[0].phase)}</div>
+              <div>${badge}</div>
             </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>裝備名稱</th><th>適用職業</th><th>完整素質</th></tr></thead>
+                <thead><tr><th>裝備名稱與來源</th><th>部位</th><th>適用職業</th><th>完整素質與特效</th></tr></thead>
                 <tbody>
                   ${arr.map(it => `
                     <tr>
-                      <td><div class="item-cell">${SiteUtils.icon(it.gfx, it.name)}<strong>${SiteUtils.esc(it.name)}</strong></div></td>
+                      <td>
+                        <div class="item-cell">
+                          ${SiteUtils.icon(it.gfx, it.name)}
+                          <div>
+                            <strong>${SiteUtils.esc(it.name)}</strong>
+                            <div style="margin-top:2px;">${srcHtml(it.sources)}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style="white-space:nowrap;color:var(--text-muted);">${SiteUtils.esc(it.subTypeLabel || it.subType || '')}</td>
                       <td style="white-space:nowrap;color:var(--text-muted);">${SiteUtils.esc(it.classes || '全職')}</td>
                       <td>${SiteUtils.esc(it.summary)}</td>
                     </tr>
@@ -117,12 +294,86 @@
       outEl.innerHTML = html;
     }
 
-    qInput.addEventListener('input', render);
-    grpSel.addEventListener('change', render);
-    document.getElementById('btn-clear').addEventListener('click', () => {
-      qInput.value = ''; grpSel.value = 'all'; render();
+    // Render quick enhance summary at bottom
+    if (enh) {
+      const ow = (enh.overWeapon && enh.overWeapon.summary) || [];
+      const oa = enh.overArmor || [];
+      document.getElementById('enhance-quick-body').innerHTML = `
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="stat-tile">
+            <div class="stat-label">✨ 祝福武器加成</div>
+            <div class="stat-sub" style="color:var(--text);font-size:0.88rem;line-height:1.7;">
+              • <strong>物理武器全系列</strong>（劍／匕首／雙手劍／弓／矛／斧／爪／雙刀／鎖鏈劍／鐵手甲）：<strong style="color:var(--gold);">攻擊 +2、命中 +1</strong><br>
+              • <strong>法系武器</strong>（單手魔杖／雙手魔杖／奇古獸）：<strong style="color:var(--gold);">魔攻(SP) +1、命中 +1</strong>
+            </div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">✨ 祝福防具與飾品加成</div>
+            <div class="stat-sub" style="color:var(--text);font-size:0.88rem;line-height:1.7;">
+              • <strong>盔甲</strong>：防禦-1、HP+20、減傷+1 ｜ <strong>脛甲</strong>：防禦-1、攻/命+1、力/敏/智+1、HP+30、MR+2、減傷+1<br>
+              • <strong>頭盔</strong>：防禦-1、MR+3 ｜ <strong>斗篷</strong>：防禦-1、MR+2 ｜ <strong>盾牌</strong>：防禦-1、減傷+1 ｜ <strong>內衣/手套/長靴</strong>：防禦-1＋HP+10/MP+10/回血+2<br>
+              • <strong>全飾品＆符文</strong>（戒/鍊/帶/耳環/符文/護身符/紋樣）：<strong style="color:var(--gold);">HP +10、MP +10、魔防 +1</strong>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead><tr><th>🔥 防具過安定（適用 8 大防具部位，每件獨立疊加）</th><th>過安定 +1</th><th>過安定 +2</th><th>過安定 +3</th><th>過安定 +4</th><th>過安定 +5</th><th>過安定 +6</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>額外加成</strong></td>
+                ${oa.map(r => `<td><strong style="color:var(--gold);">${SiteUtils.esc(r.text)}</strong></td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>⚔ 武器過安定（強化值 - 安定值）</th><th>過安定 +1</th><th>過安定 +2</th><th>過安定 +3</th><th>過安定 +4</th><th>過安定 +5</th></tr></thead>
+            <tbody>
+              ${ow.map(row => `
+                <tr>
+                  <td><strong>${SiteUtils.esc(row.title)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${SiteUtils.esc(row.desc)}</div></td>
+                  ${['1','2','3','4','5'].map(lv => `<td>${SiteUtils.esc((row.levels[lv] && row.levels[lv].text) || '—')}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    document.getElementById('cat-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#cat-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curCat = btn.dataset.cat;
+      grpSel.value = 'all';
+      rebuildGroupOptions();
+      render();
     });
 
+    qInput.addEventListener('input', render);
+    grpSel.addEventListener('change', render);
+    clsSel.addEventListener('change', render);
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      qInput.value = ''; grpSel.value = 'all'; clsSel.value = 'all'; render();
+    });
+
+    // Support URL hash/query ?cat=accessory or ?q=...
+    const params = new URLSearchParams(location.search);
+    if (params.get('cat')) {
+      const targetBtn = document.querySelector(`#cat-tabs .tab-btn[data-cat="${params.get('cat')}"]`);
+      if (targetBtn) {
+        document.querySelectorAll('#cat-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        targetBtn.classList.add('active');
+        curCat = params.get('cat');
+      }
+    }
+    if (params.get('q')) qInput.value = params.get('q');
+
+    rebuildGroupOptions();
     render();
   })();
   </script>

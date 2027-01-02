@@ -12,8 +12,15 @@
   <main class="container">
     <div class="page-head">
       <div class="page-breadcrumb">Anubis 天堂 3.81 / 遊戲設定與特色系統</div>
-      <h1 class="page-title">遊戲設定與特色系統</h1>
-      <p class="page-desc">所有倍率、強化規則、萬能藥上限、圖騰變身、內掛與伺服器排程完整說明。</p>
+      <h1 class="page-title">遊戲設定、祝福與過安定強化大全</h1>
+      <p class="page-desc">完整倍率、祝福武器裝備加成、武器／防具過安定額外數值、飾品強化品質表、三大職業陣營、時空裂痕與圖騰變身說明。</p>
+      <div class="btn-row" style="margin-top:12px;">
+        <a class="btn btn-primary" href="#bless">✨ 祝福裝備／武器加成</a>
+        <a class="btn btn-primary" href="#oversafe">🔥 過安定武器／防具額外數值</a>
+        <a class="btn btn-ghost" href="#accessory">💍 飾品強化 +1～+8 表</a>
+        <a class="btn btn-ghost" href="#camps">🚩 三大職業陣營</a>
+        <a class="btn btn-ghost" href="#rift">⏳ 時空裂痕</a>
+      </div>
     </div>
 
     <section class="card">
@@ -25,20 +32,57 @@
             <tr><td>經驗倍率（RateXp）</td><td><strong>手動 20 倍 ／ 內掛 10 倍</strong></td><td>手動衝等 20 倍、開啟內掛享 10 倍經驗，輕鬆體驗中後期打寶與血盟攻城</td></tr>
             <tr><td>天幣倍率（RateDropAdena）</td><td><strong>2 倍</strong></td><td>主城過渡裝備與高階鍛造雙向回收天幣，維持幣值</td></tr>
             <tr><td>掉寶倍率（RateDropItems）</td><td><strong>1 倍</strong></td><td>所有王裝、龍鱗、技能書與傲塔材料皆經實測校準</td></tr>
-            <tr><td>雙主城與元寶兌換</td><td><strong>奇岩主城 ＋ 古魯丁副城</strong></td><td>主城傳送符直達奇岩廣場（33436, 32813）；兩城皆設 <code>99160 元寶兌換員</code>（單向 1 元寶＝1,000 天幣，並支援 1000元寶卷打包）</td></tr>
-            <tr><td>武器／防具過安定強化率</td><td><strong>15%</strong></td><td>商城常駐 <code>92059 裝備保護卷軸(歸0)</code>（800 元寶／960 綁元與推廣）</td></tr>
-            <tr><td>飾品強化卷軸（49148）</td><td><strong>失敗不爆、不退階</strong></td><td>Phase 1 上限 <strong>+5</strong> → Phase 2 <strong>+7</strong> → Phase 3 <strong>+9</strong>；Boss 亦會掉落</td></tr>
-            <tr><td>萬能藥與能力值上限</td><td><strong>5 瓶 / 單項 35</strong></td><td>防無上限數值崩壞，保留職業配點與裝備差異</td></tr>
+            <tr><td>主城與元寶雙向兌換</td><td><strong>阿努比斯主城（Map 802）</strong></td><td>全新重製 9 區石板大殿與商業棚區；主城 <code>99160 元寶兌換員</code> 支援雙向兌換（<strong>1 萬元寶 → 100 萬天幣</strong>；<strong>1,000 萬天幣 → 1 萬元寶</strong>，並支援 1000 元寶卷打包）</td></tr>
+            <tr><td>武器／防具過安定強化率</td><td><strong>15%</strong></td><td>商城常駐 <code>92059 裝備保護卷軸(歸0)</code>（800 元寶／960 綁元與推廣）；<a href="#oversafe">查看過安定額外數值表</a></td></tr>
+            <tr><td>飾品強化卷軸（49148）</td><td><strong>失敗不爆、不退階</strong></td><td>Phase 1 上限 <strong>+5</strong> → Phase 2 <strong>+7</strong> → Phase 3 <strong>+9</strong>；Boss 亦會掉落；<a href="#accessory">查看飾品強化表</a></td></tr>
+            <tr><td>萬能藥與能力值上限</td><td><strong>5 瓶 / 單項 25（鎖 25）</strong></td><td>單項基礎能力值鎖定上限 25，維持經典配點平衡與裝備價值</td></tr>
             <tr><td>回憶蠟燭（新版露露 93076）</td><td><strong>原地重置、可洗血洗魔</strong></td><td>取消轉身次數限制，以最終體質／精神從 1 級重算 HP/MP</td></tr>
             <tr><td>內建自動練功（AutoBot）</td><td><strong>開放</strong></td><td>配合全服農材（皮革、高級皮革、金屬塊、四龍鱗、黑色米索莉）皆有用途</td></tr>
             <tr><td>在線連線獎勵</td><td><strong>每 30 分鐘發放</strong></td><td>自動領取 <code>240167 連線獎勵禮盒</code>（古體水、空卷 4/5、1～5 萬天幣）</td></tr>
             <tr><td>每日簽到系統</td><td><strong>每帳號每日限領 1 次</strong></td><td>第 1～6 天領 <strong>金幣 5 萬＋元寶 2,000（不綁定）＋推廣幣 500＋200% 經驗藥水 ×10</strong>；第 7 天加碼 <strong>金幣 10 萬＋元寶 3,000＋推廣幣 1,000＋200% 經驗藥水 ×20</strong></td></tr>
             <tr><td>天堂傳送師＆隨身商店</td><td><strong>16 分類直傳 ／ 一層精簡商店</strong></td><td>整合各地村莊（含主城 200 金幣）、野外／洞穴／地監／象牙塔／傲慢之塔與分階 BOSS 傳送；隨身商店一層分區直開（藥水／卷軸／雜貨／元寶商城）</td></tr>
-            <tr><td>全裝備祝福系統</td><td><strong>含赫卡特與符文全支援</strong></td><td>武器、防具、飾品（含赫卡特與符文類）皆支援使用對應祝福卷軸</td></tr>
+            <tr><td>全裝備祝福系統</td><td><strong>含飾品與符文全支援</strong></td><td>武器、防具、飾品（含符文／六芒星護身符／蒂蜜特紋樣）祝福後均有額外屬性加成；<a href="#bless">查看完整祝福數值表</a></td></tr>
             <tr><td>每日維護重啟</td><td><strong>每日 21:30</strong></td><td>固定於攻城戰（20:00～21:00）結束後自動重啟保持流暢</td></tr>
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section class="card" id="bless">
+      <h2>✨ 祝福武器、防具與飾品額外加成表</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        武器、防具、飾品與符文類裝備在成為「祝福（黃字）」狀態後，將依裝備部位永久附加以下額外屬性（直接由伺服器資料庫 <code>w_物品祝福系統</code> 同步）：
+      </p>
+      <div id="bless-body" style="color:var(--text-muted);">載入祝福加成表中...</div>
+    </section>
+
+    <section class="card" id="oversafe">
+      <h2>🔥 武器與防具「過安定」額外強化數值表</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        當武器或防具的強化值超過其安定值時（<strong>過安定數 ＝ 強化值 － 安定值</strong>），穿戴即自動觸發額外能力加成！舉例：安定 6 的武器點到 <strong>+9</strong> 即觸發「過安定 +3」；安定 4 的防具點到 <strong>+6</strong> 即觸發「過安定 +2」（由資料庫 <code>w_過安定武器</code>、<code>w_過安定防具</code>、<code>w_裝武強化lv</code> 同步）：
+      </p>
+      <div id="oversafe-body" style="color:var(--text-muted);">載入過安定數值表中...</div>
+    </section>
+
+    <section class="card" id="accessory">
+      <h2>💍 飾品強化（49148）品質等級 +1 ～ +8 完整加成表</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        飾品使用 <strong>49148 飾品強化卷軸</strong> 強化（失敗不爆、不退階；<strong>Phase 1 上限 +5 → Phase 2 +7 → Phase 3 +9</strong>）。依每件飾品所屬品質（品質 0／品質 1／品質 2），各階加成不同；你也可在 <a href="items.html?cat=accessory">飾品圖鑑</a> 直接查詢每件飾品的品質分類：
+      </p>
+      <div id="accessory-body" style="color:var(--text-muted);">載入飾品強化表中...</div>
+    </section>
+
+    <section class="card" id="camps">
+      <h2>🚩 三大職業陣營系統（戰士 ／ 弓手 ／ 法師 1～10 階）</h2>
+      <p style="margin-top:0;color:var(--text-muted);">
+        主城陣營使者開放加入三大專屬陣營，隨陣營積分提升自動解鎖 <strong>Lv.1 ～ Lv.10</strong> 永久屬性加成！轉職或改派可使用對應陣營轉換書，<strong>保留 100% 既有積分無損切換</strong>：
+      </p>
+      <div class="tabs" id="camp-tabs" style="margin-bottom:14px;">
+        <button class="tab-btn active" data-cidx="0">⚔ 戰士陣營</button>
+        <button class="tab-btn" data-cidx="1">🏹 弓手陣營</button>
+        <button class="tab-btn" data-cidx="2">🔮 法師陣營</button>
+      </div>
+      <div id="camps-body" style="color:var(--text-muted);">載入陣營階級表中...</div>
     </section>
 
     <section class="card">
@@ -282,5 +326,205 @@
 
   <footer id="site-footer"></footer>
   <script src="js/common.js?v=7"></script>
+  <script>
+  (async function () {
+    const res = await fetch('data/enhance.json?v=20270102');
+    if (!res.ok) return;
+    const enh = await res.json();
+
+    // 1. Bless tables
+    const bw = (enh.bless && enh.bless.weapons) || [];
+    const ba = (enh.bless && enh.bless.armors) || [];
+    const physW = bw.filter(x => x.stats.join(' ').includes('攻擊'));
+    const magW = bw.filter(x => x.stats.join(' ').includes('魔攻'));
+    const armorOnly = ba.filter(x => x.cat === '防具');
+    const accOnly = ba.filter(x => x.cat !== '防具');
+
+    document.getElementById('bless-body').innerHTML = `
+      <h3 style="margin:10px 0 8px;color:var(--gold);">⚔ 祝福武器額外加成（全 16 類）</h3>
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table>
+          <thead><tr><th>武器類型</th><th>包含武器類別</th><th>祝福後額外屬性</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>物理武器全系列</strong></td>
+              <td>${SiteUtils.esc(physW.map(x => x.name).join('、'))}</td>
+              <td><strong style="color:var(--gold);">${SiteUtils.esc(physW[0] ? physW[0].stats.join('、') : '攻擊 +2、命中 +1')}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>法系魔杖＆奇古獸</strong></td>
+              <td>${SiteUtils.esc(magW.map(x => x.name).join('、'))}</td>
+              <td><strong style="color:var(--gold);">${SiteUtils.esc(magW[0] ? magW[0].stats.join('、') : '命中 +1、魔攻(SP) +1')}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3 style="margin:6px 0 8px;color:var(--gold);">🛡 祝福防具額外加成（8 部位）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>防具部位</th><th>祝福後額外屬性</th></tr></thead>
+              <tbody>
+                ${armorOnly.map(r => `
+                  <tr>
+                    <td><strong>${SiteUtils.esc(r.name)}</strong></td>
+                    <td style="color:var(--gold);font-weight:600;">${SiteUtils.esc(r.stats.join('、'))}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:6px 0 8px;color:var(--gold);">💍 祝福飾品／符文／護身符加成（10 部位）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>飾品／符文部位</th><th>祝福後額外屬性</th></tr></thead>
+              <tbody>
+                ${accOnly.map(r => `
+                  <tr>
+                    <td><strong>${SiteUtils.esc(r.name)}</strong></td>
+                    <td style="color:var(--gold);font-weight:600;">${SiteUtils.esc(r.stats.join('、'))}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // 2. Over-safe Armor + Weapon + Specific Enchant LV
+    const oa = enh.overArmor || [];
+    const owSum = (enh.overWeapon && enh.overWeapon.summary) || [];
+    const owDet = (enh.overWeapon && enh.overWeapon.details) || [];
+    const elItems = enh.enchantLvItems || [];
+    const staffEl = elItems.filter(x => x.kind === '武器');
+    const armorEl = elItems.filter(x => x.kind === '防具');
+
+    document.getElementById('oversafe-body').innerHTML = `
+      <h3 style="margin:8px 0 8px;color:var(--gold);">🛡 防具過安定額外加成（適用：盔甲／內衣／斗篷／手套／長靴／頭盔／盾牌臂甲／脛甲・全身每件獨立疊加）</h3>
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table>
+          <thead><tr><th>過安定階數</th><th>額外血量 (HP)</th><th>物理傷害減免</th><th>魔法傷害減免</th><th>範例（以安定 4 防具為例）</th></tr></thead>
+          <tbody>
+            ${oa.map(r => `
+              <tr>
+                <td><strong>過安定 +${r.level}</strong></td>
+                <td style="color:var(--accent-green);font-weight:700;">+${r.hp}</td>
+                <td style="color:var(--gold);font-weight:700;">${r.dmgR > 0 ? '+' + r.dmgR : '—'}</td>
+                <td style="color:var(--accent-blue);font-weight:700;">${r.magicDmgR > 0 ? '+' + r.magicDmgR : '—'}</td>
+                <td style="color:var(--text-muted);">+${4 + r.level} 防具（安定 6 則為 +${6 + r.level}）</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:12px 0 8px;color:var(--gold);">⚔ 武器過安定額外加成（穿戴時依「強化值 － 安定值」即時觸發）</h3>
+      <div class="table-wrap" style="margin-bottom:10px;">
+        <table>
+          <thead><tr><th>武器系統分類</th><th>過安定 +1</th><th>過安定 +2</th><th>過安定 +3</th><th>過安定 +4</th><th>過安定 +5</th></tr></thead>
+          <tbody>
+            ${owSum.map(row => `
+              <tr>
+                <td><strong>${SiteUtils.esc(row.title)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${SiteUtils.esc(row.desc)}</div></td>
+                ${['1','2','3','4','5'].map(lv => `<td style="color:var(--gold);font-weight:600;">${SiteUtils.esc((row.levels[lv] && row.levels[lv].text) || '—')}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <details style="margin-bottom:18px;">
+        <summary style="cursor:pointer;color:var(--gold);font-weight:700;padding:6px 0;">▶ 展開查看全部 16 種武器類別過安定明細（資料庫原文同步）</summary>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead><tr><th>武器類別</th><th>過安定 +1</th><th>過安定 +2</th><th>過安定 +3</th><th>過安定 +4</th><th>過安定 +5</th></tr></thead>
+            <tbody>
+              ${owDet.map(row => `
+                <tr>
+                  <td style="white-space:nowrap;"><strong>${SiteUtils.esc(row.name)}</strong></td>
+                  ${['1','2','3','4','5'].map(lv => `<td>${SiteUtils.esc((row.levels[lv] && row.levels[lv].text) || '—')}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <h3 style="margin:12px 0 8px;color:var(--gold);">🌟 指定武器／防具強化等級額外加成（額外疊加於過安定之外）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>裝備名稱</th><th>類別</th><th>各強化等級額外加成</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>15 把指定法系魔杖</strong><div style="font-size:0.78rem;color:var(--text-muted);">${SiteUtils.esc(staffEl.map(x => x.name).join('、'))}</div></td>
+              <td style="white-space:nowrap;">武器</td>
+              <td style="color:var(--gold);font-weight:600;">+7 魔攻+1 ／ +8 魔攻+2 ／ +9 魔攻+3 ／ +10 魔攻+5</td>
+            </tr>
+            ${armorEl.map(it => `
+              <tr>
+                <td><div class="item-cell">${SiteUtils.icon(it.gfx, it.name)}<strong>${SiteUtils.esc(it.name)}</strong></div></td>
+                <td style="white-space:nowrap;">${SiteUtils.esc(it.kind)}</td>
+                <td>${SiteUtils.esc(it.bonuses.map(b => '+' + b.level + ' ' + b.text).join(' ／ '))}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    // 3. Accessory enchant grades
+    const accGrades = enh.accessoryGrades || [];
+    document.getElementById('accessory-body').innerHTML = accGrades.map(g => `
+      <h3 style="margin:12px 0 6px;color:var(--gold);">${SiteUtils.esc(g.title)}</h3>
+      <p style="margin:0 0 8px;font-size:0.84rem;color:var(--text-muted);">代表飾品：${SiteUtils.esc(g.examples)}</p>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead><tr>${g.levels.map(x => `<th>+${x.lv}</th>`).join('')}</tr></thead>
+          <tbody>
+            <tr>${g.levels.map(x => `<td style="font-size:0.84rem;">${SiteUtils.esc(x.text)}</td>`).join('')}</tr>
+          </tbody>
+        </table>
+      </div>
+    `).join('');
+
+    // 4. Three camps
+    const camps = enh.camps || [];
+    let curCamp = 0;
+    function renderCamp() {
+      const c = camps[curCamp];
+      const host = document.getElementById('camps-body');
+      if (!c) { host.textContent = '查無陣營資料。'; return; }
+      host.innerHTML = `
+        <p style="margin:0 0 10px;color:var(--text-muted);font-size:0.88rem;">推薦適用：<strong>${SiteUtils.esc(c.role)}</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>陣營階級</th><th class="num">升級所需積分</th><th>常駐能力加成</th></tr></thead>
+            <tbody>
+              ${c.levels.map(lv => `
+                <tr>
+                  <td><strong style="${lv.lv === 10 ? 'color:var(--gold);' : ''}">${SiteUtils.esc(lv.title)}</strong></td>
+                  <td class="num">${SiteUtils.fmtNum(lv.score)}</td>
+                  <td style="color:var(--gold);font-weight:600;">${SiteUtils.esc(lv.text)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+    document.getElementById('camp-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#camp-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curCamp = Number(btn.dataset.cidx);
+      renderCamp();
+    });
+    renderCamp();
+  })();
+  </script>
 </body>
 </html>
